@@ -1,0 +1,1117 @@
+1796804374114  APPLY Stage: BUILD — (workloadId=e6965d34-e5db-46a3-9791-4d79435664b5_4_0_sync)
+1796804374115  APPLY Stage: CLAIM — (workloadId=e6965d34-e5db-46a3-9791-4d79435664b5_4_0_sync)
+1796804374123  Claimed: true for workload e6965d34-e5db-46a3-9791-4d79435664b5_4_0_sync via API in dataplane AUTOa042eb70-e90b-4ccb-9fc9-5431bfa2c8a1 (cc2fc67c-efb2-473c-9656-dcf593ad3efe)
+1796804374124  APPLY Stage: LOAD_SHED — (workloadId=e6965d34-e5db-46a3-9791-4d79435664b5_4_0_sync)
+1796804374124  APPLY Stage: CHECK_STATUS — (workloadId=e6965d34-e5db-46a3-9791-4d79435664b5_4_0_sync)
+1796804374127  No pod found running for workload e6965d34-e5db-46a3-9791-4d79435664b5_4_0_sync
+1796804374127  APPLY Stage: MUTEX — (workloadId=e6965d34-e5db-46a3-9791-4d79435664b5_4_0_sync)
+1796804374127  Mutex key: e6965d34-e5db-46a3-9791-4d79435664b5 specified for workload: e6965d34-e5db-46a3-9791-4d79435664b5_4_0_sync. Attempting to delete existing pods...
+1796804374129  Mutex key: e6965d34-e5db-46a3-9791-4d79435664b5 specified for workload: e6965d34-e5db-46a3-9791-4d79435664b5_4_0_sync found no existing pods. Continuing...
+1796804374129  APPLY Stage: ARCHITECTURE — (workloadId=e6965d34-e5db-46a3-9791-4d79435664b5_4_0_sync)
+1796804374129  Building STDIO environment: destination IPC options missing
+1796804374129  APPLY Stage: DISPATCH — (workloadId=e6965d34-e5db-46a3-9791-4d79435664b5_4_0_sync)
+1796804374130  [initContainer] image: airbyte/workload-init-container:2.6.0 resources: ResourceRequirements(claims=[], limits={memory=4Gi, cpu=3}, requests={memory=2Gi, cpu=2}, additionalProperties={})
+1796804374130  Launching replication pod: replication-job-4-attempt-0 (selectors = {}) with containers:
+1796804374130  [source] image: airbyte/source-postgres:3.8.14 resources: ResourceRequirements(claims=[], limits={memory=4Gi, cpu=3}, requests={memory=1Gi, cpu=1}, additionalProperties={})
+1796804374130  [destination] image: airbyte/destination-postgres:3.0.27 resources: ResourceRequirements(claims=[], limits={memory=4Gi, cpu=3}, requests={memory=1Gi, cpu=1}, additionalProperties={})
+1796804374131  [orchestrator] image: airbyte/container-orchestrator:2.6.0 resources: ResourceRequirements(claims=[], limits={memory=4Gi, cpu=3}, requests={memory=2Gi, cpu=2}, additionalProperties={})
+1796804379599  Attempting to update workload: e6965d34-e5db-46a3-9791-4d79435664b5_4_0_sync to LAUNCHED.
+1796804379606  Pipeline completed for workload: e6965d34-e5db-46a3-9791-4d79435664b5_4_0_sync.
+1796804381147  Running replication worker...
+1796804381177  Starting replication worker. job id: 4 attempt: 0
+1796804381178  
+----- START REPLICATION -----
+
+
+1796804381182  Running destination...
+1796804381184  Writing messages to protocol version 0.2.0
+1796804381185  Reading messages from protocol version 0.2.0
+1796804381185  Reading messages from protocol version 0.2.0
+1796804381189  SourceReader started.
+1796804381189  MessageProcessor started.
+1796804381189  DestinationWriter started.
+1796804381189  DestinationReader started.
+1796804381190  Starting workload heartbeat (interval=10s; timeout=600s)
+1796804381190  Transitioning workload to running state
+1796804381191  Malformed non-Airbyte record (connectionId = e6965d34-e5db-46a3-9791-4d79435664b5): 2026-12-09T08:19:41.033411934Z main WARN for URI classpath:AirbyteLogMessageTemplate.json found 2 resources, using the first one: jar:file:/airbyte/lib/bulk-cdk-core-base-1.0.8.jar!/AirbyteLogMessageTemplate.json
+1796804381206  Workload successfully transitioned to running state
+1796804381323  INFO main i.m.c.e.DefaultEnvironment(<init>):170 Established active environments: [k8s, cloud, cli, destination, connector]
+1796804381341  INFO main i.m.c.e.DefaultEnvironment(<init>):170 Established active environments: [k8s, cloud, cli, source, connector]
+1796804381955  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):156 SSL mode: disable
+1796804381956  WARN main c.k.j.j.JsonSchemaGenerator$MyJsonFormatVisitorWrapper(expectAnyFormat):725 Not able to generate jsonSchema-info for type: [simple type, class com.fasterxml.jackson.databind.JsonNode] - probably using custom serializer which does not override acceptJsonFormatVisitor
+1796804381957  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):178 maxDBConnections: null. socket paths: 0
+1796804381958  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):188 Effective concurrency: 1
+1796804381993  INFO main i.a.c.l.c.NamespaceMappingBeanFactory(dataChannelMedium):26 Using data channel medium STDIO
+1796804381993  INFO main i.a.c.l.c.NamespaceMappingBeanFactory(namespaceMapper):38 Going to use the given source value: SOURCE for namespace
+1796804382129  INFO main i.a.c.l.c.DestinationCatalog(<init>):54 Destination catalog initialized: [DestinationStream(unmappedNamespace=via_cdc, unmappedName=clientes, generationId=0, minimumGenerationId=0, syncId=4, namespaceMapper=io.airbyte.cdk.load.command.NamespaceMapper@16bcc9f7, tableSchema=StreamTableSchema(tableNames=TableNames(rawTableName=null, tempTableName=TableName(namespace=via_cdc, name=via_cdcclientes1a042abd1b7abd0bed740887d832a085), finalTableName=TableName(namespace=via_cdc, name=clientes)), columnSchema=ColumnSchema(inputSchema={id=FieldType(type=IntegerType, nullable=true), email=FieldType(type=StringType, nullable=true), cedula=FieldType(type=StringType, nullable=true), ciudad=FieldType(type=StringType, nullable=true), nombre=FieldType(type=StringType, nullable=true), created_at=FieldType(type=TimestampTypeWithTimezone, nullable=true), updated_at=FieldType(type=TimestampTypeWithTimezone, nullable=true), _ab_cdc_lsn=FieldType(type=NumberType, nullable=true), _ab_cdc_deleted_at=FieldType(type=StringType, nullable=true), _ab_cdc_updated_at=FieldType(type=StringType, nullable=true)}, inputToFinalColumnNames={id=id, email=email, cedula=cedula, ciudad=ciudad, nombre=nombre, created_at=created_at, updated_at=updated_at, _ab_cdc_lsn=_ab_cdc_lsn, _ab_cdc_deleted_at=_ab_cdc_deleted_at, _ab_cdc_updated_at=_ab_cdc_updated_at}, finalSchema={id=ColumnType(type=bigint, nullable=true), email=ColumnType(type=varchar, nullable=true), cedula=ColumnType(type=varchar, nullable=true), ciudad=ColumnType(type=varchar, nullable=true), nombre=ColumnType(type=varchar, nullable=true), created_at=ColumnType(type=timestamp with time zone, nullable=true), updated_at=ColumnType(type=timestamp with time zone, nullable=true), _ab_cdc_lsn=ColumnType(type=decimal, nullable=true), _ab_cdc_deleted_at=ColumnType(type=varchar, nullable=true), _ab_cdc_updated_at=ColumnType(type=varchar, nullable=true)}), importType=Append)), DestinationStream(unmappedNamespace=via_cdc, unmappedName=facturas, generationId=0, minimumGenerationId=0, syncId=4, namespaceMapper=io.airbyte.cdk.load.command.NamespaceMapper@16bcc9f7, tableSchema=StreamTableSchema(tableNames=TableNames(rawTableName=null, tempTableName=TableName(namespace=via_cdc, name=via_cdcfacturase75f71bdd2a313ad4eb1076a1fef64f8), finalTableName=TableName(namespace=via_cdc, name=facturas)), columnSchema=ColumnSchema(inputSchema={id=FieldType(type=IntegerType, nullable=true), total=FieldType(type=NumberType, nullable=true), estado=FieldType(type=StringType, nullable=true), numero=FieldType(type=StringType, nullable=true), cliente_id=FieldType(type=IntegerType, nullable=true), created_at=FieldType(type=TimestampTypeWithTimezone, nullable=true), updated_at=FieldType(type=TimestampTypeWithTimezone, nullable=true), _ab_cdc_lsn=FieldType(type=NumberType, nullable=true), _ab_cdc_deleted_at=FieldType(type=StringType, nullable=true), _ab_cdc_updated_at=FieldType(type=StringType, nullable=true)}, inputToFinalColumnNames={id=id, total=total, estado=estado, numero=numero, cliente_id=cliente_id, created_at=created_at, updated_at=updated_at, _ab_cdc_lsn=_ab_cdc_lsn, _ab_cdc_deleted_at=_ab_cdc_deleted_at, _ab_cdc_updated_at=_ab_cdc_updated_at}, finalSchema={id=ColumnType(type=bigint, nullable=true), total=ColumnType(type=decimal, nullable=true), estado=ColumnType(type=varchar, nullable=true), numero=ColumnType(type=varchar, nullable=true), cliente_id=ColumnType(type=bigint, nullable=true), created_at=ColumnType(type=timestamp with time zone, nullable=true), updated_at=ColumnType(type=timestamp with time zone, nullable=true), _ab_cdc_lsn=ColumnType(type=decimal, nullable=true), _ab_cdc_deleted_at=ColumnType(type=varchar, nullable=true), _ab_cdc_updated_at=ColumnType(type=varchar, nullable=true)}), importType=Append))]
+1796804382138  INFO main c.z.h.HikariDataSource(<init>):79 HikariPool-1 - Starting...
+1796804382147  INFO main c.z.h.HikariDataSource(<init>):81 HikariPool-1 - Start completed.
+1796804382155  WARN main c.k.j.j.JsonSchemaGenerator$MyJsonFormatVisitorWrapper(expectAnyFormat):725 Not able to generate jsonSchema-info for type: [simple type, class com.fasterxml.jackson.databind.JsonNode] - probably using custom serializer which does not override acceptJsonFormatVisitor
+1796804382170  INFO main i.a.c.AirbyteConnectorRunnable(run):35 Executing class io.airbyte.cdk.load.write.WriteOperation operation.
+1796804382171  INFO main i.a.c.l.w.WriteOperation(execute):21 Running destination write...
+1796804382176  INFO main i.a.c.l.d.DestinationLifecycle$initializeDestination$1(invokeSuspend):51 Initializing the destination
+1796804382177  INFO main i.a.i.d.p.c.PostgresAirbyteClient(execute):516 CREATE SCHEMA IF NOT EXISTS "via_cdc";
+1796804382216  WARN main c.k.j.j.JsonSchemaGenerator$MyJsonFormatVisitorWrapper(expectAnyFormat):725 Not able to generate jsonSchema-info for type: [simple type, class com.fasterxml.jackson.databind.JsonNode] - probably using custom serializer which does not override acceptJsonFormatVisitor
+1796804382227  WARN main c.k.j.j.JsonSchemaGenerator$MyJsonFormatVisitorWrapper(expectAnyFormat):725 Not able to generate jsonSchema-info for type: [simple type, class com.fasterxml.jackson.databind.JsonNode] - probably using custom serializer which does not override acceptJsonFormatVisitor
+1796804382227  WARN main c.k.j.j.JsonSchemaGenerator$MyJsonFormatVisitorWrapper(expectAnyFormat):725 Not able to generate jsonSchema-info for type: [simple type, class com.fasterxml.jackson.databind.JsonNode] - probably using custom serializer which does not override acceptJsonFormatVisitor
+1796804382263  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):156 SSL mode: disable
+1796804382263  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):178 maxDBConnections: null. socket paths: 0
+1796804382263  INFO main i.a.i.d.p.c.PostgresAirbyteClient(execute):516 CREATE SCHEMA IF NOT EXISTS "via_cdc";
+1796804382264  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):188 Effective concurrency: 1
+1796804382269  INFO main i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT EXISTS(
+    SELECT 1 FROM information_schema.tables
+    WHERE table_schema = 'via_cdc'
+    AND table_name = 'clientes'
+)
+1796804382273  INFO main i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT NOT EXISTS(SELECT 1 FROM "via_cdc"."clientes" LIMIT 1) AS "is_empty";
+1796804382273  INFO main i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT EXISTS(
+    SELECT 1 FROM information_schema.tables
+    WHERE table_schema = 'via_cdc'
+    AND table_name = 'via_cdcclientes1a042abd1b7abd0bed740887d832a085'
+)
+1796804382275  INFO main i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT EXISTS(
+    SELECT 1 FROM information_schema.tables
+    WHERE table_schema = 'via_cdc'
+    AND table_name = 'facturas'
+)
+1796804382276  INFO main i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT NOT EXISTS(SELECT 1 FROM "via_cdc"."facturas" LIMIT 1) AS "is_empty";
+1796804382276  INFO main i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT EXISTS(
+    SELECT 1 FROM information_schema.tables
+    WHERE table_schema = 'via_cdc'
+    AND table_name = 'via_cdcfacturase75f71bdd2a313ad4eb1076a1fef64f8'
+)
+1796804382277  INFO main i.a.c.l.d.DestinationLifecycle$initializeDestination$1(invokeSuspend):53 Destination initialized
+1796804382280  INFO DefaultDispatcher-worker-2 i.a.c.l.d.DestinationLifecycle$initializeIndividualStreams$1$result$1$1(invokeSuspend):64 Starting stream loader for stream via_cdc:facturas
+1796804382281  INFO DefaultDispatcher-worker-1 i.a.c.l.d.DestinationLifecycle$initializeIndividualStreams$1$result$1$1(invokeSuspend):64 Starting stream loader for stream via_cdc:clientes
+1796804382284  INFO DefaultDispatcher-worker-2 i.a.c.l.t.d.DirectLoadTableAppendStreamLoader(start):46 AppendStreamLoader starting for stream via_cdc.facturas (generationId=0, minimumGenerationId=0)
+1796804382284  INFO DefaultDispatcher-worker-1 i.a.c.l.t.d.DirectLoadTableAppendStreamLoader(start):46 AppendStreamLoader starting for stream via_cdc.clientes (generationId=0, minimumGenerationId=0)
+1796804382284  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_schema = 'via_cdc'
+AND table_name = 'clientes'
+ORDER BY ordinal_position;
+1796804382284  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_schema = 'via_cdc'
+AND table_name = 'facturas'
+ORDER BY ordinal_position;
+1796804382288  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(ensureSchemaMatches-Uhgc1Ac):245 Summary of the table alterations:
+1796804382288  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(ensureSchemaMatches-Uhgc1Ac):246 Added columns: {}
+1796804382289  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(ensureSchemaMatches-Uhgc1Ac):247 Modified columns: {}
+1796804382289  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(execute):516 BEGIN TRANSACTION;
+
+COMMIT;
+1796804382289  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(ensureSchemaMatches-Uhgc1Ac):245 Summary of the table alterations:
+1796804382289  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(ensureSchemaMatches-Uhgc1Ac):246 Added columns: {}
+1796804382290  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(ensureSchemaMatches-Uhgc1Ac):247 Modified columns: {}
+1796804382290  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(execute):516 BEGIN TRANSACTION;
+
+COMMIT;
+1796804382290  INFO DefaultDispatcher-worker-2 i.a.c.l.d.DestinationLifecycle$initializeIndividualStreams$1$result$1$1(invokeSuspend):69 Stream loader for stream via_cdc:facturas started
+1796804382290  INFO main i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804382291  INFO DefaultDispatcher-worker-1 i.a.c.l.d.DestinationLifecycle$initializeIndividualStreams$1$result$1$1(invokeSuspend):69 Stream loader for stream via_cdc:clientes started
+1796804382291  INFO main i.a.c.l.d.p.PipelineRunner(run):40 Destination Pipeline Starting...
+1796804382292  INFO main i.a.c.l.d.p.PipelineRunner(run):42 Starting state reconciler...
+1796804382293  INFO main i.a.c.l.d.p.PipelineRunner(run):45 Starting 1 pipelines...
+1796804382401  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):156 SSL mode: disable
+1796804382402  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):178 maxDBConnections: null. socket paths: 0
+1796804382402  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):188 Effective concurrency: 1
+1796804382404  INFO main i.a.c.AirbyteConnectorRunnable(run):35 Executing class io.airbyte.cdk.read.ReadOperation operation.
+1796804382405  INFO main i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804382424  INFO main i.a.c.d.JdbcMetadataQuerier(memoizedTableNames_delegate$lambda$0):114 Querying table names for catalog discovery.
+1796804382431  INFO main i.a.c.d.JdbcMetadataQuerier(memoizedTableNames_delegate$lambda$0):160 Discovered 8 table(s) in namespaces [public].
+1796804382432  INFO main i.a.c.d.JdbcMetadataQuerier(memoizedColumnMetadata_delegate$lambda$0):176 Querying column names for catalog discovery.
+1796804382437  INFO main i.a.c.d.JdbcMetadataQuerier(memoizedColumnMetadata_delegate$lambda$0):225 Discovered 14 column(s) and pseudo-column(s).
+1796804382442  INFO main i.a.c.d.JdbcMetadataQuerier(queryColumnMetadata):347 Querying SELECT "id", "cedula", "nombre", "ciudad", "email", "created_at", "updated_at" FROM "public"."clientes" LIMIT 0 for catalog discovery.
+1796804382447  INFO main i.a.c.d.JdbcMetadataQuerier(queryColumnMetadata):347 Querying SELECT "id", "cliente_id", "numero", "estado", "total", "created_at", "updated_at" FROM "public"."facturas" LIMIT 0 for catalog discovery.
+1796804382449  INFO main i.a.c.d.JdbcMetadataQuerier(close):436 Closing JDBC connection.
+1796804382450  INFO main i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804382470  INFO main i.a.c.d.JdbcMetadataQuerier(close):436 Closing JDBC connection.
+1796804382489  INFO DefaultDispatcher-worker-1#read i.a.c.r.RootReader(read):92 Read configured with data channel medium: STDIO. data channel format: JSONL
+1796804382489  INFO DefaultDispatcher-worker-1#read i.a.c.r.RootReader(read):179 Reading feeds of type class io.airbyte.cdk.read.Global.
+1796804382495  INFO DefaultDispatcher-worker-3#read i.a.c.r.ReadOperation$execute$1$1$1(invokeSuspend):83 coroutine state:
+read
+ └─global
+
+1796804382500  INFO DefaultDispatcher-worker-2#global-round-1-partition-creator-factory-acquire-resources-io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory@2e4911bd i.a.c.r.FeedReader(acquirePartitionsCreatorFactoryResources):146 acquired resources to make partitions creator factory 'CdcPartitionsCreatorFactory' for 'global' in round 1
+1796804382501  INFO DefaultDispatcher-worker-3#global i.a.c.r.FeedReader(createPartitions):116 Attempting bootstrap using class io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory.
+1796804382503  INFO DefaultDispatcher-worker-3#global-round-1-make-partitions-creator i.a.c.r.FeedReader(makePartitionsCreatorWithResources):180 releasing resources acquired to make partitions creator factory for 'global'
+1796804382505  INFO DefaultDispatcher-worker-3#global-round-1-acquire-resources i.a.c.r.FeedReader(acquirePartitionsCreatorResources):167 acquired resources to create partitions for 'global' in round 1
+1796804382565  INFO DefaultDispatcher-worker-3#global-round-1-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):196 creating partitions for 'global' in round 1
+1796804382566  INFO DefaultDispatcher-worker-3#global-round-1-create-partitions i.a.i.s.p.c.PostgresSourceDebeziumOperations(generateColdStartOffset-JhqZ4pE):179 Initial Debezium state constructed: {["comercial_andina",{"server":"comercial_andina"}]={"transaction_id":null,"lsn":27080824,"lsn_proc":27080824,"lsn_commit":27080824,"txId":767,"ts_usec":1796804382391695}}
+1796804382567  Stream status TRACE received of status: STARTED for stream public:clientes
+1796804382568  Sending update for public:clientes - null -> RUNNING
+1796804382569  Stream Status Update Received: public:clientes - RUNNING
+1796804382570  Creating status: public:clientes - RUNNING
+1796804382571  INFO DefaultDispatcher-worker-3#global-round-1-create-partitions i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804382585  INFO DefaultDispatcher-worker-3#global-round-1-create-partitions i.a.i.s.p.c.ReplicationSlotManager(validate):104 Replication slot 'airbyte_slot' is valid. Confirmed flush LSN: LSN{0/19AE668}, source state LSN: LSN{0/19AE668}.
+1796804382585  INFO DefaultDispatcher-worker-3#global-round-1-create-partitions i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804382598  INFO DefaultDispatcher-worker-4#read i.a.c.r.ReadOperation$execute$1$1$1(invokeSuspend):83 coroutine state:
+read
+ └─global
+    └─global-round-1-create-partitions
+
+1796804382599  INFO DefaultDispatcher-worker-3#global-round-1-create-partitions i.a.i.s.p.c.ReplicationSlotManager(advanceLsn):37 ReplicationSlotInfo(name=airbyte_slot, xmin=null, catalogXmin=762, restartLsn=LSN{0/19AE630}, confirmedFlushLsn=LSN{0/19AE668}, walStatus=reserved, invalidationReason=null)
+1796804382600  INFO DefaultDispatcher-worker-3#global-round-1-create-partitions i.a.i.s.p.PostgresSourceJdbcConnectionFactory(getReplication):51 Creating a replication connection.
+1796804382609  INFO DefaultDispatcher-worker-3#global-round-1-create-partitions i.a.i.s.p.PostgresSourceJdbcConnectionFactory(getReplication):76 Validating replication connection.
+1796804382614  WARN DefaultDispatcher-worker-3#global-round-1-create-partitions i.a.i.s.p.c.ReplicationSlotManager(advanceLsn):60 Unable to parse server version: '16.16 (Debian 16.16-1.pgdg13+1)' java.lang.NumberFormatException: For input string: "16.16 (Debian 16.16"
+	at java.base/jdk.internal.math.FloatingDecimal.readJavaFormatString(FloatingDecimal.java:2054) ~[?:?]
+	at java.base/jdk.internal.math.FloatingDecimal.parseFloat(FloatingDecimal.java:122) ~[?:?]
+	at java.base/java.lang.Float.parseFloat(Float.java:556) ~[?:?]
+	at io.airbyte.integrations.source.postgres.cdc.ReplicationSlotManager.advanceLsn(ReplicationSlotManager.kt:58) [io.airbyte.airbyte-integrations.connectors-source-postgres.jar:?]
+	at io.airbyte.integrations.source.postgres.cdc.PostgresSourceDebeziumOperations.advanceReplicationSlot-rZbDqnk(PostgresSourceDebeziumOperations.kt:207) [io.airbyte.airbyte-integrations.connectors-source-postgres.jar:?]
+	at io.airbyte.integrations.source.postgres.cdc.PostgresSourceDebeziumOperations.startup-rZbDqnk(PostgresSourceDebeziumOperations.kt:148) [io.airbyte.airbyte-integrations.connectors-source-postgres.jar:?]
+	at io.airbyte.cdk.read.cdc.CdcPartitionsCreatorDebeziumOperations.runStartup-rZbDqnk(CdcPartitionsCreatorDebeziumOperations.kt:24) [bulk-cdk-toolkit-extract-cdc-1.2.4.jar:?]
+	at io.airbyte.cdk.read.cdc.CdcPartitionsCreator.run(CdcPartitionsCreator.kt:110) [bulk-cdk-toolkit-extract-cdc-1.2.4.jar:?]
+	at io.airbyte.cdk.read.FeedReader.createPartitionsWithResources(FeedReader.kt:198) [bulk-cdk-core-extract-1.2.4.jar:?]
+	at io.airbyte.cdk.read.FeedReader.access$createPartitionsWithResources(FeedReader.kt:36) [bulk-cdk-core-extract-1.2.4.jar:?]
+	at io.airbyte.cdk.read.FeedReader$createPartitions$3.invokeSuspend(FeedReader.kt:132) [bulk-cdk-core-extract-1.2.4.jar:?]
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34) [kotlin-stdlib-2.4.21.jar:2.4.21]
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100) [kotlinx-coroutines-core-jvm-1.11.0.jar:1.11.0]
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124) [kotlinx-coroutines-core-jvm-1.11.0.jar:1.11.0]
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89) [kotlinx-coroutines-core-jvm-1.11.0.jar:1.11.0]
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586) [kotlinx-coroutines-core-jvm-1.11.0.jar:1.11.0]
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798) [kotlinx-coroutines-core-jvm-1.11.0.jar:1.11.0]
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717) [kotlinx-coroutines-core-jvm-1.11.0.jar:1.11.0]
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704) [kotlinx-coroutines-core-jvm-1.11.0.jar:1.11.0]
+
+Stack Trace: java.lang.NumberFormatException: For input string: "16.16 (Debian 16.16"
+	at java.base/jdk.internal.math.FloatingDecimal.readJavaFormatString(FloatingDecimal.java:2054)
+	at java.base/jdk.internal.math.FloatingDecimal.parseFloat(FloatingDecimal.java:122)
+	at java.base/java.lang.Float.parseFloat(Float.java:556)
+	at io.airbyte.integrations.source.postgres.cdc.ReplicationSlotManager.advanceLsn(ReplicationSlotManager.kt:58)
+	at io.airbyte.integrations.source.postgres.cdc.PostgresSourceDebeziumOperations.advanceReplicationSlot-rZbDqnk(PostgresSourceDebeziumOperations.kt:207)
+	at io.airbyte.integrations.source.postgres.cdc.PostgresSourceDebeziumOperations.startup-rZbDqnk(PostgresSourceDebeziumOperations.kt:148)
+	at io.airbyte.cdk.read.cdc.CdcPartitionsCreatorDebeziumOperations.runStartup-rZbDqnk(CdcPartitionsCreatorDebeziumOperations.kt:24)
+	at io.airbyte.cdk.read.cdc.CdcPartitionsCreator.run(CdcPartitionsCreator.kt:110)
+	at io.airbyte.cdk.read.FeedReader.createPartitionsWithResources(FeedReader.kt:198)
+	at io.airbyte.cdk.read.FeedReader.access$createPartitionsWithResources(FeedReader.kt:36)
+	at io.airbyte.cdk.read.FeedReader$createPartitions$3.invokeSuspend(FeedReader.kt:132)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+
+1796804382615  INFO DefaultDispatcher-worker-3#global-round-1-create-partitions i.a.i.s.p.c.ReplicationSlotManager(advanceLsn):68 Attempting to commit up to LSN{0/19AE668} (26928744) to replication slot airbyte_slot
+1796804382621  INFO DefaultDispatcher-worker-3#global-round-1-create-partitions i.a.i.s.p.c.ReplicationSlotManager(advanceLsn):81 Successfully committed LSN{0/19AE668} (26928744) to replication slot airbyte_slot
+1796804382622  INFO DefaultDispatcher-worker-3#global-round-1-create-partitions i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804382631  INFO DefaultDispatcher-worker-3#global-round-1-create-partitions i.a.i.s.p.c.ReplicationSlotManager(advanceLsn):84 ReplicationSlotInfo(name=airbyte_slot, xmin=null, catalogXmin=762, restartLsn=LSN{0/19AE630}, confirmedFlushLsn=LSN{0/19AE668}, walStatus=reserved, invalidationReason=null)
+1796804382637  INFO DefaultDispatcher-worker-3#global-round-1-create-partitions i.a.c.r.c.CdcPartitionsCreator(run):147 Current position 'PostgresSourceCdcPosition(lsnCommit=LSN{0/19AE668}, lsn=LSN{0/19AE668})' does not exceed target position 'PostgresSourceCdcPosition(lsnCommit=LSN{0/19D3878}, lsn=LSN{0/19D3878})'.
+1796804382638  INFO DefaultDispatcher-worker-3#global-round-1-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):200 releasing resources acquired to create partitions for 'global' in round 1
+1796804382656  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-acquire-resources o.a.k.c.c.AbstractConfig(logAll):380 JsonConverterConfig values: 
+	converter.type = key
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 1000
+	schemas.enable = false
+
+1796804382662  Stream status TRACE received of status: STARTED for stream public:facturas
+1796804382662  Sending update for public:facturas - null -> RUNNING
+1796804382662  Stream Status Update Received: public:facturas - RUNNING
+1796804382662  Creating status: public:facturas - RUNNING
+1796804382669  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-acquire-resources o.a.k.c.c.AbstractConfig(logAll):380 StandaloneConfig values: 
+	access.control.allow.methods = 
+	access.control.allow.origin = 
+	admin.listeners = null
+	bootstrap.servers = [localhost:9092]
+	client.dns.lookup = use_all_dns_ips
+	config.providers = []
+	connector.client.config.override.policy = All
+	header.converter = class org.apache.kafka.connect.storage.SimpleHeaderConverter
+	header.converter.plugin.version = null
+	key.converter = class org.apache.kafka.connect.json.JsonConverter
+	key.converter.plugin.version = null
+	listeners = [http://:8083]
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	offset.flush.interval.ms = 60000
+	offset.flush.timeout.ms = 5000
+	offset.storage.file.filename = /tmp/airbyte-debezium-state8371059795889817727/offset.dat
+	plugin.discovery = hybrid_warn
+	plugin.path = null
+	response.http.headers.config = 
+	rest.advertised.host.name = null
+	rest.advertised.listener = null
+	rest.advertised.port = null
+	rest.extension.classes = []
+	ssl.cipher.suites = null
+	ssl.client.auth = none
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	task.shutdown.graceful.timeout.ms = 5000
+	topic.creation.enable = true
+	topic.tracking.allow.reset = true
+	topic.tracking.enable = true
+	value.converter = class org.apache.kafka.connect.json.JsonConverter
+	value.converter.plugin.version = null
+
+1796804382672  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-acquire-resources i.a.c.r.FeedReader(acquirePartitionReaderResources):268 acquired resources to read partition 1 for 'global' in round 1
+1796804382673  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):278 reading partition 1 for 'global' in round 1
+1796804382675  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-read o.a.k.c.s.FileOffsetBackingStore(start):64 Starting FileOffsetBackingStore with file /tmp/airbyte-debezium-state8371059795889817727/offset.dat
+1796804382685  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-read o.a.k.c.s.FileOffsetBackingStore(stop):72 Stopped FileOffsetBackingStore
+1796804382699  INFO DefaultDispatcher-worker-2#read i.a.c.r.ReadOperation$execute$1$1$1(invokeSuspend):83 coroutine state:
+read
+ └─global
+    └─global-round-1-partition-1-read
+
+1796804382703  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-read o.a.k.c.c.AbstractConfig(logAll):380 JsonConverterConfig values: 
+	converter.type = key
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 1000
+	schemas.enable = false
+
+1796804382704  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-read o.a.k.c.c.AbstractConfig(logAll):380 JsonConverterConfig values: 
+	converter.type = value
+	decimal.format = BASE64
+	replace.null.with.default = false
+	schemas.cache.size = 1000
+	schemas.enable = false
+
+1796804382707  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-read o.a.k.c.c.AbstractConfig(logAll):380 EmbeddedWorkerConfig values: 
+	access.control.allow.methods = 
+	access.control.allow.origin = 
+	admin.listeners = null
+	bootstrap.servers = [localhost:9092]
+	client.dns.lookup = use_all_dns_ips
+	config.providers = []
+	connector.client.config.override.policy = All
+	header.converter = class org.apache.kafka.connect.storage.SimpleHeaderConverter
+	header.converter.plugin.version = null
+	key.converter = class org.apache.kafka.connect.json.JsonConverter
+	key.converter.plugin.version = null
+	listeners = [http://:8083]
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	offset.flush.interval.ms = 60000
+	offset.flush.timeout.ms = 5000
+	offset.storage.file.filename = /tmp/airbyte-debezium-state8371059795889817727/offset.dat
+	offset.storage.partitions = null
+	offset.storage.replication.factor = null
+	offset.storage.topic = 
+	plugin.discovery = hybrid_warn
+	plugin.path = null
+	response.http.headers.config = 
+	rest.advertised.host.name = null
+	rest.advertised.listener = null
+	rest.advertised.port = null
+	rest.extension.classes = []
+	ssl.cipher.suites = null
+	ssl.client.auth = none
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	task.shutdown.graceful.timeout.ms = 5000
+	topic.creation.enable = true
+	topic.tracking.allow.reset = true
+	topic.tracking.enable = true
+	value.converter = class org.apache.kafka.connect.json.JsonConverter
+	value.converter.plugin.version = null
+
+1796804382709  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-read o.a.k.c.c.AbstractConfig(logAll):380 JsonConverterConfig values: 
+	converter.type = key
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 1000
+	schemas.enable = false
+
+1796804382709  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-read o.a.k.c.c.AbstractConfig(logAll):380 JsonConverterConfig values: 
+	converter.type = value
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 1000
+	schemas.enable = false
+
+1796804382709  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-read i.a.c.r.c.CdcPartitionReader(run):178 Running Debezium engine version 3.4.3.Final.
+1796804382710  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(setEngineState):783 Engine state has changed from 'CREATING' to 'INITIALIZING'
+1796804382710  INFO DefaultDispatcher-worker-2 i.a.c.r.c.CdcPartitionReader(startWatchdog):289 Starting watchdog with timeout of 120 seconds
+1796804382728  INFO debezium-engine i.d.c.CommonConnectorConfig(getSourceInfoStructMaker):2186 Loading the custom source info struct maker plugin: io.debezium.connector.postgresql.PostgresSourceInfoStructMaker
+1796804382735  WARN debezium-engine i.d.c.p.PostgresConnectorConfig(logLsnFlushModeInfo):1690 Using LSN flush mode 'manual': LSN will NOT be flushed to the database and WAL logs will NOT be cleared automatically. User is responsible for external LSN management.
+1796804382735  INFO debezium-engine i.d.c.p.PostgresConnectorConfig(logOffsetSlotMismatchStrategyInfo):1742 Using offset mismatch strategy 'no_validation': Connector will not validate slot position and will attempt to stream from the stored offset. Slot recreation is not detected.
+1796804382735  INFO debezium-engine i.d.u.Threads(threadFactory):294 Requested thread factory for component PostgresConnector, id = comercial_andina named = connection-validation
+1796804382736  INFO debezium-engine i.d.u.Threads$3(newThread):311 Creating thread debezium-postgresconnector-comercial_andina-connection-validation
+1796804382746  INFO debezium-postgresconnector-comercial_andina-connection-validation i.d.c.p.PostgresConnector(testConnection):174 Successfully tested connection for jdbc:postgresql://172.28.0.1:5433/comercial_andina with user 'airbyte'
+1796804382753  INFO debezium-postgresconnector-comercial_andina-connection-validation i.d.u.Threads(threadFactory):294 Requested thread factory for component JdbcConnection, id = JdbcConnection named = jdbc-connection-close
+1796804382754  INFO debezium-postgresconnector-comercial_andina-connection-validation i.d.u.Threads$3(newThread):311 Creating thread debezium-jdbcconnection-JdbcConnection-jdbc-connection-close
+1796804382754  INFO debezium-jdbcconnection-JdbcConnection-jdbc-connection-close i.d.j.JdbcConnection(lambda$doClose$4):980 Connection gracefully closed
+1796804382759  INFO debezium-engine o.a.k.c.c.AbstractConfig(logAll):380 JsonConverterConfig values: 
+	converter.type = key
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 1000
+	schemas.enable = false
+
+1796804382759  INFO debezium-engine o.a.k.c.s.FileOffsetBackingStore(start):64 Starting FileOffsetBackingStore with file /tmp/airbyte-debezium-state8371059795889817727/offset.dat
+1796804382762  INFO debezium-engine i.a.c.r.c.CdcPartitionReader$ConnectorCallback(connectorStarted):540 Debezium connector started
+1796804382763  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(setEngineState):783 Engine state has changed from 'INITIALIZING' to 'CREATING_TASKS'
+1796804382769  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(setEngineState):783 Engine state has changed from 'CREATING_TASKS' to 'STARTING_TASKS'
+1796804382769  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(startSourceTasks):460 Waiting max. for 300000 ms for individual source tasks to start.
+1796804382769  INFO pool-2-thread-1 i.d.c.CommonConnectorConfig(getSourceInfoStructMaker):2186 Loading the custom source info struct maker plugin: io.debezium.connector.postgresql.PostgresSourceInfoStructMaker
+1796804382770  WARN pool-2-thread-1 i.d.c.p.PostgresConnectorConfig(logLsnFlushModeInfo):1690 Using LSN flush mode 'manual': LSN will NOT be flushed to the database and WAL logs will NOT be cleared automatically. User is responsible for external LSN management.
+1796804382770  INFO pool-2-thread-1 i.d.c.p.PostgresConnectorConfig(logOffsetSlotMismatchStrategyInfo):1742 Using offset mismatch strategy 'no_validation': Connector will not validate slot position and will attempt to stream from the stored offset. Slot recreation is not detected.
+1796804382772  INFO pool-2-thread-1 i.d.o.e.NoOpLineageEmitter(<init>):33 You are using a no-op lineage emitter. If you want to emit open lineage event, please set 'openlineage.integration.enabled=true'
+1796804382773  INFO pool-2-thread-1 i.d.c.c.BaseSourceTask(start):264 Starting PostgresConnectorTask with configuration:
+   connector.class = io.debezium.connector.postgresql.PostgresConnector
+   max.queue.size = 8192
+   slot.name = airbyte_slot
+   record.processing.shutdown.timeout.ms = 300000
+   publication.name = airbyte_publication
+   record.processing.order = ORDERED
+   database.prepareThreshold = 0
+   value.converter.replace.null.with.default = false
+   lsn.flush.mode = manual
+   database.sslmode = disable
+   topic.prefix = comercial_andina
+   decimal.handling.mode = string
+   airbyte.heartbeat.timeout.seconds = 120
+   offset.storage.file.filename = /tmp/airbyte-debezium-state8371059795889817727/offset.dat
+   record.processing.threads = 
+   errors.retry.delay.initial.ms = 299
+   converters = datetime
+   datetime.type = io.airbyte.integrations.source.postgres.cdc.PostgresCustomConverter
+   value.converter = org.apache.kafka.connect.json.JsonConverter
+   key.converter = org.apache.kafka.connect.json.JsonConverter
+   database.tcpKeepAlive = true
+   publication.autocreate.mode = disabled
+   database.user = airbyte
+   database.dbname = comercial_andina
+   offset.storage = org.apache.kafka.connect.storage.FileOffsetBackingStore
+   max.queue.size.in.bytes = 268435456
+   errors.retry.delay.max.ms = 300
+   offset.flush.timeout.ms = 5000
+   heartbeat.interval.ms = 10000
+   schema.history.internal.skip.unparseable.ddl = true
+   column.include.list = \Qpublic.clientes\E\.(\Qid\E|\Qemail\E|\Qcedula\E|\Qciudad\E|\Qnombre\E|\Qcreated_at\E|\Qupdated_at\E),\Qpublic.facturas\E\.(\Qid\E|\Qtotal\E|\Qestado\E|\Qnumero\E|\Qcliente_id\E|\Qcreated_at\E|\Qupdated_at\E)
+   plugin.name = pgoutput
+   database.connectTimeout = 10
+   database.port = 5433
+   offset.flush.interval.ms = 60000
+   key.converter.schemas.enable = false
+   internal.task.management.timeout.ms = 300000
+   record.processing.with.serial.consumer = false
+   include.unknown.datatypes = true
+   errors.max.retries = 0
+   database.hostname = 172.28.0.1
+   database.password = ********
+   value.converter.schemas.enable = false
+   name = comercial_andina
+   max.batch.size = 2048
+   table.include.list = \Qpublic.clientes\E,\Qpublic.facturas\E
+   snapshot.mode = initial
+
+1796804382773  INFO pool-2-thread-1 i.d.c.CommonConnectorConfig(getSourceInfoStructMaker):2186 Loading the custom source info struct maker plugin: io.debezium.connector.postgresql.PostgresSourceInfoStructMaker
+1796804382774  WARN pool-2-thread-1 i.d.c.p.PostgresConnectorConfig(logLsnFlushModeInfo):1690 Using LSN flush mode 'manual': LSN will NOT be flushed to the database and WAL logs will NOT be cleared automatically. User is responsible for external LSN management.
+1796804382774  INFO pool-2-thread-1 i.d.c.p.PostgresConnectorConfig(logOffsetSlotMismatchStrategyInfo):1742 Using offset mismatch strategy 'no_validation': Connector will not validate slot position and will attempt to stream from the stored offset. Slot recreation is not detected.
+1796804382775  INFO pool-2-thread-1 i.d.c.CommonConnectorConfig(getTopicNamingStrategy):1846 Loading the custom topic naming strategy plugin: io.debezium.schema.SchemaTopicNamingStrategy
+1796804382780  INFO pool-2-thread-1 i.d.u.Threads(threadFactory):294 Requested thread factory for component JdbcConnection, id = JdbcConnection named = jdbc-connection-close
+1796804382781  INFO pool-2-thread-1 i.d.u.Threads$3(newThread):311 Creating thread debezium-jdbcconnection-JdbcConnection-jdbc-connection-close
+1796804382781  INFO debezium-jdbcconnection-JdbcConnection-jdbc-connection-close i.d.j.JdbcConnection(lambda$doClose$4):980 Connection gracefully closed
+1796804382795  WARN pool-2-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13616, name:_pg_user_mappings] is already mapped
+1796804382796  WARN pool-2-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13290, name:cardinal_number] is already mapped
+1796804382796  WARN pool-2-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13293, name:character_data] is already mapped
+1796804382796  WARN pool-2-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13295, name:sql_identifier] is already mapped
+1796804382796  WARN pool-2-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13301, name:time_stamp] is already mapped
+1796804382796  WARN pool-2-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13303, name:yes_or_no] is already mapped
+1796804382815  INFO pool-2-thread-1 i.d.c.c.BaseSourceTask(getPreviousOffsets):602 Found previous partition offset PostgresPartition [sourcePartition={server=comercial_andina}]: {lsn_proc=26928744, lsn_commit=26928744, lsn=26928744, txId=762, ts_usec=1796803935205356}
+1796804382826  WARN pool-2-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13616, name:_pg_user_mappings] is already mapped
+1796804382826  WARN pool-2-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13290, name:cardinal_number] is already mapped
+1796804382827  WARN pool-2-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13293, name:character_data] is already mapped
+1796804382827  WARN pool-2-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13295, name:sql_identifier] is already mapped
+1796804382827  WARN pool-2-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13301, name:time_stamp] is already mapped
+1796804382827  WARN pool-2-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13303, name:yes_or_no] is already mapped
+1796804382831  INFO pool-2-thread-1 i.d.c.p.PostgresConnectorTask(start):174 Guardrail validation skipped
+1796804382834  INFO pool-2-thread-1 i.d.c.p.c.PostgresConnection(readReplicationSlotInfo):359 Obtained valid replication slot ReplicationSlot [active=false, latestFlushedLsn=LSN{0/19AE668}, catalogXmin=762]
+1796804382835  INFO pool-2-thread-1 i.d.c.p.c.PostgresConnection(validateLogPosition):892 Slot 'airbyte_slot' has restart LSN 'LSN{0/19AE630}'
+1796804382840  INFO pool-2-thread-1 i.d.c.p.PostgresConnectorTask(start):188 Found previous offset PostgresOffsetContext [sourceInfoSchema=Schema{io.debezium.connector.postgresql.Source:STRUCT}, sourceInfo=source_info[server='comercial_andina'db='comercial_andina', lsn=LSN{0/19AE668}, txId=762, lastCommitLsn=LSN{0/19AE668}, timestamp=2026-12-09T08:12:15.205356Z, snapshot=FALSE, schema=, table=], lastSnapshotRecord=false, lastCompletelyProcessedLsn=LSN{0/19AE668}, lastCommitLsn=LSN{0/19AE668}, streamingStoppingLsn=null, transactionContext=TransactionContext [currentTransactionId=null, perTableEventCount={}, totalEventCount=0], incrementalSnapshotContext=IncrementalSnapshotContext [windowOpened=false, chunkEndPosition=null, dataCollectionsToSnapshot=[], lastEventKeySent=null, maximumKey=null]]
+1796804382842  INFO pool-2-thread-1 i.d.c.p.PostgresConnectorTask(getSlotState):329 user 'airbyte' connected to database 'comercial_andina' on PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit with roles:
+	role 'airbyte' [superuser: false, replication: true, inherit: true, create role: false, create db: false, can log in: true]
+1796804382843  INFO pool-2-thread-1 i.d.c.p.c.PostgresConnection(readReplicationSlotInfo):359 Obtained valid replication slot ReplicationSlot [active=false, latestFlushedLsn=LSN{0/19AE668}, catalogXmin=762]
+1796804382852  INFO pool-2-thread-1 i.d.u.Threads(threadFactory):294 Requested thread factory for component PostgresConnector, id = comercial_andina named = SignalProcessor
+1796804382856  INFO pool-2-thread-1 i.d.c.CommonConnectorConfig(getTopicNamingStrategy):1846 Loading the custom topic naming strategy plugin: io.debezium.schema.SchemaTopicNamingStrategy
+1796804382862  INFO pool-2-thread-1 i.d.u.Threads(threadFactory):294 Requested thread factory for component PostgresConnector, id = comercial_andina named = change-event-source-coordinator
+1796804382862  INFO pool-2-thread-1 i.d.u.Threads(threadFactory):294 Requested thread factory for component PostgresConnector, id = comercial_andina named = blocking-snapshot
+1796804382865  INFO pool-2-thread-1 i.d.u.Threads$3(newThread):311 Creating thread debezium-postgresconnector-comercial_andina-change-event-source-coordinator
+1796804382866  INFO debezium-engine i.a.c.r.c.CdcPartitionReader$ConnectorCallback(taskStarted):548 Debezium task started
+1796804382866  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(startSourceTasks):500 All tasks have started successfully.
+1796804382867  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(setEngineState):783 Engine state has changed from 'STARTING_TASKS' to 'POLLING_TASKS'
+1796804382867  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(selectRecordProcessor):573 Using io.debezium.embedded.async.ParallelSmtAndConvertConsumerProcessor processor
+1796804382903  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.p.ChangeEventSourceCoordinator(lambda$start$0):138 Metrics registered
+1796804382903  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.p.ChangeEventSourceCoordinator(lambda$start$0):141 Context created
+1796804382906  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.PostgresSnapshotChangeEventSource(getSnapshottingTask):77 A previous offset indicating a completed snapshot has been found.
+1796804382907  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.PostgresSnapshotChangeEventSource(getSnapshottingTask):85 According to the connector configuration no snapshot will be executed
+1796804382907  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.p.ChangeEventSourceCoordinator(doSnapshot):312 Snapshot ended with SnapshotResult [status=SKIPPED, offset=PostgresOffsetContext [sourceInfoSchema=Schema{io.debezium.connector.postgresql.Source:STRUCT}, sourceInfo=source_info[server='comercial_andina'db='comercial_andina', lsn=LSN{0/19AE668}, txId=762, lastCommitLsn=LSN{0/19AE668}, timestamp=2026-12-09T08:12:15.205356Z, snapshot=FALSE, schema=, table=], lastSnapshotRecord=false, lastCompletelyProcessedLsn=LSN{0/19AE668}, lastCommitLsn=LSN{0/19AE668}, streamingStoppingLsn=null, transactionContext=TransactionContext [currentTransactionId=null, perTableEventCount={}, totalEventCount=0], incrementalSnapshotContext=IncrementalSnapshotContext [windowOpened=false, chunkEndPosition=null, dataCollectionsToSnapshot=[], lastEventKeySent=null, maximumKey=null]]]
+1796804382909  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads(threadFactory):294 Requested thread factory for component PostgresStreamingChangeEventSource, id = comercial_andina named = lsn-flush
+1796804382909  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.p.ChangeEventSourceCoordinator(streamingConnected):505 Connected metrics set to 'true'
+1796804382940  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.PostgresSchema(printReplicaIdentityInfo):107 REPLICA IDENTITY for 'public.facturas' is 'DEFAULT'; UPDATE and DELETE events will contain previous values only for PK columns
+1796804382940  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.PostgresSchema(printReplicaIdentityInfo):107 REPLICA IDENTITY for 'public.clientes' is 'DEFAULT'; UPDATE and DELETE events will contain previous values only for PK columns
+1796804382945  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.a.i.s.p.o.t.DateTimeConverter(convertToTimestampWithTimezone):93 Unknown class for Timestamp with time zone data type class java.lang.String
+1796804382952  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.p.s.SignalProcessor(start):116 SignalProcessor started. Scheduling it every 5000ms
+1796804382952  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads$3(newThread):311 Creating thread debezium-postgresconnector-comercial_andina-SignalProcessor
+1796804382953  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.p.ChangeEventSourceCoordinator(streamEvents):338 Starting streaming
+1796804382953  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.PostgresStreamingChangeEventSource(execute):172 Retrieved latest position from stored offset 'LSN{0/19AE668}'
+1796804382953  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.c.WalPositionLocator(<init>):55 Looking for WAL restart position for last commit LSN 'LSN{0/19AE668}' and last change LSN 'LSN{0/19AE668}'
+1796804382953  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.c.PostgresReplicationConnection(initPublication):219 Initializing PgOutput logical decoder publication
+1796804382964  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.c.PostgresConnection(readReplicationSlotInfo):359 Obtained valid replication slot ReplicationSlot [active=false, latestFlushedLsn=LSN{0/19AE668}, catalogXmin=762]
+1796804382965  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads(threadFactory):294 Requested thread factory for component JdbcConnection, id = JdbcConnection named = jdbc-connection-close
+1796804382965  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads$3(newThread):311 Creating thread debezium-jdbcconnection-JdbcConnection-jdbc-connection-close
+1796804382967  INFO debezium-jdbcconnection-JdbcConnection-jdbc-connection-close i.d.j.JdbcConnection(lambda$doClose$4):980 Connection gracefully closed
+1796804382969  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.c.PostgresReplicationConnection(startPgReplicationStream):1071 Starting replication stream from LSN LSN{0/19AE668} with automaticFlush=false (mode=MANUAL)
+1796804382981  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads(threadFactory):294 Requested thread factory for component PostgresConnector, id = comercial_andina named = keep-alive
+1796804382981  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads$3(newThread):311 Creating thread debezium-postgresconnector-comercial_andina-keep-alive
+1796804382982  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.PostgresStreamingChangeEventSource(searchWalPosition):413 Searching for WAL resume position
+1796804383490  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.c.WalPositionLocator(resumeFromLsn):78 First LSN 'LSN{0/19CFA88}' received
+1796804383497  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.c.WalPositionLocator(resumeFromLsn):115 Received COMMIT LSN 'LSN{0/19CFF58}' larger than than last stored commit LSN 'LSN{0/19AE668}'
+1796804383498  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.c.WalPositionLocator(resumeFromLsn):127 Will restart from LSN 'LSN{0/19CFA88}' that is start of the first unprocessed transaction
+1796804383498  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.PostgresStreamingChangeEventSource(searchWalPosition):435 WAL resume position 'LSN{0/19CFA88}' discovered
+1796804383498  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads(threadFactory):294 Requested thread factory for component JdbcConnection, id = JdbcConnection named = jdbc-connection-close
+1796804383498  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads$3(newThread):311 Creating thread debezium-jdbcconnection-JdbcConnection-jdbc-connection-close
+1796804383499  INFO debezium-jdbcconnection-JdbcConnection-jdbc-connection-close i.d.j.JdbcConnection(lambda$doClose$4):980 Connection gracefully closed
+1796804383499  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads(threadFactory):294 Requested thread factory for component JdbcConnection, id = JdbcConnection named = jdbc-connection-close
+1796804383499  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads$3(newThread):311 Creating thread debezium-jdbcconnection-JdbcConnection-jdbc-connection-close
+1796804383499  INFO debezium-jdbcconnection-JdbcConnection-jdbc-connection-close i.d.j.JdbcConnection(lambda$doClose$4):980 Connection gracefully closed
+1796804383503  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.c.PostgresReplicationConnection(initPublication):219 Initializing PgOutput logical decoder publication
+1796804383504  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.c.PostgresReplicationConnection(startPgReplicationStream):1071 Starting replication stream from LSN LSN{0/19AE668} with automaticFlush=false (mode=MANUAL)
+1796804383515  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads(threadFactory):294 Requested thread factory for component PostgresConnector, id = comercial_andina named = keep-alive
+1796804383516  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads$3(newThread):311 Creating thread debezium-postgresconnector-comercial_andina-keep-alive
+1796804383516  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.PostgresStreamingChangeEventSource(processMessages):255 Processing messages
+1796804383516  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.c.WalPositionLocator(skipMessage):159 Message with LSN 'LSN{0/19CFA88}' arrived, switching off the filtering
+1796804383872  INFO pool-2-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(accept):325 Received first event from Debezium, stopping watchdog
+1796804383894  INFO pool-2-thread-1 i.d.u.Threads$3(newThread):311 Creating thread debezium-postgresstreamingchangeeventsource-comercial_andina-lsn-flush
+1796804393414  INFO pool-2-thread-1 i.d.c.c.BaseSourceTask(logStatistics):380 6 records sent during previous 00:00:10.646, last recorded offset of {server=comercial_andina} partition is {lsn_proc=27080768, messageType=COMMIT, lsn_commit=27080768, lsn=27080768, txId=766, ts_usec=1796804368257625}
+1796804393414  INFO pool-2-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):461 Heartbeat progressing to position: PostgresSourceCdcPosition(lsnCommit=LSN{0/19D3840}, lsn=LSN{0/19D3840})
+1796804403519  INFO pool-2-thread-1 i.d.c.c.BaseSourceTask(logStatistics):380 1 records sent during previous 00:00:10.105, last recorded offset of {server=comercial_andina} partition is {lsn_proc=27080768, messageType=COMMIT, lsn_commit=27080768, lsn=27080768, txId=766, ts_usec=1796804368257625}
+1796804403519  INFO pool-2-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 10s
+1796804413540  INFO pool-2-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 20s
+1796804423559  INFO pool-2-thread-1 i.d.c.c.BaseSourceTask(logStatistics):380 2 records sent during previous 00:00:20.041, last recorded offset of {server=comercial_andina} partition is {lsn_proc=27080768, messageType=COMMIT, lsn_commit=27080768, lsn=27080768, txId=766, ts_usec=1796804368257625}
+1796804423560  INFO pool-2-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 30s
+1796804434166  INFO pool-2-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 40s
+1796804444186  INFO pool-2-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 50s
+1796804454208  INFO pool-2-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 60s
+1796804464228  INFO pool-2-thread-1 i.d.c.c.BaseSourceTask(logStatistics):380 4 records sent during previous 00:00:40.668, last recorded offset of {server=comercial_andina} partition is {lsn_proc=27080768, messageType=COMMIT, lsn_commit=27080768, lsn=27080768, txId=766, ts_usec=1796804368257625}
+1796804464228  INFO pool-2-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 70s
+1796804474336  INFO pool-2-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 80s
+1796804484857  INFO pool-2-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 91s
+1796804494878  INFO pool-2-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 101s
+1796804504985  INFO pool-2-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 111s
+1796804515009  INFO pool-2-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):465 Heartbeat timeout: no progress for 2 minutes. Last position: PostgresSourceCdcPosition(lsnCommit=LSN{0/19D3840}, lsn=LSN{0/19D3840}), current: PostgresSourceCdcPosition(lsnCommit=LSN{0/19D3840}, lsn=LSN{0/19D3840})
+1796804515009  INFO pool-2-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(accept):343 Shutting down Debezium engine: heartbeat position has not progressed for an extended period, indicating database is idle.
+1796804515013  INFO DefaultDispatcher-worker-2 i.d.e.a.AsyncEmbeddedEngine(setEngineState):783 Engine state has changed from 'POLLING_TASKS' to 'STOPPING'
+1796804515013  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(runTasksPolling):541 Task interrupted while polling.
+1796804515014  INFO pool-2-thread-1 i.d.c.c.BaseSourceTask(stop):500 Stopping down connector
+1796804515274  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads(threadFactory):294 Requested thread factory for component JdbcConnection, id = JdbcConnection named = jdbc-connection-close
+1796804515274  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads$3(newThread):311 Creating thread debezium-jdbcconnection-JdbcConnection-jdbc-connection-close
+1796804515275  INFO debezium-jdbcconnection-JdbcConnection-jdbc-connection-close i.d.j.JdbcConnection(lambda$doClose$4):980 Connection gracefully closed
+1796804515275  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads(threadFactory):294 Requested thread factory for component JdbcConnection, id = JdbcConnection named = jdbc-connection-close
+1796804515275  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads$3(newThread):311 Creating thread debezium-jdbcconnection-JdbcConnection-jdbc-connection-close
+1796804515276  INFO debezium-jdbcconnection-JdbcConnection-jdbc-connection-close i.d.j.JdbcConnection(lambda$doClose$4):980 Connection gracefully closed
+1796804515276  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.p.ChangeEventSourceCoordinator(streamEvents):340 Finished streaming
+1796804515276  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.p.ChangeEventSourceCoordinator(streamingConnected):505 Connected metrics set to 'false'
+1796804515277  INFO pool-2-thread-1 i.d.p.s.SignalProcessor(stop):138 SignalProcessor stopped
+1796804515277  INFO pool-2-thread-1 i.d.s.DefaultServiceRegistry(close):105 Debezium ServiceRegistry stopped.
+1796804515278  INFO pool-2-thread-1 i.d.u.Threads(threadFactory):294 Requested thread factory for component JdbcConnection, id = JdbcConnection named = jdbc-connection-close
+1796804515278  INFO pool-2-thread-1 i.d.u.Threads$3(newThread):311 Creating thread debezium-jdbcconnection-JdbcConnection-jdbc-connection-close
+1796804515278  INFO debezium-jdbcconnection-JdbcConnection-jdbc-connection-close i.d.j.JdbcConnection(lambda$doClose$4):980 Connection gracefully closed
+1796804515279  INFO DefaultDispatcher-worker-2 i.d.e.a.AsyncEmbeddedEngine(stopSourceTasks):680 Stopped task #1 out of 1 tasks (it took 265 ms to stop the task).
+1796804515279  INFO DefaultDispatcher-worker-2 i.a.c.r.c.CdcPartitionReader$ConnectorCallback(taskStopped):552 Debezium Task stopped
+1796804515279  INFO DefaultDispatcher-worker-2 o.a.k.c.s.FileOffsetBackingStore(stop):72 Stopped FileOffsetBackingStore
+1796804515280  INFO DefaultDispatcher-worker-2 i.a.c.r.c.CdcPartitionReader$ConnectorCallback(connectorStopped):544 Debezium connector stopped
+1796804515280  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(finishShutDown):353 Engine is stopped.
+1796804515281  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(setEngineState):783 Engine state has changed from 'STOPPING' to 'STOPPED'
+1796804515281  INFO debezium-engine i.a.c.r.c.CdcPartitionReader$CompletionCallback(handle):528 Debezium engine has shut down successfully: Connector 'io.debezium.connector.postgresql.PostgresConnector' completed normally.
+1796804515283  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-read i.a.c.r.c.CdcPartitionReader(run):245 Debezium Engine has shut down and relinquished control, summary: {debezium-version=3.4.3.Final, records-emitted=4, records-discarded=0, heartbeats=13, tombstones=1, events=18, events-without-source-record=0, source-records-without-position=0, event-values-without-position=0, close-reason=HEARTBEAT_NOT_PROGRESSING}.
+1796804515283  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):292 completed reading partition 1 for 'global' in round 1
+1796804515284  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-read o.a.k.c.s.FileOffsetBackingStore(start):64 Starting FileOffsetBackingStore with file /tmp/airbyte-debezium-state8371059795889817727/offset.dat
+1796804515286  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-read o.a.k.c.s.FileOffsetBackingStore(stop):72 Stopped FileOffsetBackingStore
+1796804515286  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):304 releasing resources acquired to read partition 1 for 'global' in round 1
+1796804515291  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-read o.a.k.c.s.FileOffsetBackingStore(stop):72 Stopped FileOffsetBackingStore
+1796804515295  INFO DefaultDispatcher-worker-4#global-round-1-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):314 read 4 record(s) from partition 1 for 'global' in round 1
+1796804515299  INFO DefaultDispatcher-worker-4#global i.a.c.r.FeedReader(awaitAllPartitionReaders):372 processing result (success = true) from reading partition 1 / 1 for 'global'
+1796804515299  INFO DefaultDispatcher-worker-4#global i.a.c.r.FeedReader(awaitAllPartitionReaders):393 updated state of 'global', moved it 4 record(s) forward
+1796804515300  INFO DefaultDispatcher-worker-4#global i.a.c.r.FeedReader(maybeCheckpoint):446 checkpoint of 1 state message(s)
+1796804515301  INFO DefaultDispatcher-worker-4#global-round-2-partition-creator-factory-acquire-resources-io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory@2e4911bd i.a.c.r.FeedReader(acquirePartitionsCreatorFactoryResources):146 acquired resources to make partitions creator factory 'CdcPartitionsCreatorFactory' for 'global' in round 2
+1796804515302  INFO DefaultDispatcher-worker-4#global i.a.c.r.FeedReader(createPartitions):116 Attempting bootstrap using class io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory.
+1796804515302  INFO DefaultDispatcher-worker-4#global-round-2-make-partitions-creator i.a.c.r.FeedReader(makePartitionsCreatorWithResources):180 releasing resources acquired to make partitions creator factory for 'global'
+1796804515302  INFO DefaultDispatcher-worker-2#global-round-2-acquire-resources i.a.c.r.FeedReader(acquirePartitionsCreatorResources):167 acquired resources to create partitions for 'global' in round 2
+1796804515302  INFO DefaultDispatcher-worker-3#global-round-2-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):196 creating partitions for 'global' in round 2
+1796804515303  INFO DefaultDispatcher-worker-3#global-round-2-create-partitions i.a.c.r.c.CdcPartitionsCreator(run):147 Current position 'PostgresSourceCdcPosition(lsnCommit=LSN{0/19D3840}, lsn=LSN{0/19D3840})' does not exceed target position 'PostgresSourceCdcPosition(lsnCommit=LSN{0/19D3878}, lsn=LSN{0/19D3878})'.
+1796804515303  INFO DefaultDispatcher-worker-3#global-round-2-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):200 releasing resources acquired to create partitions for 'global' in round 2
+1796804515305  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-acquire-resources o.a.k.c.c.AbstractConfig(logAll):380 JsonConverterConfig values: 
+	converter.type = key
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 1000
+	schemas.enable = false
+
+1796804515305  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-acquire-resources o.a.k.c.c.AbstractConfig(logAll):380 StandaloneConfig values: 
+	access.control.allow.methods = 
+	access.control.allow.origin = 
+	admin.listeners = null
+	bootstrap.servers = [localhost:9092]
+	client.dns.lookup = use_all_dns_ips
+	config.providers = []
+	connector.client.config.override.policy = All
+	header.converter = class org.apache.kafka.connect.storage.SimpleHeaderConverter
+	header.converter.plugin.version = null
+	key.converter = class org.apache.kafka.connect.json.JsonConverter
+	key.converter.plugin.version = null
+	listeners = [http://:8083]
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	offset.flush.interval.ms = 60000
+	offset.flush.timeout.ms = 5000
+	offset.storage.file.filename = /tmp/airbyte-debezium-state8405139798113500951/offset.dat
+	plugin.discovery = hybrid_warn
+	plugin.path = null
+	response.http.headers.config = 
+	rest.advertised.host.name = null
+	rest.advertised.listener = null
+	rest.advertised.port = null
+	rest.extension.classes = []
+	ssl.cipher.suites = null
+	ssl.client.auth = none
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	task.shutdown.graceful.timeout.ms = 5000
+	topic.creation.enable = true
+	topic.tracking.allow.reset = true
+	topic.tracking.enable = true
+	value.converter = class org.apache.kafka.connect.json.JsonConverter
+	value.converter.plugin.version = null
+
+1796804515306  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-acquire-resources i.a.c.r.FeedReader(acquirePartitionReaderResources):268 acquired resources to read partition 1 for 'global' in round 2
+1796804515306  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):278 reading partition 1 for 'global' in round 2
+1796804515306  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-read o.a.k.c.s.FileOffsetBackingStore(start):64 Starting FileOffsetBackingStore with file /tmp/airbyte-debezium-state8405139798113500951/offset.dat
+1796804515307  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-read o.a.k.c.s.FileOffsetBackingStore(stop):72 Stopped FileOffsetBackingStore
+1796804515308  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-read o.a.k.c.c.AbstractConfig(logAll):380 JsonConverterConfig values: 
+	converter.type = key
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 1000
+	schemas.enable = false
+
+1796804515309  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-read o.a.k.c.c.AbstractConfig(logAll):380 JsonConverterConfig values: 
+	converter.type = value
+	decimal.format = BASE64
+	replace.null.with.default = false
+	schemas.cache.size = 1000
+	schemas.enable = false
+
+1796804515309  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-read o.a.k.c.c.AbstractConfig(logAll):380 EmbeddedWorkerConfig values: 
+	access.control.allow.methods = 
+	access.control.allow.origin = 
+	admin.listeners = null
+	bootstrap.servers = [localhost:9092]
+	client.dns.lookup = use_all_dns_ips
+	config.providers = []
+	connector.client.config.override.policy = All
+	header.converter = class org.apache.kafka.connect.storage.SimpleHeaderConverter
+	header.converter.plugin.version = null
+	key.converter = class org.apache.kafka.connect.json.JsonConverter
+	key.converter.plugin.version = null
+	listeners = [http://:8083]
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	offset.flush.interval.ms = 60000
+	offset.flush.timeout.ms = 5000
+	offset.storage.file.filename = /tmp/airbyte-debezium-state8405139798113500951/offset.dat
+	offset.storage.partitions = null
+	offset.storage.replication.factor = null
+	offset.storage.topic = 
+	plugin.discovery = hybrid_warn
+	plugin.path = null
+	response.http.headers.config = 
+	rest.advertised.host.name = null
+	rest.advertised.listener = null
+	rest.advertised.port = null
+	rest.extension.classes = []
+	ssl.cipher.suites = null
+	ssl.client.auth = none
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	task.shutdown.graceful.timeout.ms = 5000
+	topic.creation.enable = true
+	topic.tracking.allow.reset = true
+	topic.tracking.enable = true
+	value.converter = class org.apache.kafka.connect.json.JsonConverter
+	value.converter.plugin.version = null
+
+1796804515309  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-read o.a.k.c.c.AbstractConfig(logAll):380 JsonConverterConfig values: 
+	converter.type = key
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 1000
+	schemas.enable = false
+
+1796804515310  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-read o.a.k.c.c.AbstractConfig(logAll):380 JsonConverterConfig values: 
+	converter.type = value
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 1000
+	schemas.enable = false
+
+1796804515310  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-read i.a.c.r.c.CdcPartitionReader(run):178 Running Debezium engine version 3.4.3.Final.
+1796804515310  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(setEngineState):783 Engine state has changed from 'CREATING' to 'INITIALIZING'
+1796804515310  INFO DefaultDispatcher-worker-4 i.a.c.r.c.CdcPartitionReader(startWatchdog):289 Starting watchdog with timeout of 120 seconds
+1796804515311  INFO debezium-engine i.d.c.CommonConnectorConfig(getSourceInfoStructMaker):2186 Loading the custom source info struct maker plugin: io.debezium.connector.postgresql.PostgresSourceInfoStructMaker
+1796804515311  WARN debezium-engine i.d.c.p.PostgresConnectorConfig(logLsnFlushModeInfo):1690 Using LSN flush mode 'manual': LSN will NOT be flushed to the database and WAL logs will NOT be cleared automatically. User is responsible for external LSN management.
+1796804515311  INFO debezium-engine i.d.c.p.PostgresConnectorConfig(logOffsetSlotMismatchStrategyInfo):1742 Using offset mismatch strategy 'no_validation': Connector will not validate slot position and will attempt to stream from the stored offset. Slot recreation is not detected.
+1796804515312  INFO debezium-engine i.d.u.Threads(threadFactory):294 Requested thread factory for component PostgresConnector, id = comercial_andina named = connection-validation
+1796804515312  INFO debezium-engine i.d.u.Threads$3(newThread):311 Creating thread debezium-postgresconnector-comercial_andina-connection-validation
+1796804515318  INFO debezium-postgresconnector-comercial_andina-connection-validation i.d.c.p.PostgresConnector(testConnection):174 Successfully tested connection for jdbc:postgresql://172.28.0.1:5433/comercial_andina with user 'airbyte'
+1796804515320  INFO debezium-postgresconnector-comercial_andina-connection-validation i.d.u.Threads(threadFactory):294 Requested thread factory for component JdbcConnection, id = JdbcConnection named = jdbc-connection-close
+1796804515320  INFO debezium-postgresconnector-comercial_andina-connection-validation i.d.u.Threads$3(newThread):311 Creating thread debezium-jdbcconnection-JdbcConnection-jdbc-connection-close
+1796804515321  INFO debezium-jdbcconnection-JdbcConnection-jdbc-connection-close i.d.j.JdbcConnection(lambda$doClose$4):980 Connection gracefully closed
+1796804515322  INFO debezium-engine o.a.k.c.c.AbstractConfig(logAll):380 JsonConverterConfig values: 
+	converter.type = key
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 1000
+	schemas.enable = false
+
+1796804515322  INFO debezium-engine o.a.k.c.s.FileOffsetBackingStore(start):64 Starting FileOffsetBackingStore with file /tmp/airbyte-debezium-state8405139798113500951/offset.dat
+1796804515322  INFO debezium-engine i.a.c.r.c.CdcPartitionReader$ConnectorCallback(connectorStarted):540 Debezium connector started
+1796804515322  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(setEngineState):783 Engine state has changed from 'INITIALIZING' to 'CREATING_TASKS'
+1796804515323  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(setEngineState):783 Engine state has changed from 'CREATING_TASKS' to 'STARTING_TASKS'
+1796804515323  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(startSourceTasks):460 Waiting max. for 300000 ms for individual source tasks to start.
+1796804515323  INFO pool-4-thread-1 i.d.c.CommonConnectorConfig(getSourceInfoStructMaker):2186 Loading the custom source info struct maker plugin: io.debezium.connector.postgresql.PostgresSourceInfoStructMaker
+1796804515324  WARN pool-4-thread-1 i.d.c.p.PostgresConnectorConfig(logLsnFlushModeInfo):1690 Using LSN flush mode 'manual': LSN will NOT be flushed to the database and WAL logs will NOT be cleared automatically. User is responsible for external LSN management.
+1796804515324  INFO pool-4-thread-1 i.d.c.p.PostgresConnectorConfig(logOffsetSlotMismatchStrategyInfo):1742 Using offset mismatch strategy 'no_validation': Connector will not validate slot position and will attempt to stream from the stored offset. Slot recreation is not detected.
+1796804515325  INFO pool-4-thread-1 i.d.c.c.BaseSourceTask(start):264 Starting PostgresConnectorTask with configuration:
+   connector.class = io.debezium.connector.postgresql.PostgresConnector
+   max.queue.size = 8192
+   slot.name = airbyte_slot
+   record.processing.shutdown.timeout.ms = 300000
+   publication.name = airbyte_publication
+   record.processing.order = ORDERED
+   database.prepareThreshold = 0
+   value.converter.replace.null.with.default = false
+   lsn.flush.mode = manual
+   database.sslmode = disable
+   topic.prefix = comercial_andina
+   decimal.handling.mode = string
+   airbyte.heartbeat.timeout.seconds = 120
+   offset.storage.file.filename = /tmp/airbyte-debezium-state8405139798113500951/offset.dat
+   record.processing.threads = 
+   errors.retry.delay.initial.ms = 299
+   converters = datetime
+   datetime.type = io.airbyte.integrations.source.postgres.cdc.PostgresCustomConverter
+   value.converter = org.apache.kafka.connect.json.JsonConverter
+   key.converter = org.apache.kafka.connect.json.JsonConverter
+   database.tcpKeepAlive = true
+   publication.autocreate.mode = disabled
+   database.user = airbyte
+   database.dbname = comercial_andina
+   offset.storage = org.apache.kafka.connect.storage.FileOffsetBackingStore
+   max.queue.size.in.bytes = 268435456
+   errors.retry.delay.max.ms = 300
+   offset.flush.timeout.ms = 5000
+   heartbeat.interval.ms = 10000
+   schema.history.internal.skip.unparseable.ddl = true
+   column.include.list = \Qpublic.clientes\E\.(\Qid\E|\Qemail\E|\Qcedula\E|\Qciudad\E|\Qnombre\E|\Qcreated_at\E|\Qupdated_at\E),\Qpublic.facturas\E\.(\Qid\E|\Qtotal\E|\Qestado\E|\Qnumero\E|\Qcliente_id\E|\Qcreated_at\E|\Qupdated_at\E)
+   plugin.name = pgoutput
+   database.connectTimeout = 10
+   database.port = 5433
+   offset.flush.interval.ms = 60000
+   key.converter.schemas.enable = false
+   internal.task.management.timeout.ms = 300000
+   record.processing.with.serial.consumer = false
+   include.unknown.datatypes = true
+   errors.max.retries = 0
+   database.hostname = 172.28.0.1
+   database.password = ********
+   value.converter.schemas.enable = false
+   name = comercial_andina
+   max.batch.size = 2048
+   table.include.list = \Qpublic.clientes\E,\Qpublic.facturas\E
+   snapshot.mode = initial
+
+1796804515325  INFO pool-4-thread-1 i.d.c.CommonConnectorConfig(getSourceInfoStructMaker):2186 Loading the custom source info struct maker plugin: io.debezium.connector.postgresql.PostgresSourceInfoStructMaker
+1796804515325  WARN pool-4-thread-1 i.d.c.p.PostgresConnectorConfig(logLsnFlushModeInfo):1690 Using LSN flush mode 'manual': LSN will NOT be flushed to the database and WAL logs will NOT be cleared automatically. User is responsible for external LSN management.
+1796804515325  INFO pool-4-thread-1 i.d.c.p.PostgresConnectorConfig(logOffsetSlotMismatchStrategyInfo):1742 Using offset mismatch strategy 'no_validation': Connector will not validate slot position and will attempt to stream from the stored offset. Slot recreation is not detected.
+1796804515325  INFO pool-4-thread-1 i.d.c.CommonConnectorConfig(getTopicNamingStrategy):1846 Loading the custom topic naming strategy plugin: io.debezium.schema.SchemaTopicNamingStrategy
+1796804515330  INFO pool-4-thread-1 i.d.u.Threads(threadFactory):294 Requested thread factory for component JdbcConnection, id = JdbcConnection named = jdbc-connection-close
+1796804515330  INFO pool-4-thread-1 i.d.u.Threads$3(newThread):311 Creating thread debezium-jdbcconnection-JdbcConnection-jdbc-connection-close
+1796804515330  INFO debezium-jdbcconnection-JdbcConnection-jdbc-connection-close i.d.j.JdbcConnection(lambda$doClose$4):980 Connection gracefully closed
+1796804515340  WARN pool-4-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13616, name:_pg_user_mappings] is already mapped
+1796804515340  WARN pool-4-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13290, name:cardinal_number] is already mapped
+1796804515341  WARN pool-4-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13293, name:character_data] is already mapped
+1796804515341  WARN pool-4-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13295, name:sql_identifier] is already mapped
+1796804515341  WARN pool-4-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13301, name:time_stamp] is already mapped
+1796804515341  WARN pool-4-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13303, name:yes_or_no] is already mapped
+1796804515344  INFO pool-4-thread-1 i.d.c.c.BaseSourceTask(getPreviousOffsets):602 Found previous partition offset PostgresPartition [sourcePartition={server=comercial_andina}]: {lsn_proc=27080768, messageType=COMMIT, lsn_commit=27080768, lsn=27080768, txId=766, ts_usec=1796804368257625}
+1796804515354  WARN pool-4-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13616, name:_pg_user_mappings] is already mapped
+1796804515354  WARN pool-4-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13290, name:cardinal_number] is already mapped
+1796804515355  WARN pool-4-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13293, name:character_data] is already mapped
+1796804515355  WARN pool-4-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13295, name:sql_identifier] is already mapped
+1796804515355  WARN pool-4-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13301, name:time_stamp] is already mapped
+1796804515355  WARN pool-4-thread-1 i.d.c.p.TypeRegistry(addType):147 Type [oid:13303, name:yes_or_no] is already mapped
+1796804515356  INFO pool-4-thread-1 i.d.c.p.PostgresConnectorTask(start):174 Guardrail validation skipped
+1796804515357  INFO pool-4-thread-1 i.d.c.p.c.PostgresConnection(readReplicationSlotInfo):359 Obtained valid replication slot ReplicationSlot [active=false, latestFlushedLsn=LSN{0/19AE668}, catalogXmin=762]
+1796804515357  INFO pool-4-thread-1 i.d.c.p.c.PostgresConnection(validateLogPosition):892 Slot 'airbyte_slot' has restart LSN 'LSN{0/19AE630}'
+1796804515357  INFO pool-4-thread-1 i.d.c.p.PostgresConnectorTask(start):188 Found previous offset PostgresOffsetContext [sourceInfoSchema=Schema{io.debezium.connector.postgresql.Source:STRUCT}, sourceInfo=source_info[server='comercial_andina'db='comercial_andina', lsn=LSN{0/19D3840}, txId=766, messageType=COMMIT, lastCommitLsn=LSN{0/19D3840}, timestamp=2026-12-09T08:19:28.257625Z, snapshot=FALSE, schema=, table=], lastSnapshotRecord=false, lastCompletelyProcessedLsn=LSN{0/19D3840}, lastCommitLsn=LSN{0/19D3840}, streamingStoppingLsn=null, transactionContext=TransactionContext [currentTransactionId=null, perTableEventCount={}, totalEventCount=0], incrementalSnapshotContext=IncrementalSnapshotContext [windowOpened=false, chunkEndPosition=null, dataCollectionsToSnapshot=[], lastEventKeySent=null, maximumKey=null]]
+1796804515358  INFO pool-4-thread-1 i.d.c.p.PostgresConnectorTask(getSlotState):329 user 'airbyte' connected to database 'comercial_andina' on PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit with roles:
+	role 'airbyte' [superuser: false, replication: true, inherit: true, create role: false, create db: false, can log in: true]
+1796804515358  INFO pool-4-thread-1 i.d.c.p.c.PostgresConnection(readReplicationSlotInfo):359 Obtained valid replication slot ReplicationSlot [active=false, latestFlushedLsn=LSN{0/19AE668}, catalogXmin=762]
+1796804515360  INFO pool-4-thread-1 i.d.u.Threads(threadFactory):294 Requested thread factory for component PostgresConnector, id = comercial_andina named = SignalProcessor
+1796804515360  INFO pool-4-thread-1 i.d.c.CommonConnectorConfig(getTopicNamingStrategy):1846 Loading the custom topic naming strategy plugin: io.debezium.schema.SchemaTopicNamingStrategy
+1796804515361  INFO pool-4-thread-1 i.d.u.Threads(threadFactory):294 Requested thread factory for component PostgresConnector, id = comercial_andina named = change-event-source-coordinator
+1796804515361  INFO pool-4-thread-1 i.d.u.Threads(threadFactory):294 Requested thread factory for component PostgresConnector, id = comercial_andina named = blocking-snapshot
+1796804515361  INFO pool-4-thread-1 i.d.u.Threads$3(newThread):311 Creating thread debezium-postgresconnector-comercial_andina-change-event-source-coordinator
+1796804515361  INFO debezium-engine i.a.c.r.c.CdcPartitionReader$ConnectorCallback(taskStarted):548 Debezium task started
+1796804515362  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.p.ChangeEventSourceCoordinator(lambda$start$0):138 Metrics registered
+1796804515362  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.p.ChangeEventSourceCoordinator(lambda$start$0):141 Context created
+1796804515362  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(startSourceTasks):500 All tasks have started successfully.
+1796804515362  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(setEngineState):783 Engine state has changed from 'STARTING_TASKS' to 'POLLING_TASKS'
+1796804515362  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(selectRecordProcessor):573 Using io.debezium.embedded.async.ParallelSmtAndConvertConsumerProcessor processor
+1796804515362  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.PostgresSnapshotChangeEventSource(getSnapshottingTask):77 A previous offset indicating a completed snapshot has been found.
+1796804515362  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.PostgresSnapshotChangeEventSource(getSnapshottingTask):85 According to the connector configuration no snapshot will be executed
+1796804515362  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.p.ChangeEventSourceCoordinator(doSnapshot):312 Snapshot ended with SnapshotResult [status=SKIPPED, offset=PostgresOffsetContext [sourceInfoSchema=Schema{io.debezium.connector.postgresql.Source:STRUCT}, sourceInfo=source_info[server='comercial_andina'db='comercial_andina', lsn=LSN{0/19D3840}, txId=766, messageType=COMMIT, lastCommitLsn=LSN{0/19D3840}, timestamp=2026-12-09T08:19:28.257625Z, snapshot=FALSE, schema=, table=], lastSnapshotRecord=false, lastCompletelyProcessedLsn=LSN{0/19D3840}, lastCommitLsn=LSN{0/19D3840}, streamingStoppingLsn=null, transactionContext=TransactionContext [currentTransactionId=null, perTableEventCount={}, totalEventCount=0], incrementalSnapshotContext=IncrementalSnapshotContext [windowOpened=false, chunkEndPosition=null, dataCollectionsToSnapshot=[], lastEventKeySent=null, maximumKey=null]]]
+1796804515362  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads(threadFactory):294 Requested thread factory for component PostgresStreamingChangeEventSource, id = comercial_andina named = lsn-flush
+1796804515363  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.p.ChangeEventSourceCoordinator(streamingConnected):505 Connected metrics set to 'true'
+1796804515368  INFO DefaultDispatcher-worker-4#read i.a.c.r.ReadOperation$execute$1$1$1(invokeSuspend):83 coroutine state:
+read
+ └─global
+    └─global-round-2-partition-1-read
+
+1796804515386  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.PostgresSchema(printReplicaIdentityInfo):107 REPLICA IDENTITY for 'public.facturas' is 'DEFAULT'; UPDATE and DELETE events will contain previous values only for PK columns
+1796804515386  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.PostgresSchema(printReplicaIdentityInfo):107 REPLICA IDENTITY for 'public.clientes' is 'DEFAULT'; UPDATE and DELETE events will contain previous values only for PK columns
+1796804515388  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.p.s.SignalProcessor(start):116 SignalProcessor started. Scheduling it every 5000ms
+1796804515388  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads$3(newThread):311 Creating thread debezium-postgresconnector-comercial_andina-SignalProcessor
+1796804515388  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.p.ChangeEventSourceCoordinator(streamEvents):338 Starting streaming
+1796804515388  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.PostgresStreamingChangeEventSource(execute):172 Retrieved latest position from stored offset 'LSN{0/19D3840}'
+1796804515388  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.c.WalPositionLocator(<init>):55 Looking for WAL restart position for last commit LSN 'LSN{0/19D3840}' and last change LSN 'LSN{0/19D3840}'
+1796804515388  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.c.PostgresReplicationConnection(initPublication):219 Initializing PgOutput logical decoder publication
+1796804515399  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.c.PostgresConnection(readReplicationSlotInfo):359 Obtained valid replication slot ReplicationSlot [active=false, latestFlushedLsn=LSN{0/19AE668}, catalogXmin=762]
+1796804515399  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads(threadFactory):294 Requested thread factory for component JdbcConnection, id = JdbcConnection named = jdbc-connection-close
+1796804515400  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads$3(newThread):311 Creating thread debezium-jdbcconnection-JdbcConnection-jdbc-connection-close
+1796804515400  INFO debezium-jdbcconnection-JdbcConnection-jdbc-connection-close i.d.j.JdbcConnection(lambda$doClose$4):980 Connection gracefully closed
+1796804515400  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.c.PostgresReplicationConnection(startPgReplicationStream):1071 Starting replication stream from LSN LSN{0/19D3840} with automaticFlush=false (mode=MANUAL)
+1796804515412  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads(threadFactory):294 Requested thread factory for component PostgresConnector, id = comercial_andina named = keep-alive
+1796804515412  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads$3(newThread):311 Creating thread debezium-postgresconnector-comercial_andina-keep-alive
+1796804515412  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.PostgresStreamingChangeEventSource(searchWalPosition):413 Searching for WAL resume position
+1796804525883  INFO pool-4-thread-1 i.d.c.c.BaseSourceTask(logStatistics):380 1 records sent during previous 00:00:10.56, last recorded offset of {server=comercial_andina} partition is {lsn_proc=27080768, messageType=COMMIT, lsn_commit=27080768, lsn=27080768, txId=766, ts_usec=1796804368257625}
+1796804525884  INFO pool-4-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(accept):325 Received first event from Debezium, stopping watchdog
+1796804525884  INFO pool-4-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):461 Heartbeat progressing to position: PostgresSourceCdcPosition(lsnCommit=LSN{0/19D3840}, lsn=LSN{0/19D3840})
+1796804525886  INFO pool-4-thread-1 i.d.c.p.PostgresStreamingChangeEventSource(commitOffset):498 Received offset commit request on 'LSN{0/19D3840}', but ignoring it. LSN flushing is not allowed yet
+1796804538498  INFO pool-4-thread-1 i.d.c.c.BaseSourceTask(logStatistics):380 1 records sent during previous 00:00:12.615, last recorded offset of {server=comercial_andina} partition is {lsn_proc=27080768, messageType=COMMIT, lsn_commit=27080768, lsn=27080768, txId=766, ts_usec=1796804368257625}
+1796804538499  INFO pool-4-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 12s
+1796804548521  INFO pool-4-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 22s
+1796804558540  INFO pool-4-thread-1 i.d.c.c.BaseSourceTask(logStatistics):380 2 records sent during previous 00:00:20.042, last recorded offset of {server=comercial_andina} partition is {lsn_proc=27080768, messageType=COMMIT, lsn_commit=27080768, lsn=27080768, txId=766, ts_usec=1796804368257625}
+1796804558541  INFO pool-4-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 32s
+1796804569062  INFO pool-4-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 43s
+1796804579157  INFO pool-4-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 53s
+1796804589177  INFO pool-4-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 63s
+1796804589179  INFO pool-4-thread-1 i.d.c.p.PostgresStreamingChangeEventSource(commitOffset):498 Received offset commit request on 'LSN{0/19D3840}', but ignoring it. LSN flushing is not allowed yet
+1796804599199  INFO pool-4-thread-1 i.d.c.c.BaseSourceTask(logStatistics):380 4 records sent during previous 00:00:40.659, last recorded offset of {server=comercial_andina} partition is {lsn_proc=27080768, messageType=COMMIT, lsn_commit=27080768, lsn=27080768, txId=766, ts_usec=1796804368257625}
+1796804599200  INFO pool-4-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 73s
+1796804609265  INFO pool-4-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 83s
+1796804619285  INFO pool-4-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 93s
+1796804629807  INFO pool-4-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 103s
+1796804639827  INFO pool-4-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):471 Heartbeat not progressing, time since last progress: 113s
+1796804649962  INFO pool-4-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(findCloseReason):465 Heartbeat timeout: no progress for 2 minutes. Last position: PostgresSourceCdcPosition(lsnCommit=LSN{0/19D3840}, lsn=LSN{0/19D3840}), current: PostgresSourceCdcPosition(lsnCommit=LSN{0/19D3840}, lsn=LSN{0/19D3840})
+1796804649963  INFO pool-4-thread-1 i.a.c.r.c.CdcPartitionReader$EventConsumer(accept):343 Shutting down Debezium engine: heartbeat position has not progressed for an extended period, indicating database is idle.
+1796804649963  INFO DefaultDispatcher-worker-4 i.d.e.a.AsyncEmbeddedEngine(setEngineState):783 Engine state has changed from 'POLLING_TASKS' to 'STOPPING'
+1796804649963  INFO pool-4-thread-1 i.d.c.p.PostgresStreamingChangeEventSource(commitOffset):498 Received offset commit request on 'LSN{0/19D3840}', but ignoring it. LSN flushing is not allowed yet
+1796804649964  INFO pool-4-thread-1 i.d.c.c.BaseSourceTask(stop):500 Stopping down connector
+1796804650153  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.PostgresStreamingChangeEventSource(searchWalPosition):435 WAL resume position 'null' discovered
+1796804650154  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads(threadFactory):294 Requested thread factory for component JdbcConnection, id = JdbcConnection named = jdbc-connection-close
+1796804650154  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads$3(newThread):311 Creating thread debezium-jdbcconnection-JdbcConnection-jdbc-connection-close
+1796804650154  INFO debezium-jdbcconnection-JdbcConnection-jdbc-connection-close i.d.j.JdbcConnection(lambda$doClose$4):980 Connection gracefully closed
+1796804650154  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads(threadFactory):294 Requested thread factory for component JdbcConnection, id = JdbcConnection named = jdbc-connection-close
+1796804650154  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads$3(newThread):311 Creating thread debezium-jdbcconnection-JdbcConnection-jdbc-connection-close
+1796804650155  INFO debezium-jdbcconnection-JdbcConnection-jdbc-connection-close i.d.j.JdbcConnection(lambda$doClose$4):980 Connection gracefully closed
+1796804650160  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.c.PostgresReplicationConnection(initPublication):219 Initializing PgOutput logical decoder publication
+1796804650162  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.c.PostgresReplicationConnection(startPgReplicationStream):1071 Starting replication stream from LSN LSN{0/19D3840} with automaticFlush=false (mode=MANUAL)
+1796804650174  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads(threadFactory):294 Requested thread factory for component PostgresConnector, id = comercial_andina named = keep-alive
+1796804650174  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads$3(newThread):311 Creating thread debezium-postgresconnector-comercial_andina-keep-alive
+1796804650174  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.c.p.PostgresStreamingChangeEventSource(processMessages):255 Processing messages
+1796804650178  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads(threadFactory):294 Requested thread factory for component JdbcConnection, id = JdbcConnection named = jdbc-connection-close
+1796804650178  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads$3(newThread):311 Creating thread debezium-jdbcconnection-JdbcConnection-jdbc-connection-close
+1796804650178  INFO debezium-jdbcconnection-JdbcConnection-jdbc-connection-close i.d.j.JdbcConnection(lambda$doClose$4):980 Connection gracefully closed
+1796804650179  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads(threadFactory):294 Requested thread factory for component JdbcConnection, id = JdbcConnection named = jdbc-connection-close
+1796804650179  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.u.Threads$3(newThread):311 Creating thread debezium-jdbcconnection-JdbcConnection-jdbc-connection-close
+1796804650179  INFO debezium-jdbcconnection-JdbcConnection-jdbc-connection-close i.d.j.JdbcConnection(lambda$doClose$4):980 Connection gracefully closed
+1796804650179  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.p.ChangeEventSourceCoordinator(streamEvents):340 Finished streaming
+1796804650179  INFO debezium-postgresconnector-comercial_andina-change-event-source-coordinator i.d.p.ChangeEventSourceCoordinator(streamingConnected):505 Connected metrics set to 'false'
+1796804650180  INFO pool-4-thread-1 i.d.p.s.SignalProcessor(stop):138 SignalProcessor stopped
+1796804650180  INFO pool-4-thread-1 i.d.s.DefaultServiceRegistry(close):105 Debezium ServiceRegistry stopped.
+1796804650180  INFO pool-4-thread-1 i.d.u.Threads(threadFactory):294 Requested thread factory for component JdbcConnection, id = JdbcConnection named = jdbc-connection-close
+1796804650180  INFO pool-4-thread-1 i.d.u.Threads$3(newThread):311 Creating thread debezium-jdbcconnection-JdbcConnection-jdbc-connection-close
+1796804650181  INFO debezium-jdbcconnection-JdbcConnection-jdbc-connection-close i.d.j.JdbcConnection(lambda$doClose$4):980 Connection gracefully closed
+1796804650181  INFO DefaultDispatcher-worker-4 i.d.e.a.AsyncEmbeddedEngine(stopSourceTasks):680 Stopped task #1 out of 1 tasks (it took 218 ms to stop the task).
+1796804650181  INFO DefaultDispatcher-worker-4 i.a.c.r.c.CdcPartitionReader$ConnectorCallback(taskStopped):552 Debezium Task stopped
+1796804650181  INFO DefaultDispatcher-worker-4 o.a.k.c.s.FileOffsetBackingStore(stop):72 Stopped FileOffsetBackingStore
+1796804650181  INFO DefaultDispatcher-worker-4 i.a.c.r.c.CdcPartitionReader$ConnectorCallback(connectorStopped):544 Debezium connector stopped
+1796804650181  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(finishShutDown):353 Engine is stopped.
+1796804650182  INFO debezium-engine i.d.e.a.AsyncEmbeddedEngine(setEngineState):783 Engine state has changed from 'STOPPING' to 'STOPPED'
+1796804650182  INFO debezium-engine i.a.c.r.c.CdcPartitionReader$CompletionCallback(handle):528 Debezium engine has shut down successfully: Connector 'io.debezium.connector.postgresql.PostgresConnector' completed normally.
+1796804650182  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-read i.a.c.r.c.CdcPartitionReader(run):245 Debezium Engine has shut down and relinquished control, summary: {debezium-version=3.4.3.Final, records-emitted=0, records-discarded=0, heartbeats=13, tombstones=0, events=13, events-without-source-record=0, source-records-without-position=0, event-values-without-position=0, close-reason=HEARTBEAT_NOT_PROGRESSING}.
+1796804650182  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):292 completed reading partition 1 for 'global' in round 2
+1796804650182  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-read o.a.k.c.s.FileOffsetBackingStore(start):64 Starting FileOffsetBackingStore with file /tmp/airbyte-debezium-state8405139798113500951/offset.dat
+1796804650183  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-read o.a.k.c.s.FileOffsetBackingStore(stop):72 Stopped FileOffsetBackingStore
+1796804650183  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):304 releasing resources acquired to read partition 1 for 'global' in round 2
+1796804650183  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-read o.a.k.c.s.FileOffsetBackingStore(stop):72 Stopped FileOffsetBackingStore
+1796804650184  INFO DefaultDispatcher-worker-3#global-round-2-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):314 read 0 record(s) from partition 1 for 'global' in round 2
+1796804650184  INFO DefaultDispatcher-worker-4#global i.a.c.r.FeedReader(awaitAllPartitionReaders):372 processing result (success = true) from reading partition 1 / 1 for 'global'
+1796804650184  INFO DefaultDispatcher-worker-4#global i.a.c.r.FeedReader(awaitAllPartitionReaders):393 updated state of 'global', moved it 0 record(s) forward
+1796804650184  INFO DefaultDispatcher-worker-4#global i.a.c.r.FeedReader(maybeCheckpoint):446 checkpoint of 1 state message(s)
+1796804650185  INFO DefaultDispatcher-worker-4#global-round-3-partition-creator-factory-acquire-resources-io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory@2e4911bd i.a.c.r.FeedReader(acquirePartitionsCreatorFactoryResources):146 acquired resources to make partitions creator factory 'CdcPartitionsCreatorFactory' for 'global' in round 3
+1796804650185  INFO DefaultDispatcher-worker-4#global i.a.c.r.FeedReader(createPartitions):116 Attempting bootstrap using class io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory.
+1796804650185  INFO DefaultDispatcher-worker-4#global-round-3-make-partitions-creator i.a.c.r.FeedReader(makePartitionsCreatorWithResources):180 releasing resources acquired to make partitions creator factory for 'global'
+1796804650185  INFO DefaultDispatcher-worker-4#global-round-3-acquire-resources i.a.c.r.FeedReader(acquirePartitionsCreatorResources):167 acquired resources to create partitions for 'global' in round 3
+1796804650185  INFO DefaultDispatcher-worker-4#global-round-3-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):196 creating partitions for 'global' in round 3
+1796804650187  INFO DefaultDispatcher-worker-4#global-round-3-create-partitions i.a.c.r.c.CdcPartitionsCreator(run):140 Current position 'PostgresSourceCdcPosition(lsnCommit=LSN{0/19D3840}, lsn=LSN{0/19D3840})' has not increased in the last round, prior to which is was 'PostgresSourceCdcPosition(lsnCommit=LSN{0/19D3840}, lsn=LSN{0/19D3840})'.
+1796804650187  INFO DefaultDispatcher-worker-4#global-round-3-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):200 releasing resources acquired to create partitions for 'global' in round 3
+1796804650187  INFO DefaultDispatcher-worker-4#global i.a.c.r.FeedReader(read):73 no more partitions to read for 'global' in round 3
+1796804650188  INFO DefaultDispatcher-worker-4#read i.a.c.r.RootReader(read):222 Reading feeds of type class io.airbyte.cdk.read.Stream.
+1796804650189  INFO DefaultDispatcher-worker-4#read i.a.c.r.ReadOperation$execute$1$1$1(invokeSuspend):83 coroutine state:
+read
+ ├─public.clientes
+ └─public.facturas
+
+1796804650189  INFO DefaultDispatcher-worker-3#public.clientes-round-1-partition-creator-factory-acquire-resources-io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory@2e4911bd i.a.c.r.FeedReader(acquirePartitionsCreatorFactoryResources):146 acquired resources to make partitions creator factory 'CdcPartitionsCreatorFactory' for 'public.clientes' in round 1
+1796804650189  INFO DefaultDispatcher-worker-2#public.facturas-round-1-partition-creator-factory-acquire-resources-io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory@2e4911bd i.a.c.r.FeedReader(acquirePartitionsCreatorFactoryResources):146 acquired resources to make partitions creator factory 'CdcPartitionsCreatorFactory' for 'public.facturas' in round 1
+1796804650189  INFO DefaultDispatcher-worker-3#public.clientes i.a.c.r.FeedReader(createPartitions):116 Attempting bootstrap using class io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory.
+1796804650189  INFO DefaultDispatcher-worker-2#public.facturas i.a.c.r.FeedReader(createPartitions):116 Attempting bootstrap using class io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory.
+1796804650190  INFO DefaultDispatcher-worker-3#public.clientes-round-1-make-partitions-creator i.a.c.r.FeedReader(makePartitionsCreatorWithResources):180 releasing resources acquired to make partitions creator factory for 'public.clientes'
+1796804650190  INFO DefaultDispatcher-worker-2#public.facturas-round-1-make-partitions-creator i.a.c.r.FeedReader(makePartitionsCreatorWithResources):180 releasing resources acquired to make partitions creator factory for 'public.facturas'
+1796804650190  INFO DefaultDispatcher-worker-3#public.clientes-round-1-partition-creator-factory-acquire-resources-io.airbyte.integrations.source.postgres.PostgresSourceConcurrentJdbcPartitionsCreatorFactory@25b93527 i.a.c.r.FeedReader(acquirePartitionsCreatorFactoryResources):146 acquired resources to make partitions creator factory 'PostgresSourceConcurrentJdbcPartitionsCreatorFactory' for 'public.clientes' in round 1
+1796804650190  INFO DefaultDispatcher-worker-3#public.clientes i.a.c.r.FeedReader(createPartitions):116 Attempting bootstrap using class io.airbyte.integrations.source.postgres.PostgresSourceConcurrentJdbcPartitionsCreatorFactory.
+1796804650192  INFO DefaultDispatcher-worker-3#public.clientes-round-1-make-partitions-creator i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804650197  INFO DefaultDispatcher-worker-3#public.clientes-round-1-make-partitions-creator i.a.i.s.p.PostgresSourceJdbcPartitionFactory$Companion(getStreamFilenode):358 Querying filenode for stream public.clientes
+1796804650198  INFO DefaultDispatcher-worker-3#public.clientes-round-1-make-partitions-creator i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804650203  INFO DefaultDispatcher-worker-3#public.clientes-round-1-make-partitions-creator i.a.i.s.p.PostgresSourceJdbcPartitionFactory$Companion(getStreamFilenode):373 Filenode for stream public.clientes: 16386
+1796804650226  INFO DefaultDispatcher-worker-3#public.clientes-round-1-make-partitions-creator i.a.c.r.FeedReader(makePartitionsCreatorWithResources):180 releasing resources acquired to make partitions creator factory for 'public.clientes'
+1796804650226  INFO DefaultDispatcher-worker-2#public.clientes-round-1-acquire-resources i.a.c.r.FeedReader(acquirePartitionsCreatorResources):167 acquired resources to create partitions for 'public.clientes' in round 1
+1796804650227  INFO DefaultDispatcher-worker-3#public.clientes-round-1-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):196 creating partitions for 'public.clientes' in round 1
+1796804650227  INFO DefaultDispatcher-worker-3#public.clientes-round-1-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):200 releasing resources acquired to create partitions for 'public.clientes' in round 1
+1796804650227  INFO DefaultDispatcher-worker-2#public.clientes i.a.c.r.FeedReader(read):73 no more partitions to read for 'public.clientes' in round 1
+1796804650228  Stream completed: public.clientes
+1796804650229  Current stream completion status: {io.airbyte.protocol.models.v0.StreamDescriptor@3f9f085[name=clientes,namespace=public,additionalProperties={}]=false, io.airbyte.protocol.models.v0.StreamDescriptor@7bcf803[name=facturas,namespace=public,additionalProperties={}]=false}
+1796804650229  Stream status TRACE received of status: COMPLETE for stream public:clientes
+1796804650290  INFO DefaultDispatcher-worker-2#read i.a.c.r.ReadOperation$execute$1$1$1(invokeSuspend):83 coroutine state:
+read
+ └─public.facturas
+    └─public.facturas-round-1-partition-creator-factory-acquire-resources-io.airbyte.integrations.source.postgres.PostgresSourceConcurrentJdbcPartitionsCreatorFactory@25b93527
+
+1796804650295  INFO DefaultDispatcher-worker-3#public.facturas-round-1-partition-creator-factory-acquire-resources-io.airbyte.integrations.source.postgres.PostgresSourceConcurrentJdbcPartitionsCreatorFactory@25b93527 i.a.c.r.FeedReader(acquirePartitionsCreatorFactoryResources):146 acquired resources to make partitions creator factory 'PostgresSourceConcurrentJdbcPartitionsCreatorFactory' for 'public.facturas' in round 1
+1796804650296  INFO DefaultDispatcher-worker-3#public.facturas i.a.c.r.FeedReader(createPartitions):116 Attempting bootstrap using class io.airbyte.integrations.source.postgres.PostgresSourceConcurrentJdbcPartitionsCreatorFactory.
+1796804650296  INFO DefaultDispatcher-worker-3#public.facturas-round-1-make-partitions-creator i.a.i.s.p.PostgresSourceJdbcPartitionFactory$Companion(getStreamFilenode):358 Querying filenode for stream public.facturas
+1796804650296  INFO DefaultDispatcher-worker-3#public.facturas-round-1-make-partitions-creator i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804650300  INFO DefaultDispatcher-worker-3#public.facturas-round-1-make-partitions-creator i.a.i.s.p.PostgresSourceJdbcPartitionFactory$Companion(getStreamFilenode):373 Filenode for stream public.facturas: 16397
+1796804650301  INFO DefaultDispatcher-worker-3#public.facturas-round-1-make-partitions-creator i.a.c.r.FeedReader(makePartitionsCreatorWithResources):180 releasing resources acquired to make partitions creator factory for 'public.facturas'
+1796804650301  INFO DefaultDispatcher-worker-3#public.facturas-round-1-acquire-resources i.a.c.r.FeedReader(acquirePartitionsCreatorResources):167 acquired resources to create partitions for 'public.facturas' in round 1
+1796804650301  INFO DefaultDispatcher-worker-3#public.facturas-round-1-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):196 creating partitions for 'public.facturas' in round 1
+1796804650301  INFO DefaultDispatcher-worker-3#public.facturas-round-1-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):200 releasing resources acquired to create partitions for 'public.facturas' in round 1
+1796804650301  INFO DefaultDispatcher-worker-3#public.facturas i.a.c.r.FeedReader(read):73 no more partitions to read for 'public.facturas' in round 1
+1796804650302  Stream completed: public.facturas
+1796804650302  Current stream completion status: {io.airbyte.protocol.models.v0.StreamDescriptor@3f9f085[name=clientes,namespace=public,additionalProperties={}]=true, io.airbyte.protocol.models.v0.StreamDescriptor@7bcf803[name=facturas,namespace=public,additionalProperties={}]=false}
+1796804650302  INFO main i.a.c.AirbyteConnectorRunnable(run):47 Flushing output consumer prior to shutdown.
+1796804650302  Stream status TRACE received of status: COMPLETE for stream public:facturas
+1796804650302  INFO main i.a.c.AirbyteConnectorRunnable(run):49 Completed integration: airbyte/source-postgres.
+1796804660318  Total records read: (1 KB)
+1796804660318  Schema validation was performed to a max of 10 records with errors per stream.
+1796804660319  Schema validation errors found for stream public_facturas. Error messages: [$._ab_cdc_deleted_at: null found, string expected, $.numero: null found, string expected, $.total: null found, number expected, $.estado: null found, string expected]
+1796804660319  Schema validation errors found for stream public_clientes. Error messages: [$._ab_cdc_deleted_at: null found, string expected]
+1796804660320  SourceReader finished.
+1796804660320  Source queue closed — stopping message processor...
+1796804660321  MessageProcessor finished.
+1796804660336  DestinationWriter finished.
+1796804660407  INFO pool-2-thread-1 i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_schema = 'via_cdc'
+AND table_name = 'clientes'
+ORDER BY ordinal_position;
+1796804660429  INFO pool-2-thread-1 i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_schema = 'via_cdc'
+AND table_name = 'facturas'
+ORDER BY ordinal_position;
+1796804660436  INFO DefaultDispatcher-worker-1 i.a.c.l.d.i.JsonDestinationMessageInputFlow$collect$4(invokeSuspend):47 Input stream reader closed.
+1796804660436  INFO pool-2-thread-1 i.a.c.l.d.i.JsonDestinationMessageInputFlow(collect):51 Finished reading input.
+1796804660436  INFO pool-2-thread-1 i.a.c.l.d.i.DataFlowPipelineInputFlow(collect):58 Finished routing input.
+1796804660440  INFO DefaultDispatcher-worker-1 i.a.c.l.d.p.PipelineCompletionHandler$apply$2(invokeSuspend):33 Flushing 2 final aggregates...
+1796804660440  INFO DefaultDispatcher-worker-2 i.a.i.d.p.w.l.PostgresInsertBuffer(flush):58 Beginning insert into via_cdc.clientes
+1796804660440  INFO DefaultDispatcher-worker-1 i.a.i.d.p.w.l.PostgresInsertBuffer(flush):58 Beginning insert into via_cdc.facturas
+1796804660445  INFO DefaultDispatcher-worker-2 i.a.i.d.p.w.l.PostgresInsertBuffer(flush):61 Finished insert of 1 row(s) into via_cdc.clientes
+1796804660446  INFO DefaultDispatcher-worker-1 i.a.i.d.p.w.l.PostgresInsertBuffer(flush):61 Finished insert of 3 row(s) into via_cdc.facturas
+1796804660446  INFO DefaultDispatcher-worker-1 i.a.c.l.d.p.PipelineCompletionHandler$apply$2(invokeSuspend):48 Final aggregates flushed.
+1796804660447  INFO main i.a.c.l.d.p.PipelineRunner(run):47 Individual pipelines complete...
+1796804660447  INFO main i.a.c.l.d.p.PipelineRunner(run):51 Disabling state reconciler...
+1796804660448  INFO main i.a.c.l.d.p.PipelineRunner(run):64 Flushing final states...
+1796804660526  Destination complete for GLOBAL
+1796804660526  Stream Status Update Received: public:facturas - COMPLETE
+1796804660526  Updating status: public:facturas - COMPLETE
+1796804660587  Stream Status Update Received: public:clientes - COMPLETE
+1796804660587  Updating status: public:clientes - COMPLETE
+1796804660595  INFO main i.a.c.l.d.p.PipelineRunner(run):75 Destination Pipeline Completed — Successfully
+1796804660595  INFO DefaultDispatcher-worker-1 i.a.c.l.d.DestinationLifecycle$finalizeIndividualStreams$2$1$1(invokeSuspend):93 Finalizing stream via_cdc:facturas
+1796804660595  INFO DefaultDispatcher-worker-3 i.a.c.l.d.DestinationLifecycle$finalizeIndividualStreams$2$1$1(invokeSuspend):93 Finalizing stream via_cdc:clientes
+1796804660595  INFO DefaultDispatcher-worker-1 i.a.c.l.d.DestinationLifecycle$finalizeIndividualStreams$2$1$1(invokeSuspend):97 Finalized stream via_cdc:facturas
+1796804660595  INFO DefaultDispatcher-worker-3 i.a.c.l.d.DestinationLifecycle$finalizeIndividualStreams$2$1$1(invokeSuspend):97 Finalized stream via_cdc:clientes
+1796804660596  INFO main i.a.c.l.d.DestinationLifecycle$teardownDestination$1(invokeSuspend):108 Tearing down the destination
+1796804660596  INFO main i.a.c.l.d.DestinationLifecycle$teardownDestination$1(invokeSuspend):110 Destination torn down
+1796804660596  INFO main i.a.c.l.w.WriteOperation(execute):23 Destination write complete.
+1796804660596  INFO main i.a.c.AirbyteConnectorRunnable(run):47 Flushing output consumer prior to shutdown.
+1796804660596  INFO main i.a.c.AirbyteConnectorRunnable(run):49 Completed integration: airbyte/destination-postgres.
+1796804660596  DestinationReader finished.
+1796804660599  Closing StateCheckSumCountEventHandler
+1796804660599  No checksum errors were reported in the entire sync.
+1796804660650  Sync summary: {
+  "status" : "completed",
+  "recordsSynced" : 4,
+  "bytesSynced" : 1111,
+  "startTime" : 1796804380992,
+  "endTime" : 1796804660645,
+  "totalStats" : {
+    "additionalStats" : { },
+    "bytesCommitted" : 1111,
+    "bytesEmitted" : 1111,
+    "destinationStateMessagesEmitted" : 4,
+    "destinationWriteEndTime" : 1796804660596,
+    "destinationWriteStartTime" : 1796804381182,
+    "meanSecondsBeforeSourceStateMessageEmitted" : 134,
+    "maxSecondsBeforeSourceStateMessageEmitted" : 2,
+    "maxSecondsBetweenStateMessageEmittedandCommitted" : 145,
+    "meanSecondsBetweenStateMessageEmittedandCommitted" : 77,
+    "recordsEmitted" : 4,
+    "recordsCommitted" : 4,
+    "recordsFilteredOut" : 0,
+    "bytesFilteredOut" : 0,
+    "replicationEndTime" : 1796804660598,
+    "replicationStartTime" : 1796804380992,
+    "sourceReadEndTime" : 1796804660319,
+    "sourceReadStartTime" : 1796804381182,
+    "sourceStateMessagesEmitted" : 4
+  },
+  "streamStats" : [ {
+    "streamName" : "facturas",
+    "streamNamespace" : "public",
+    "stats" : {
+      "additionalStats" : {
+        "sourceFieldsPopulated" : 25
+      },
+      "bytesCommitted" : 824,
+      "bytesEmitted" : 824,
+      "estimatedBytes" : 0,
+      "estimatedRecords" : 0,
+      "recordsEmitted" : 3,
+      "recordsCommitted" : 3,
+      "recordsFilteredOut" : 0,
+      "bytesFilteredOut" : 0
+    }
+  }, {
+    "streamName" : "clientes",
+    "streamNamespace" : "public",
+    "stats" : {
+      "additionalStats" : {
+        "sourceFieldsPopulated" : 9
+      },
+      "bytesCommitted" : 287,
+      "bytesEmitted" : 287,
+      "estimatedBytes" : 0,
+      "estimatedRecords" : 0,
+      "recordsEmitted" : 1,
+      "recordsCommitted" : 1,
+      "recordsFilteredOut" : 0,
+      "bytesFilteredOut" : 0
+    }
+  } ],
+  "performanceMetrics" : { },
+  "streamCount" : 2
+}
+1796804660650  Failures: [ ]
+1796804660650  
+----- END REPLICATION -----
+
+
+1796804660651  Closing io.micronaut.context.propagation.instrument.execution.ContextPropagatingExecutorService@1a67f8b4
+1796804660651  Closing io.micronaut.context.propagation.instrument.execution.ContextPropagatingExecutorService@5f1f0ee6
+1796804660651  Closing io.airbyte.container.orchestrator.worker.io.LocalContainerAirbyteDestination@326706d
+1796804660654  Closing io.airbyte.container.orchestrator.worker.io.LocalContainerAirbyteSource@59b98ad1
+1796804660656  Closing io.airbyte.container.orchestrator.worker.RecordSchemaValidator@7bbd76b8
+1796804660656  Closing io.airbyte.container.orchestrator.persistence.SyncPersistenceImpl@2248d140
+1796804660792  Returning output...
+1796804660981  
+----- START POST REPLICATION OPERATIONS -----
+
+
+1796804660982  No post-replication operation(s) to perform.
+1796804660982  
+----- END POST REPLICATION OPERATIONS -----
+

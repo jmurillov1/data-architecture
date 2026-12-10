@@ -1,0 +1,58 @@
+$ sql/e5_activar_cdc.sql
+ALTER ROLE
+ALTER TABLE
+ pg_create_logical_replication_slot 
+------------------------------------
+ (s5_slot,0/19B2A60)
+(1 row)
+
+ slot_name |    plugin     | active | confirmed_flush_lsn 
+-----------+---------------+--------+---------------------
+ s5_slot   | test_decoding | f      | 0/19B2A60
+(1 row)
+
+
+$ ./correr.sh s5_cdc {"carga_inicial": true}
+· tarea foto_inicial
+  S5 | cdc.foto: leyó 412 filas (foto inicial)
+· tarea leer_cambios
+  S5 | bitácora: 0 líneas, 0 cambios de facturas, hasta None
+· tarea aplicar_cambios
+  S5 | cdc.facturas: leyó 0 cambios (ninguno)
+· tarea mover_slot
+  S5 | slot: nada que confirmar
+DagRun s5_cdc: success (2.993496 s)
+
+$ sql/e5_martes.sql
+UPDATE 1
+INSERT 0 1
+    lsn    |                                                                                                                                                                                      data                                                                                                                                                                                       
+-----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 0/19B2A98 | BEGIN 759
+ 0/19B2BE0 | table public.facturas: UPDATE: old-key: id_factura[integer]:410 id_cliente[integer]:35 fecha[date]:'2026-11-10' total[numeric]:8.91 fecha_modif[timestamp with time zone]:'2026-11-10 21:00:00-05' new-tuple: id_factura[integer]:410 id_cliente[integer]:35 fecha[date]:'2026-11-10' total[numeric]:7.92 fecha_modif[timestamp with time zone]:'2026-12-09 03:43:04.675329-05'
+ 0/19B5080 | COMMIT 759
+ 0/19B5080 | BEGIN 760
+ 0/19B5080 | table public.facturas: INSERT: id_factura[integer]:413 id_cliente[integer]:7 fecha[date]:'2026-11-24' total[numeric]:5.94 fecha_modif[timestamp with time zone]:'2026-12-09 03:43:04.677927-05'
+ 0/19B6C40 | COMMIT 760
+(6 rows)
+
+
+$ ./correr.sh s5_cdc (x2)
+· tarea foto_inicial
+  S5 | cdc.facturas: sin foto inicial (ya existe)
+· tarea leer_cambios
+  S5 | bitácora: 6 líneas, 2 cambios de facturas, hasta 0/19B6C40
+· tarea aplicar_cambios
+  S5 | cdc.facturas: leyó 2 cambios (U 410, I 413)
+· tarea mover_slot
+  S5 | slot s5_slot: confirmado hasta 0/19B6C40
+DagRun s5_cdc: success (2.832397 s)
+· tarea foto_inicial
+  S5 | cdc.facturas: sin foto inicial (ya existe)
+· tarea leer_cambios
+  S5 | bitácora: 0 líneas, 0 cambios de facturas, hasta None
+· tarea aplicar_cambios
+  S5 | cdc.facturas: leyó 0 cambios (ninguno)
+· tarea mover_slot
+  S5 | slot: nada que confirmar
+DagRun s5_cdc: success (2.801398 s)

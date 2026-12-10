@@ -1,0 +1,18 @@
+-- preparado: 23 nov cargado (s6_preparar con dia_23=cargado)
+== E2a: API caída, ahora con control
+S6 | extraer: 0 filas leídas de la API
+S6 | control: leídas 0 · esperadas ≈ 40.1 · 0%
+S6 | Bitácora: s6_e2_control · leídas 0 · escritas 0 · FALLÓ (rojo)
+S6 | TABLERO 8:00 · ventas del 2026-11-23: 40 facturas · $2428.61
+S6 | ✗ la tarea 'controlar' (intento 1) falló → ValueError: solo 0 filas, menos del 50 % de lo esperado: se detiene la carga
+S6 | >>> AVISO a #datos-tienda: s6_e2_control 2026-11-23: 'controlar' falló: solo 0 filas, menos del 50 % de lo esperado: se detiene la carga
+S6 | Estado de la ejecución en Airflow: failed (rojo)
+-- preparado: 23 nov vacio (s6_preparar con dia_23=vacio)
+
+== E2b: el proveedor entrega solo una parte
+S6 | extraer: 30 filas leídas de la API
+S6 | control: leídas 30 · esperadas ≈ 40.1 · 75%
+S6 | >>> AVISO a #datos-tienda: s6_e2_control 2026-11-23: llegaron 30 filas (75% de lo esperado); se publica y se revisa
+S6 | Bitácora: s6_e2_control · leídas 30 · escritas 30 · ÉXITO (verde)
+S6 | TABLERO 8:00 · ventas del 2026-11-23: 30 facturas · $1702.67
+S6 | Estado de la ejecución en Airflow: success (verde)

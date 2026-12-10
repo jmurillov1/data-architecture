@@ -1,0 +1,12 @@
+== E1a: noche normal
+-- preparado: 23 nov vacio (s6_preparar con dia_23=vacio)
+S6 | extraer: 40 filas leídas de la API
+S6 | Bitácora: s6_e1_silencioso · leídas 40 · escritas 40 · ÉXITO (verde)
+S6 | TABLERO 8:00 · ventas del 2026-11-23: 40 facturas · $2428.61
+S6 | Estado de la ejecución en Airflow: success (verde)
+
+== E1b: la API está en mantenimiento
+S6 | extraer: 0 filas leídas de la API
+S6 | Bitácora: s6_e1_silencioso · leídas 0 · escritas 0 · ÉXITO (verde)
+S6 | TABLERO 8:00 · ventas del 2026-11-23: 0 facturas · $0
+S6 | Estado de la ejecución en Airflow: success (verde)

@@ -1,0 +1,9 @@
+NAME         IMAGE                  COMMAND                  SERVICE      CREATED          STATUS                    PORTS
+airflow      apache/airflow:3.4.0   "/usr/bin/dumb-init …"   airflow      15 seconds ago   Up 9 seconds              0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+pg_almacen   postgres:16            "docker-entrypoint.s…"   pg_almacen   15 seconds ago   Up 14 seconds (healthy)   0.0.0.0:5434->5432/tcp, [::]:5434->5432/tcp
+pg_tienda    postgres:16            "docker-entrypoint.s…"   pg_tienda    15 seconds ago   Up 14 seconds (healthy)   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+ clientes | facturas 
+----------+----------
+       59 |      412
+(1 row)
+

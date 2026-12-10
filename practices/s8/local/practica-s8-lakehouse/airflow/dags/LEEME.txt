@@ -1,0 +1,1 @@
+Aquí va lakehouse_medallion.py (pasos 20 a 22 de la guía).

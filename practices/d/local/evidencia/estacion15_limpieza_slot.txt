@@ -1,0 +1,11 @@
+ pg_drop_replication_slot 
+--------------------------
+ 
+(1 row)
+
+DROP PUBLICATION
+ slots_restantes 
+-----------------
+               0
+(1 row)
+

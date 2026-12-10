@@ -1,0 +1,9 @@
+NAME                       IMAGE                  COMMAND                  SERVICE      CREATED          STATUS                    PORTS
+practica-s6-airflow-1      apache/airflow:3.4.0   "/usr/bin/dumb-init …"   airflow      19 seconds ago   Up 14 seconds             0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+practica-s6-pg_almacen-1   postgres:16            "docker-entrypoint.s…"   pg_almacen   19 seconds ago   Up 18 seconds (healthy)   0.0.0.0:5434->5432/tcp, [::]:5434->5432/tcp
+practica-s6-pg_tienda-1    postgres:16            "docker-entrypoint.s…"   pg_tienda    19 seconds ago   Up 18 seconds (healthy)   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+s6_e1_silencioso  | /opt/airflow/dags/s6_e1_silencioso.py  | airflow | False     | dags-folder | None          
+s6_e2_control     | /opt/airflow/dags/s6_e2_control.py     | airflow | False     | dags-folder | None          
+s6_e3_publicacion | /opt/airflow/dags/s6_e3_publicacion.py | airflow | False     | dags-folder | None          
+s6_e4_reintento   | /opt/airflow/dags/s6_e4_reintento.py   | airflow | False     | dags-folder | None          
+s6_preparar       | /opt/airflow/dags/s6_preparar.py       | airflow | False     | dags-folder | None          

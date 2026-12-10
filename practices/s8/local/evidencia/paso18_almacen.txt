@@ -1,0 +1,17 @@
+S8 | ALMACÉN (Postgres) · staging: 5 tablas · marts: dim_fecha, dim_cliente, dim_sucursal, dim_producto, fct_ventas
+S8 |   filas de la estrella: 638 · 31 · 6 · 6 · 4 708
+S8 |   ventas 2025 en marts.fct_ventas: $38 683,75
+ esquema |       tabla        | filas 
+---------+--------------------+-------
+ marts   | dim_cliente        |    31
+ marts   | dim_fecha          |   638
+ marts   | dim_producto       |     6
+ marts   | dim_sucursal       |     6
+ marts   | fct_ventas         |  4708
+ staging | stg_clientes       |    30
+ staging | stg_factura_lineas |  4708
+ staging | stg_facturas       |  1878
+ staging | stg_productos      |     6
+ staging | stg_sucursales     |     5
+(10 rows)
+

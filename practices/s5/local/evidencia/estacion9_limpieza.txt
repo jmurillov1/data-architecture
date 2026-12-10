@@ -1,0 +1,18 @@
+ pg_drop_replication_slot 
+--------------------------
+ 
+(1 row)
+
+ slots_restantes 
+-----------------
+               0
+(1 row)
+
+ Container pg_almacen Removing 
+ Container pg_almacen Removed 
+ Network practica-s5_default Removing 
+ Volume practica-s5_pg_almacen_data Removing 
+ Volume practica-s5_pg_tienda_data Removing 
+ Volume practica-s5_pg_almacen_data Removed 
+ Volume practica-s5_pg_tienda_data Removed 
+ Network practica-s5_default Removed 

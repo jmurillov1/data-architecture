@@ -1,0 +1,62 @@
+# Práctica: Airbyte cursor vs CDC
+name: practica-cdc
+
+services:
+  # ---------- BASE FUENTE (el sistema OLTP) ----------
+  pg_fuente:
+    image: postgres:16
+    container_name: pg_fuente
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: comercial_andina
+      TZ: America/Guayaquil
+    ports:
+      - "5433:5432"
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - max_replication_slots=4
+      - -c
+      - max_wal_senders=4
+      - -c
+      - log_statement=all
+      - -c
+      - log_replication_commands=on
+      - -c
+      - log_line_prefix=%m [%p] %u@%d
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d:ro
+      - pg_fuente_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d comercial_andina"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ---------- BASE DESTINO (donde Airbyte escribe) ----------
+  pg_destino:
+    image: postgres:16
+    container_name: pg_destino
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: analitica
+      TZ: America/Guayaquil
+    ports:
+      - "5434:5432"
+    volumes:
+      - pg_destino_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d analitica"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pg_fuente_data:
+  pg_destino_data:

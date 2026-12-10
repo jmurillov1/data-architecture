@@ -1,0 +1,4 @@
+namespaces: {"namespaces":[["bronze"]]}
+tablas bronze: {"identifiers":[{"namespace":["bronze"],"name":"facturas"},{"namespace":["bronze"],"name":"factura_lineas"},{"namespace":["bronze"],"name":"sucursales"},{"namespace":["bronze"],"name":"clientes"},{"namespace":["bronze"],"name":"productos"},{"namespace":["bronze"],"name":"cambio_region"}]}
+metadata-location: s3://lakehouse/bronze/facturas/metadata/00001-01a25e44-5179-7124-a3df-9333d6067df2.gz.metadata.json
+snapshots: 1

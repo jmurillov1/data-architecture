@@ -1,0 +1,21 @@
+-- preparado: 23 nov cargado (s6_preparar con dia_23=cargado)
+== E3a: reproceso del 23, la conexión se corta en la página 3
+S6 | Bitácora: s6_e3_publicacion · leídas 20 · escritas 20 · FALLÓ (rojo)
+S6 | TABLERO 8:00 · ventas del 2026-11-23: 20 facturas · $1138.97
+S6 | ✗ la tarea 'extraer_y_cargar' (intento 1) falló → ConnectionError: se cortó la conexión en la página 3
+S6 | >>> AVISO a #datos-tienda: s6_e3_publicacion 2026-11-23: 'extraer_y_cargar' falló: se cortó la conexión en la página 3
+S6 | Estado de la ejecución en Airflow: failed (rojo)
+-- preparado: 23 nov cargado (s6_preparar con dia_23=cargado)
+
+== E3b: el mismo corte, con escribir → auditar → publicar
+S6 | Bitácora: s6_e3_publicacion · leídas 20 · escritas 0 · FALLÓ (rojo)
+S6 | TABLERO 8:00 · ventas del 2026-11-23: 40 facturas · $2428.61
+S6 | ✗ la tarea 'escribir_staging' (intento 1) falló → ConnectionError: se cortó la conexión en la página 3
+S6 | >>> AVISO a #datos-tienda: s6_e3_publicacion 2026-11-23: 'escribir_staging' falló: se cortó la conexión en la página 3
+S6 | Estado de la ejecución en Airflow: failed (rojo)
+
+== E3c: noche normal con el patrón completo
+S6 | auditoría: 40 filas · 0 duplicadas · 0 inválidas
+S6 | Bitácora: s6_e3_publicacion · leídas 40 · escritas 40 · ÉXITO (verde)
+S6 | TABLERO 8:00 · ventas del 2026-11-23: 40 facturas · $2428.61
+S6 | Estado de la ejecución en Airflow: success (verde)

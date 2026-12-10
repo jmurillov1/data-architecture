@@ -1,0 +1,62 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "poblacion-18-24-canton",
+  "title": "Población de 18 a 24 años por cantón, al 30 de junio de 2026",
+  "version": "2.0.0",
+  "sources": [{
+    "title": "INEC, Estimaciones y proyecciones de población, Revisión 2024, hoja 3.1",
+    "path": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Poblacion_y_Demografia/Proyecciones_Poblacionales/censo_2022/revision_2024_areas/Tabulados_Estimacion_Proyeccion_v2.xlsx"
+  }],
+  "contributors": [{"title": "Oficina de Planificación de la universidad", "roles": ["maintainer"]}],
+  "licenses": [{"name": "CC-BY-4.0", "path": "https://creativecommons.org/licenses/by/4.0/"}],
+  "fecha_referencia": "2026-06-30",
+  "metodo": "proyección demográfica (no es conteo censal)",
+  "controles": {"total_publicado": 91110, "cantones": 4},
+  "resources": [
+    {
+      "name": "tabulado-original",
+      "path": "poblacion_18_24_canton.csv",
+      "type": "table",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {"delimiter": ";", "headerRows": [4], "commentRows": [1, 2, 3, 12]},
+      "schema": {
+        "fields": [
+          {"name": "codigo", "type": "string",
+           "description": "Código DPA: 2 dígitos provincia, 4 dígitos cantón; vacío en la fila TOTAL",
+           "constraints": {"pattern": "[0-9]{2}([0-9]{2})?"}},
+          {"name": "provincia_canton", "type": "string"},
+          {"name": "jovenes_18_24", "type": "integer",
+           "description": "Personas de 18 a 24 años (suma de edades simples, columna Total)"}
+        ]
+      }
+    },
+    {
+      "name": "poblacion-canton",
+      "path": "poblacion.parquet",
+      "type": "table",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {"name": "cod_canton", "type": "string",
+           "constraints": {"required": true, "unique": true, "pattern": "[0-9]{4}"}},
+          {"name": "nombre_canton", "type": "string", "constraints": {"required": true}},
+          {"name": "jovenes_18_24", "type": "integer", "constraints": {"required": true, "minimum": 0}}
+        ],
+        "primaryKey": ["cod_canton"],
+        "foreignKeys": [{"fields": ["cod_canton"],
+                         "reference": {"resource": "dpa-cantones", "fields": ["DPA_CANTON"]}}]
+      }
+    },
+    {
+      "name": "dpa-cantones",
+      "path": "CODIFICACION_2022.xlsx",
+      "type": "table",
+      "description": "INEC, Clasificador geográfico estadístico 2022, hoja CANTONES (221 cantones)",
+      "schema": {"fields": [
+        {"name": "DPA_PROVIN", "type": "string"}, {"name": "DPA_DESPRO", "type": "string"},
+        {"name": "DPA_CANTON", "type": "string", "constraints": {"pattern": "[0-9]{4}"}},
+        {"name": "DPA_DESCAN", "type": "string"}]}
+    }
+  ]
+}

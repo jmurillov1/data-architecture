@@ -1,0 +1,36 @@
+$ sql/e6_miercoles.sql
+SET
+UPDATE 1
+RESET
+DELETE 1
+ id_factura | total |      fecha_modif       
+------------+-------+------------------------
+         12 | 11.88 | 2022-01-13 21:00:00-05
+(1 row)
+
+· tarea copiar_facturas
+  S5 | cc.facturas: leyó 412 filas
+· tarea copiar_clientes
+  S5 | cc.clientes: leyó 59 filas
+DagRun s5_copia_completa: success (2.770028 s)
+· tarea leer_marca
+  S5 | inc.facturas: marca actual 2026-11-23 21:00:00-05:00
+· tarea cargar_y_mover_marca
+  S5 | inc.facturas: leyó 3 filas (últimas: 412, 410, 413); nueva marca 2026-12-09 03:43:04.677927-05:00
+DagRun s5_watermark: success (5.010738 s)
+· tarea foto_inicial
+  S5 | cdc.facturas: sin foto inicial (ya existe)
+· tarea leer_cambios
+  S5 | bitácora: 6 líneas, 2 cambios de facturas, hasta 0/19C0430
+· tarea aplicar_cambios
+  S5 | cdc.facturas: leyó 2 cambios (U 12, D 16)
+· tarea mover_slot
+  S5 | slot s5_slot: confirmado hasta 0/19C0430
+DagRun s5_cdc: success (2.841293 s)
+
+$ ./correr.sh comparar
+Forma                 | Leyó | Factura 12 (fuente: 11.88) | ¿Está la 16? (fuente: no) | Filas (fuente: 412) | ¿Igual a la fuente?  
+----------------------+------+----------------------------+---------------------------+---------------------+----------------------
+Copia completa        | 471  | 11.88                      | no                        | 412                 | ✓ sí                 
+Incremental por clave | 3    | 13.86                      | sí (3.96)                 | 413                 | ✗ no: facturas 12, 16
+CDC                   | 2    | 11.88                      | no                        | 412                 | ✓ sí                 

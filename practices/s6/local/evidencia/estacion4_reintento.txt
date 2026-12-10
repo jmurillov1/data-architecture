@@ -1,0 +1,29 @@
+-- preparado: 23 nov vacio (s6_preparar con dia_23=vacio)
+== E4a: la API falla una vez en la página 3; un reintento; carga que agrega
+S6 | intento 1 · carga = agregar
+S6 | página 1 escrita (10 filas en este intento)
+S6 | página 2 escrita (20 filas en este intento)
+S6 | ✗ la tarea 'extraer_y_cargar' (intento 1) falló → ConnectionError: tiempo de espera agotado en la página 3
+S6 | intento 2 · carga = agregar
+S6 | página 1 escrita (10 filas en este intento)
+S6 | página 2 escrita (20 filas en este intento)
+S6 | página 3 escrita (30 filas en este intento)
+S6 | página 4 escrita (40 filas en este intento)
+S6 | Bitácora: s6_e4_reintento · leídas 40 · escritas 40 · ÉXITO (verde) en el intento 2
+S6 | TABLERO 8:00 · ventas del 2026-11-23: 60 facturas · $3567.58
+S6 | Estado de la ejecución en Airflow: success (verde)
+-- preparado: 23 nov vacio (s6_preparar con dia_23=vacio)
+
+== E4b: la misma falla y el mismo reintento; carga por clave
+S6 | intento 1 · carga = clave
+S6 | página 1 escrita (10 filas en este intento)
+S6 | página 2 escrita (20 filas en este intento)
+S6 | ✗ la tarea 'extraer_y_cargar' (intento 1) falló → ConnectionError: tiempo de espera agotado en la página 3
+S6 | intento 2 · carga = clave
+S6 | página 1 escrita (10 filas en este intento)
+S6 | página 2 escrita (20 filas en este intento)
+S6 | página 3 escrita (30 filas en este intento)
+S6 | página 4 escrita (40 filas en este intento)
+S6 | Bitácora: s6_e4_reintento · leídas 40 · escritas 40 · ÉXITO (verde) en el intento 2
+S6 | TABLERO 8:00 · ventas del 2026-11-23: 40 facturas · $2428.61
+S6 | Estado de la ejecución en Airflow: success (verde)

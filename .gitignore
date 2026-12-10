@@ -1,0 +1,29 @@
+# Archivos descartados (copias con nombres cruzados)
+legacy/
+
+# Entornos, cachés y configuración local
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.claude/
+.mcp.json
+.github/modernize/
+*.zip
+
+# Datos grandes (se descargan o se generan aparte)
+sri_recaudacion_2025.*
+enemdu_persona_*.csv
+Tabulados_*.xlsx
+
+# Material del docente (guías y enunciados): no se publica
+*.html
+GUIA_PASO_A_PASO.md
+*enunciado*.md
+*ENUNCIADO*.md
+Hoja de trabajo*.pdf
+Sesión *.pdf
+README_estudiantes.md
+SALIDAS_estudiantes.md
+practica_D_sesion4.ipynb
+practica_sesion5_pistaA.ipynb
+practica_s6_pistaA_colab.ipynb

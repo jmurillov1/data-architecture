@@ -1,0 +1,234 @@
+ Image practica-s8-airflow:1 Pulling 
+ Image practica-s8-airflow:1 pull access denied for practica-s8-airflow, repository does not exist or may require 'docker login' 
+ Image practica-s8-airflow:1 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.21kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 917B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/apache/airflow:3.4.0
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/apache/airflow:3.4.0@sha256:a8d9d19c563c768b2bc605ef26440f28a9164ea886064e99c599b057432ff572
+#5 resolve docker.io/apache/airflow:3.4.0@sha256:a8d9d19c563c768b2bc605ef26440f28a9164ea886064e99c599b057432ff572
+#5 resolve docker.io/apache/airflow:3.4.0@sha256:a8d9d19c563c768b2bc605ef26440f28a9164ea886064e99c599b057432ff572 0.0s done
+#5 DONE 0.9s
+
+#6 [2/3] RUN pip install --no-cache-dir "apache-airflow==3.4.0" duckdb==2.0.1 "pyiceberg[pyarrow]==0.12.0"
+#6 1.373 Requirement already satisfied: apache-airflow==3.4.0 in /home/airflow/.local/lib/python3.13/site-packages (3.4.0)
+#6 1.753 Collecting duckdb==2.0.1
+#6 1.925   Downloading duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (4.1 kB)
+#6 2.133 Collecting pyiceberg==0.12.0 (from pyiceberg[pyarrow]==0.12.0)
+#6 2.248   Downloading pyiceberg-0.12.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.7 kB)
+#6 2.255 Requirement already satisfied: apache-airflow-core==3.4.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow==3.4.0) (3.4.0)
+#6 2.255 Requirement already satisfied: apache-airflow-task-sdk==1.4.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow==3.4.0) (1.4.0)
+#6 2.262 Requirement already satisfied: mmh3>=4.0.0 in /home/airflow/.local/lib/python3.13/site-packages (from pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (5.3.1)
+#6 2.262 Requirement already satisfied: requests>=2.20.0 in /home/airflow/.local/lib/python3.13/site-packages (from pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (2.34.2)
+#6 2.263 Requirement already satisfied: click>=7.1.1 in /home/airflow/.local/lib/python3.13/site-packages (from pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (8.5.0)
+#6 2.263 Requirement already satisfied: rich>=10.11.0 in /home/airflow/.local/lib/python3.13/site-packages (from pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (15.0.0)
+#6 2.375 Collecting strictyaml>=1.7.0 (from pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0)
+#6 2.413   Downloading strictyaml-1.7.3-py3-none-any.whl.metadata (11 kB)
+#6 2.419 Requirement already satisfied: pydantic!=2.12.0,!=2.12.1,!=2.4.0,!=2.4.1,<3.0,>=2.0 in /home/airflow/.local/lib/python3.13/site-packages (from pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (2.14.2)
+#6 2.419 Requirement already satisfied: fsspec>=2023.1.0 in /home/airflow/.local/lib/python3.13/site-packages (from pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (2026.9.0)
+#6 2.419 Requirement already satisfied: pyparsing>=3.1.0 in /home/airflow/.local/lib/python3.13/site-packages (from pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (3.3.3)
+#6 2.419 Requirement already satisfied: tenacity>=8.2.3 in /home/airflow/.local/lib/python3.13/site-packages (from pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (9.1.4)
+#6 2.586 Collecting pyroaring>=1.0.0 (from pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0)
+#6 2.703   Downloading pyroaring-1.2.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+#6 2.720 Requirement already satisfied: cachetools>=5.5 in /home/airflow/.local/lib/python3.13/site-packages (from pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (7.2.8)
+#6 2.883 Collecting zstandard>=0.13.0 (from pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0)
+#6 2.921   Downloading zstandard-0.26.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.1 kB)
+#6 2.925 Requirement already satisfied: a2wsgi>=1.10.8 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.10.10)
+#6 2.925 Requirement already satisfied: aiosqlite!=0.22.0,>=0.20.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.22.1)
+#6 2.926 Requirement already satisfied: alembic<2.0,>=1.13.1 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.20.1)
+#6 2.926 Requirement already satisfied: apache-airflow-providers-common-compat>=1.7.4 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.23.0)
+#6 2.926 Requirement already satisfied: apache-airflow-providers-common-io>=1.6.3 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.11.0)
+#6 2.926 Requirement already satisfied: apache-airflow-providers-common-sql>=1.28.1 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2.4.0)
+#6 2.926 Requirement already satisfied: apache-airflow-providers-smtp>=3.2.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (3.2.0)
+#6 2.926 Requirement already satisfied: apache-airflow-providers-standard>=1.9.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.21.0)
+#6 2.927 Requirement already satisfied: argcomplete>=1.10 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (3.7.2)
+#6 2.927 Requirement already satisfied: asgiref>=2.3.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (3.13.0)
+#6 2.927 Requirement already satisfied: attrs!=25.2.0,>=22.1.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (26.1.0)
+#6 2.927 Requirement already satisfied: cadwyn>=8.1.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (8.2.0)
+#6 2.928 Requirement already satisfied: colorlog>=6.8.2 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (6.12.0)
+#6 2.928 Requirement already satisfied: cron-descriptor>=1.2.24 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2.2.1)
+#6 2.928 Requirement already satisfied: croniter>=6.2.2 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (6.2.4)
+#6 2.928 Requirement already satisfied: cryptography>=44.0.3 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (50.0.2)
+#6 2.928 Requirement already satisfied: deprecated>=1.2.13 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (3.0.1)
+#6 2.928 Requirement already satisfied: dill>=0.2.2 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.4.1)
+#6 2.929 Requirement already satisfied: fastapi>=0.142.0 in /home/airflow/.local/lib/python3.13/site-packages (from fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.162.0)
+#6 2.929 Requirement already satisfied: httpx2>=2.0.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2.16.0)
+#6 2.929 Requirement already satisfied: importlib-metadata>=7.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (8.9.0)
+#6 2.929 Requirement already satisfied: isoduration>=20.11.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (20.11.0)
+#6 2.930 Requirement already satisfied: itsdangerous>=2.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2.2.0)
+#6 2.930 Requirement already satisfied: jinja2>=3.1.5 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (3.1.6)
+#6 2.930 Requirement already satisfied: jsonschema>=4.19.1 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (4.26.0)
+#6 2.930 Requirement already satisfied: lazy-object-proxy>=1.2.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.13.0)
+#6 2.930 Requirement already satisfied: libcst>=1.8.2 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.9.0)
+#6 2.931 Requirement already satisfied: linkify-it-py>=2.0.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2.2.0)
+#6 2.931 Requirement already satisfied: lockfile>=0.12.2 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.12.2)
+#6 2.931 Requirement already satisfied: methodtools>=0.4.7 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.4.7)
+#6 2.931 Requirement already satisfied: msgspec>=0.19.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.22.0)
+#6 2.931 Requirement already satisfied: natsort>=8.4.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (8.4.0)
+#6 2.931 Requirement already satisfied: opentelemetry-api>=1.27.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.45.2)
+#6 2.932 Requirement already satisfied: opentelemetry-exporter-otlp>=1.27.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.45.2)
+#6 2.932 Requirement already satisfied: opentelemetry-proto<9999,>=1.27.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.45.2)
+#6 2.932 Requirement already satisfied: packaging>=25.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (26.3)
+#6 2.932 Requirement already satisfied: pathspec>=0.9.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.1.1)
+#6 2.932 Requirement already satisfied: pendulum>=3.1.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (3.3.0)
+#6 2.932 Requirement already satisfied: pluggy>=1.5.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.7.0)
+#6 2.933 Requirement already satisfied: psutil>=5.8.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (7.2.2)
+#6 2.933 Requirement already satisfied: pygments!=2.19.0,>=2.0.1 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2.21.0)
+#6 2.933 Requirement already satisfied: pygtrie>=2.5.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2.6.2)
+#6 2.933 Requirement already satisfied: pyjwt>=2.11.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2.15.1)
+#6 2.933 Requirement already satisfied: python-daemon>=3.0.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (3.1.2)
+#6 2.934 Requirement already satisfied: python-dateutil>=2.7.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2.9.0.post0)
+#6 2.934 Requirement already satisfied: python-slugify>=5.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (9.1.3)
+#6 2.934 Requirement already satisfied: pyyaml>=6.0.3 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (6.0.3)
+#6 2.934 Requirement already satisfied: rich-argparse>=1.0.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.8.0)
+#6 2.935 Requirement already satisfied: setproctitle>=1.3.3 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.3.8)
+#6 2.935 Requirement already satisfied: sqlalchemy!=2.1.0,>=2.0.50 in /home/airflow/.local/lib/python3.13/site-packages (from sqlalchemy[asyncio]!=2.1.0,>=2.0.50->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2.0.55)
+#6 2.935 Requirement already satisfied: starlette>=1.3.1 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.10.0)
+#6 2.935 Requirement already satisfied: structlog>=26.1.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (26.1.0)
+#6 2.935 Requirement already satisfied: svcs>=25.1.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (26.2.0)
+#6 2.936 Requirement already satisfied: tabulate>=0.9.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.10.0)
+#6 2.936 Requirement already satisfied: termcolor>=3.0.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (3.3.0)
+#6 2.936 Requirement already satisfied: typing-extensions>=4.14.1 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (4.16.0)
+#6 2.936 Requirement already satisfied: universal-pathlib>=0.3.8 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.3.10)
+#6 2.936 Requirement already satisfied: uuid6>=2024.7.10 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2025.0.1)
+#6 2.936 Requirement already satisfied: uvicorn>=0.37.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.54.0)
+#6 2.939 Requirement already satisfied: babel>=2.17.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-task-sdk==1.4.0->apache-airflow==3.4.0) (2.18.0)
+#6 2.939 Requirement already satisfied: greenback>=1.2.1 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-task-sdk==1.4.0->apache-airflow==3.4.0) (1.3.0)
+#6 2.940 Requirement already satisfied: truststore>=0.10.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-task-sdk==1.4.0->apache-airflow==3.4.0) (0.10.5)
+#6 2.941 Requirement already satisfied: pyarrow>=18.0.0 in /home/airflow/.local/lib/python3.13/site-packages (from pyiceberg[pyarrow]==0.12.0) (25.0.1)
+#6 2.942 Requirement already satisfied: Mako in /home/airflow/.local/lib/python3.13/site-packages (from alembic<2.0,>=1.13.1->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.4.3)
+#6 2.944 Requirement already satisfied: protobuf<8.0,>=5.0 in /home/airflow/.local/lib/python3.13/site-packages (from opentelemetry-proto<9999,>=1.27.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (6.33.6)
+#6 2.947 Requirement already satisfied: annotated-types>=0.6.0 in /home/airflow/.local/lib/python3.13/site-packages (from pydantic!=2.12.0,!=2.12.1,!=2.4.0,!=2.4.1,<3.0,>=2.0->pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (0.8.0)
+#6 2.947 Requirement already satisfied: pydantic-core==2.50.2 in /home/airflow/.local/lib/python3.13/site-packages (from pydantic!=2.12.0,!=2.12.1,!=2.4.0,!=2.4.1,<3.0,>=2.0->pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (2.50.2)
+#6 2.947 Requirement already satisfied: typing-inspection>=0.4.4 in /home/airflow/.local/lib/python3.13/site-packages (from pydantic!=2.12.0,!=2.12.1,!=2.4.0,!=2.4.1,<3.0,>=2.0->pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (0.4.4)
+#6 2.950 Requirement already satisfied: charset_normalizer<4,>=2 in /home/airflow/.local/lib/python3.13/site-packages (from requests>=2.20.0->pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (3.5.2)
+#6 2.950 Requirement already satisfied: idna<4,>=2.5 in /home/airflow/.local/lib/python3.13/site-packages (from requests>=2.20.0->pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (3.20)
+#6 2.950 Requirement already satisfied: urllib3<3,>=1.26 in /home/airflow/.local/lib/python3.13/site-packages (from requests>=2.20.0->pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (2.8.0)
+#6 2.951 Requirement already satisfied: certifi>=2023.5.7 in /home/airflow/.local/lib/python3.13/site-packages (from requests>=2.20.0->pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (2026.10.23)
+#6 2.963 Requirement already satisfied: sqlparse>=0.5.1 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-providers-common-sql>=1.28.1->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.6.1)
+#6 2.964 Requirement already satisfied: more-itertools>=9.0.0 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-providers-common-sql>=1.28.1->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (11.2.1)
+#6 2.965 Requirement already satisfied: aiosmtplib>=0.1.6 in /home/airflow/.local/lib/python3.13/site-packages (from apache-airflow-providers-smtp>=3.2.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (5.1.3)
+#6 2.982 Requirement already satisfied: cffi>=2.0.0 in /home/airflow/.local/lib/python3.13/site-packages (from cryptography>=44.0.3->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2.1.1)
+#6 2.983 Requirement already satisfied: pycparser in /home/airflow/.local/lib/python3.13/site-packages (from cffi>=2.0.0->cryptography>=44.0.3->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (3.12)
+#6 2.984 Requirement already satisfied: wrapt<3,>=1.16 in /home/airflow/.local/lib/python3.13/site-packages (from deprecated>=1.2.13->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2.5.2)
+#6 2.988 Requirement already satisfied: annotated-doc>=0.0.2 in /home/airflow/.local/lib/python3.13/site-packages (from fastapi>=0.142.0->fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.0.5)
+#6 2.990 Requirement already satisfied: opentelemetry-sdk>=1.44.0 in /home/airflow/.local/lib/python3.13/site-packages (from fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.45.2)
+#6 2.991 Requirement already satisfied: opentelemetry-exporter-otlp-proto-http>=1.44.0 in /home/airflow/.local/lib/python3.13/site-packages (from fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.45.2)
+#6 2.991 Requirement already satisfied: fastapi-cli>=0.0.32 in /home/airflow/.local/lib/python3.13/site-packages (from fastapi-cli[standard-no-fastapi-cloud-cli]>=0.0.32; extra == "standard-no-fastapi-cloud-cli"->fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.0.32)
+#6 2.991 Requirement already satisfied: httpx<1.0.0,>=0.23.0 in /home/airflow/.local/lib/python3.13/site-packages (from fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.28.1)
+#6 2.992 Requirement already satisfied: python-multipart>=0.0.18 in /home/airflow/.local/lib/python3.13/site-packages (from fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.0.33)
+#6 2.992 Requirement already satisfied: email-validator>=2.0.0 in /home/airflow/.local/lib/python3.13/site-packages (from fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2.3.0)
+#6 2.992 Requirement already satisfied: pydantic-settings>=2.0.0 in /home/airflow/.local/lib/python3.13/site-packages (from fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2.16.2)
+#6 2.993 Requirement already satisfied: pydantic-extra-types>=2.0.0 in /home/airflow/.local/lib/python3.13/site-packages (from fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2.11.1)
+#6 2.994 Requirement already satisfied: anyio in /home/airflow/.local/lib/python3.13/site-packages (from httpx<1.0.0,>=0.23.0->fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (4.16.0)
+#6 2.994 Requirement already satisfied: httpcore==1.* in /home/airflow/.local/lib/python3.13/site-packages (from httpx<1.0.0,>=0.23.0->fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.0.9)
+#6 2.996 Requirement already satisfied: h11>=0.16 in /home/airflow/.local/lib/python3.13/site-packages (from httpcore==1.*->httpx<1.0.0,>=0.23.0->fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.16.0)
+#6 2.998 Requirement already satisfied: dnspython>=2.0.0 in /home/airflow/.local/lib/python3.13/site-packages (from email-validator>=2.0.0->fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2.9.1)
+#6 3.001 Requirement already satisfied: typer>=0.16.0 in /home/airflow/.local/lib/python3.13/site-packages (from fastapi-cli>=0.0.32->fastapi-cli[standard-no-fastapi-cloud-cli]>=0.0.32; extra == "standard-no-fastapi-cloud-cli"->fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.27.3)
+#6 3.001 Requirement already satisfied: rich-toolkit>=0.14.8 in /home/airflow/.local/lib/python3.13/site-packages (from fastapi-cli>=0.0.32->fastapi-cli[standard-no-fastapi-cloud-cli]>=0.0.32; extra == "standard-no-fastapi-cloud-cli"->fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.20.6)
+#6 3.007 Requirement already satisfied: greenlet!=0.4.17 in /home/airflow/.local/lib/python3.13/site-packages (from greenback>=1.2.1->apache-airflow-task-sdk==1.4.0->apache-airflow==3.4.0) (3.5.6)
+#6 3.007 Requirement already satisfied: sniffio in /home/airflow/.local/lib/python3.13/site-packages (from greenback>=1.2.1->apache-airflow-task-sdk==1.4.0->apache-airflow==3.4.0) (1.3.1)
+#6 3.008 Requirement already satisfied: outcome in /home/airflow/.local/lib/python3.13/site-packages (from greenback>=1.2.1->apache-airflow-task-sdk==1.4.0->apache-airflow==3.4.0) (1.3.0.post0)
+#6 3.012 Requirement already satisfied: httpcore2==2.16.0 in /home/airflow/.local/lib/python3.13/site-packages (from httpx2>=2.0.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2.16.0)
+#6 3.017 Requirement already satisfied: zipp>=3.20 in /home/airflow/.local/lib/python3.13/site-packages (from importlib-metadata>=7.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (4.1.2)
+#6 3.018 Requirement already satisfied: arrow>=0.15.0 in /home/airflow/.local/lib/python3.13/site-packages (from isoduration>=20.11.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.4.0)
+#6 3.020 Requirement already satisfied: tzdata in /home/airflow/.local/lib/python3.13/site-packages (from arrow>=0.15.0->isoduration>=20.11.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2026.6)
+#6 3.022 Requirement already satisfied: MarkupSafe>=2.0 in /home/airflow/.local/lib/python3.13/site-packages (from jinja2>=3.1.5->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (3.0.4)
+#6 3.024 Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /home/airflow/.local/lib/python3.13/site-packages (from jsonschema>=4.19.1->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2025.9.1)
+#6 3.024 Requirement already satisfied: referencing>=0.28.4 in /home/airflow/.local/lib/python3.13/site-packages (from jsonschema>=4.19.1->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.37.0)
+#6 3.024 Requirement already satisfied: rpds-py>=0.25.0 in /home/airflow/.local/lib/python3.13/site-packages (from jsonschema>=4.19.1->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (2026.9.1)
+#6 3.029 Requirement already satisfied: pyyaml-ft>=8.0.0 in /home/airflow/.local/lib/python3.13/site-packages (from libcst>=1.8.2->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (8.0.0)
+#6 3.035 Requirement already satisfied: wirerope>=0.4.7 in /home/airflow/.local/lib/python3.13/site-packages (from methodtools>=0.4.7->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.0.0)
+#6 3.043 Requirement already satisfied: opentelemetry-exporter-otlp-proto-grpc==1.45.2 in /home/airflow/.local/lib/python3.13/site-packages (from opentelemetry-exporter-otlp>=1.27.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.45.2)
+#6 3.044 Requirement already satisfied: googleapis-common-protos~=1.57 in /home/airflow/.local/lib/python3.13/site-packages (from opentelemetry-exporter-otlp-proto-grpc==1.45.2->opentelemetry-exporter-otlp>=1.27.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.76.0)
+#6 3.045 Requirement already satisfied: grpcio<2.0.0,>=1.66.2 in /home/airflow/.local/lib/python3.13/site-packages (from opentelemetry-exporter-otlp-proto-grpc==1.45.2->opentelemetry-exporter-otlp>=1.27.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.85.1)
+#6 3.045 Requirement already satisfied: opentelemetry-exporter-otlp-common==0.66b2 in /home/airflow/.local/lib/python3.13/site-packages (from opentelemetry-exporter-otlp-proto-grpc==1.45.2->opentelemetry-exporter-otlp>=1.27.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.66b2)
+#6 3.045 Requirement already satisfied: opentelemetry-exporter-otlp-proto-common==1.45.2 in /home/airflow/.local/lib/python3.13/site-packages (from opentelemetry-exporter-otlp-proto-grpc==1.45.2->opentelemetry-exporter-otlp>=1.27.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.45.2)
+#6 3.049 Requirement already satisfied: opentelemetry-exporter-http-transport==0.66b2 in /home/airflow/.local/lib/python3.13/site-packages (from opentelemetry-exporter-http-transport[requests]==0.66b2->opentelemetry-exporter-otlp-proto-http>=1.44.0->fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.66b2)
+#6 3.057 Requirement already satisfied: opentelemetry-semantic-conventions==0.66b2 in /home/airflow/.local/lib/python3.13/site-packages (from opentelemetry-sdk>=1.44.0->fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.66b2)
+#6 3.073 Requirement already satisfied: python-dotenv>=1.2.2 in /home/airflow/.local/lib/python3.13/site-packages (from pydantic-settings>=2.0.0->fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.2.4)
+#6 3.083 Requirement already satisfied: six>=1.5 in /home/airflow/.local/lib/python3.13/site-packages (from python-dateutil>=2.7.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.17.0)
+#6 3.088 Requirement already satisfied: text-unidecode>=1.3 in /home/airflow/.local/lib/python3.13/site-packages (from python-slugify>=5.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.3)
+#6 3.094 Requirement already satisfied: markdown-it-py>=2.2.0 in /home/airflow/.local/lib/python3.13/site-packages (from rich>=10.11.0->pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (4.2.0)
+#6 3.096 Requirement already satisfied: mdurl~=0.1 in /home/airflow/.local/lib/python3.13/site-packages (from markdown-it-py>=2.2.0->rich>=10.11.0->pyiceberg==0.12.0->pyiceberg[pyarrow]==0.12.0) (0.1.2)
+#6 3.125 Requirement already satisfied: shellingham>=1.3.0 in /home/airflow/.local/lib/python3.13/site-packages (from typer>=0.16.0->fastapi-cli>=0.0.32->fastapi-cli[standard-no-fastapi-cloud-cli]>=0.0.32; extra == "standard-no-fastapi-cloud-cli"->fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.5.4)
+#6 3.131 Requirement already satisfied: pathlib-abc<0.6.0,>=0.5.1 in /home/airflow/.local/lib/python3.13/site-packages (from universal-pathlib>=0.3.8->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.5.2)
+#6 3.138 Requirement already satisfied: httptools>=0.8.0 in /home/airflow/.local/lib/python3.13/site-packages (from uvicorn[standard]>=0.12.0; extra == "standard-no-fastapi-cloud-cli"->fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.9.0)
+#6 3.139 Requirement already satisfied: uvloop>=0.15.1 in /home/airflow/.local/lib/python3.13/site-packages (from uvicorn[standard]>=0.12.0; extra == "standard-no-fastapi-cloud-cli"->fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (0.23.0)
+#6 3.139 Requirement already satisfied: watchfiles>=0.20 in /home/airflow/.local/lib/python3.13/site-packages (from uvicorn[standard]>=0.12.0; extra == "standard-no-fastapi-cloud-cli"->fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (1.3.0)
+#6 3.139 Requirement already satisfied: websockets>=13.0 in /home/airflow/.local/lib/python3.13/site-packages (from uvicorn[standard]>=0.12.0; extra == "standard-no-fastapi-cloud-cli"->fastapi[standard-no-fastapi-cloud-cli]>=0.142.0->apache-airflow-core==3.4.0->apache-airflow==3.4.0) (17.4)
+#6 3.198 Downloading duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (24.9 MB)
+#6 5.160    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.9/24.9 MB 13.6 MB/s  0:00:01
+#6 5.284 Downloading pyiceberg-0.12.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (776 kB)
+#6 5.311    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 776.0/776.0 kB 27.0 MB/s  0:00:00
+#6 5.448 Downloading pyroaring-1.2.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (2.4 MB)
+#6 5.703    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.4/2.4 MB 10.6 MB/s  0:00:00
+#6 5.745 Downloading strictyaml-1.7.3-py3-none-any.whl (123 kB)
+#6 5.791 Downloading zstandard-0.26.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.6 MB)
+#6 5.996    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 28.7 MB/s  0:00:00
+#6 6.339 Installing collected packages: pyroaring, zstandard, duckdb, strictyaml, pyiceberg
+#6 7.481 
+#6 7.495 Successfully installed duckdb-2.0.1 pyiceberg-0.12.0 pyroaring-1.2.0 strictyaml-1.7.3 zstandard-0.26.0
+#6 7.496 
+#6 7.496 [notice] A new release of pip is available: 26.2.2 -> 26.3
+#6 7.496 [notice] To update, run: pip install --upgrade pip
+#6 DONE 7.8s
+
+#7 [3/3] RUN python -c "import duckdb; c = duckdb.connect(); [c.install_extension(e) for e in ('httpfs', 'iceberg', 'avro')]"
+#7 DONE 2.8s
+
+#8 exporting to image
+#8 exporting layers
+#8 exporting layers 2.4s done
+#8 exporting manifest sha256:f967425a4373334a6dd7a370aeb421444d0f6931de252e8c082193181934b645 0.0s done
+#8 exporting config sha256:e14b2899bf41d914a7dd8d6aaaeaa878e329f569e3d50282cbd0ecf95a6b7fe3 0.0s done
+#8 exporting attestation manifest sha256:e4fd0379ab718390cafe2ac8c4886179f0ae918ae825c088c5e962bf3f349695 0.0s done
+#8 exporting manifest list sha256:4f4fbf3939f4814858ea41277ae39ce558f7d5000b6f87ff65255fa8e8c68f47
+#8 exporting manifest list sha256:4f4fbf3939f4814858ea41277ae39ce558f7d5000b6f87ff65255fa8e8c68f47 0.0s done
+#8 naming to docker.io/library/practica-s8-airflow:1 done
+#8 unpacking to docker.io/library/practica-s8-airflow:1
+#8 unpacking to docker.io/library/practica-s8-airflow:1 0.7s done
+#8 DONE 3.3s
+
+#9 resolving provenance for metadata file
+#9 DONE 0.0s
+ Image practica-s8-airflow:1 Built 
+ Container practica-s8-catalog-1 Running 
+ Container practica-s8-warehouse-1 Running 
+ Container practica-s8-pgweb-1 Running 
+ Container practica-s8-loader-1 Running 
+ Container practica-s8-storage-1 Running 
+ Container practica-s8-catalog_db-1 Running 
+ Container practica-s8-airflow-1 Creating 
+ Container practica-s8-airflow-1 Created 
+ Container practica-s8-warehouse-1 Waiting 
+ Container practica-s8-catalog_db-1 Waiting 
+ Container practica-s8-storage-1 Waiting 
+ Container practica-s8-warehouse-1 Healthy 
+ Container practica-s8-storage-1 Healthy 
+ Container practica-s8-catalog_db-1 Healthy 
+ Container practica-s8-catalog_migrate-1 Starting 
+ Container practica-s8-catalog_migrate-1 Started 
+ Container practica-s8-catalog_migrate-1 Waiting 
+ Container practica-s8-catalog_migrate-1 Exited 
+ Container practica-s8-catalog-1 Waiting 
+ Container practica-s8-catalog-1 Healthy 
+ Container practica-s8-airflow-1 Starting 
+ Container practica-s8-airflow-1 Started 
+S8 | esperando a que Airflow responda en http://localhost:19080 (1 a 2 minutos)…
+S8 | perfil «airflow» encendido. Direcciones: ./run.sh links · contraseñas: ./run.sh credentials
+RustFS (consola y API S3)  usuario admin_s8   contraseña secreto_s8
+Postgres del almacén        usuario almacen    contraseña almacen     base almacen   puerto 19432
+Lakekeeper                  sin usuario: modo práctica, sin autenticación
+Airflow                     usuario admin      contraseña (ver ./run.sh credentials)

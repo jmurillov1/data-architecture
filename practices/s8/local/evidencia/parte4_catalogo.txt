@@ -1,0 +1,3 @@
+Tabla gold.fct_ventas · el catálogo de tablas apunta a:
+  s3://lakehouse/gold/fct_ventas/metadata/00001-01a26211-cf86-7660-9418-60a1b96506e7.gz.metadata.json
+

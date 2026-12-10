@@ -1,0 +1,6 @@
+Decisión                         Sin ella / qué responde                        Con ella / qué cuesta
+Partición por día + 2 columnas   309 MB por consulta (select *)                 1,65 MB por consulta
+Capas con contrato               bronze $68 382,20, 4 duplicadas                silver $68 241,85, factura_id único
+Time travel                      «¿qué decía la tabla?»: Sierra, luego Costa    caduca al expirar snapshots
+Estrella con SCD 2               «¿qué era verdad en el negocio?»               junio con Sierra; se conserva
+Lakehouse y almacén              gold.fct_ventas 2025: $38 683,75               marts.fct_ventas 2025: $38 683,75

@@ -1,0 +1,9 @@
+Almacenamiento S3 (RustFS)       http://localhost:19001/rustfs/console/   admin_s8 / secreto_s8
+Catálogo de tablas (Lakekeeper)  http://localhost:19181/ui                sin usuario (modo práctica)
+Almacén de datos (pgweb)         http://localhost:19081                   ya conectado a Postgres
+RustFS (consola y API S3)  usuario admin_s8   contraseña secreto_s8
+Postgres del almacén        usuario almacen    contraseña almacen     base almacen   puerto 19432
+Lakekeeper                  sin usuario: modo práctica, sin autenticación
+http://localhost:19001/rustfs/console/ -> 200
+http://localhost:19181/ui/ -> 200
+http://localhost:19081 -> 200

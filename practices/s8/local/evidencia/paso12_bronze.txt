@@ -1,0 +1,37 @@
+S8 | bronze.facturas               1 882 filas → s3://lakehouse/bronze/facturas/
+S8 | bronze.factura_lineas         4 708 filas → s3://lakehouse/bronze/factura_lineas/
+S8 | bronze.sucursales                10 filas → s3://lakehouse/bronze/sucursales/
+S8 | bronze.clientes                  30 filas → s3://lakehouse/bronze/clientes/
+S8 | bronze.productos                  6 filas → s3://lakehouse/bronze/productos/
+S8 | bronze.cambio_region              1 filas → s3://lakehouse/bronze/cambio_region/
+S8 | [PASA ] filas en bronze = filas en la landing: 1 882 = 1 882
+S8 | [FALLA] factura_id único en bronze: 1 882 filas, 1 878 factura_id distintos, 4 duplicadas · total $68 382,20
+S8 | (Que «factura_id único» falle aquí es correcto: bronce guarda lo que llegó; plata lo corrige.)
+ factura_id      fecha total                                    archivo
+       2872 2026-09-29 43.60 2026-09-30/facturas_lote_principal.parquet
+       2872 2026-09-29 43.60     2026-10-01/facturas_lote_30sep.parquet
+       2873 2026-09-29 37.90 2026-09-30/facturas_lote_principal.parquet
+       2873 2026-09-29 37.90     2026-10-01/facturas_lote_30sep.parquet
+       2874 2026-09-29 43.10 2026-09-30/facturas_lote_principal.parquet
+       2874 2026-09-29 43.10     2026-10-01/facturas_lote_30sep.parquet
+       2875 2026-09-29 15.75 2026-09-30/facturas_lote_principal.parquet
+       2875 2026-09-29 15.75     2026-10-01/facturas_lote_30sep.parquet
+Tabla bronze.facturas · el catálogo de tablas apunta a:
+  s3://lakehouse/bronze/facturas/metadata/00001-01a25e44-5179-7124-a3df-9333d6067df2.gz.metadata.json
+
+s3://lakehouse/bronze/facturas/data/   (1 archivos)
+    01a25e44-5143-780b-9f6b-12e544f42b4f.parquet                             ≈  23 KB
+
+s3://lakehouse/bronze/facturas/metadata/   (4 archivos)
+    00000-01a25e44-50a2-7274-a0ae-591d04e77375.gz.metadata.json              ≈   1 KB
+    00001-01a25e44-5179-7124-a3df-9333d6067df2.gz.metadata.json              ≈   1 KB   ← actual
+    db5f0edf-abf0-440d-bc9d-e47e82cff19c-m0.avro                             ≈   4 KB
+    snap-4258707130065306861-cc16dfa1-f7bf-4f95-87e3-0815f95e9491.avro       ≈   2 KB
+
+Resumen del metadata.json actual:
+  format-version      2
+  location            s3://lakehouse/bronze/facturas
+  columnas            factura_id (int), fecha (string), sucursal_id (int), cliente_id (int), total (string), _source_file (string), _loaded_at (timestamptz)
+  current-snapshot-id 4258707130065306861
+  snapshots:
+    4258707130065306861  2026-12-10 04:44:25 UTC  append    filas agregadas  1882 · archivos de datos 1 · de borrado 0

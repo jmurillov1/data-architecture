@@ -1,0 +1,93 @@
+# Práctica S7 · pista B (opcional avanzada)
+# Docker Compose levanta varios contenedores que trabajan juntos, definidos en este único archivo.
+#
+#   source_db     → el SISTEMA DE VENTAS simulado (la fuente)        localhost:15432
+#   warehouse     → el ALMACÉN: staging y la estrella                localhost:15433
+#   airflow       → el orquestador: mueve los datos de uno al otro   http://localhost:18080
+#   pgweb         → visor web del almacén                            http://localhost:18081
+#   pgweb_source  → visor web del sistema de ventas                  http://localhost:18082
+#
+# Uso: docker compose up -d (levantar) · docker compose down -v (apagar y borrar los datos)
+# Al levantar, el sistema de ventas está VACÍO: se llena con ./create_source.sh (paso 8 de la guía).
+
+name: practica-s7                        # prefijo de los contenedores: practica-s7-warehouse-1, …
+
+services:                                # cada servicio es un contenedor
+
+  source_db:                             # el sistema de ventas simulado: lo que usan las cajas de la cadena
+    image: postgres:16                   # imagen oficial de Postgres, versión 16
+    environment:                         # variables que la imagen lee al crear la base por primera vez
+      POSTGRES_USER: ventas
+      POSTGRES_PASSWORD: ventas          # solo para la práctica: en producción va en un secreto
+      POSTGRES_DB: ventas
+    ports:
+      - "15432:5432"                      # puerto de su computadora : puerto dentro del contenedor
+    volumes:                             # nombre de volumen : ruta dentro del contenedor
+      - source_data:/var/lib/postgresql/data   # donde Postgres guarda los datos: sobreviven a «docker compose down»
+    # Nace vacío: ./create_source.sh le envía los .sql de source_system/ (paso 8).
+    healthcheck:                         # cómo sabe Docker que la base ya acepta conexiones
+      test: ["CMD", "pg_isready", "-U", "ventas"]
+      interval: 3s
+      retries: 20
+
+  warehouse:                             # el almacén de datos
+    image: postgres:16
+    environment:
+      POSTGRES_USER: almacen
+      POSTGRES_PASSWORD: almacen
+      POSTGRES_DB: almacen
+    ports:
+      - "15433:5432"                      # 15433 para no chocar con otro Postgres que tenga en 5432
+    volumes:                             # carpeta de su computadora : ruta dentro del contenedor (:ro = solo lectura)
+      - warehouse_data:/var/lib/postgresql/data           # los datos del almacén: sobreviven a «docker compose down»
+      - ./warehouse/init:/docker-entrypoint-initdb.d:ro  # Postgres ejecuta estos .sql UNA vez, al crear la base (solo utilidades)
+      - ./exercises:/exercises:ro                        # los ejercicios que corre ./run.sh con psql
+      - ./assistant:/assistant:ro                        # el SQL del asistente que verifica ./run.sh verify
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "almacen"]
+      interval: 3s
+      retries: 20
+
+  airflow:                               # el orquestador de la sesión 6
+    image: apache/airflow:3.4.0
+    command: standalone                  # modo de práctica: interfaz, programador y base interna en un solo contenedor
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"                # no cargar los DAG de ejemplo
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"  # los DAG nuevos aparecen activos
+      AIRFLOW__DAG_PROCESSOR__REFRESH_INTERVAL: "10"       # buscar archivos nuevos en dags/ cada 10 s
+      AIRFLOW__DAG_PROCESSOR__MIN_FILE_PROCESS_INTERVAL: "5"   # releer un archivo cambiado cada 5 s (por defecto, 30)
+      # Las dos bases que usan los DAG (warehouse.py). Dentro de la red de Compose, el nombre del
+      # servicio funciona como nombre de host y el puerto es el interno (5432), no el de su computadora.
+      SOURCE_URL: postgresql://ventas:ventas@source_db:5432/ventas          # de aquí LEE la tarea extract
+      WAREHOUSE_URL: postgresql://almacen:almacen@warehouse:5432/almacen   # aquí ESCRIBEN todas las tareas
+    ports:
+      - "18080:8080"                      # la interfaz de Airflow
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags     # los DAG (Python): un cambio aquí se ve en Airflow sin reiniciar
+      - ./airflow/sql:/opt/airflow/sql       # los scripts SQL que ejecutan las tareas
+      - ./airflow/tools:/opt/airflow/tools   # utilidad para seguir una ejecución desde la terminal
+    depends_on:                          # arrancar solo cuando las dos bases estén listas
+      source_db: { condition: service_healthy }
+      warehouse: { condition: service_healthy }
+
+  pgweb:                                 # visor web del almacén: tablas, filas y consultas, sin instalar nada
+    image: sosedoff/pgweb:0.16.2
+    environment:
+      PGWEB_DATABASE_URL: postgres://almacen:almacen@warehouse:5432/almacen?sslmode=disable
+    ports:
+      - "18081:8081"
+    depends_on:
+      warehouse: { condition: service_healthy }
+
+  pgweb_source:                          # el mismo visor, conectado al sistema de ventas
+    image: sosedoff/pgweb:0.16.2
+    environment:
+      PGWEB_DATABASE_URL: postgres://ventas:ventas@source_db:5432/ventas?sslmode=disable
+    ports:
+      - "18082:8081"                      # en su computadora, 18082; dentro del contenedor pgweb siempre usa 8081
+    depends_on:
+      source_db: { condition: service_healthy }
+
+volumes:                                 # volúmenes con nombre: Docker los guarda aparte de los contenedores.
+  source_data:                           # «docker compose down» los conserva; «docker compose down -v» los borra.
+  warehouse_data:

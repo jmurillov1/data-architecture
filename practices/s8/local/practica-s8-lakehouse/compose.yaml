@@ -1,0 +1,157 @@
+# ============================================================
+# compose.yaml · Práctica S8 · el lakehouse por dentro
+# Docker Compose levanta varios contenedores que trabajan juntos, definidos en este único archivo.
+# Los servicios se agrupan en PERFILES (profiles): solo se levantan los del perfil pedido.
+#
+#   perfil demo (lo que se muestra en clase)
+#     storage         almacenamiento de objetos compatible con S3 (RustFS)  consola http://localhost:19001/rustfs/console/
+#     catalog_db      la base interna del catálogo de tablas (Postgres)     no se abre
+#     catalog_migrate prepara las tablas internas del catálogo y termina   no se abre
+#     catalog         el catálogo de tablas Iceberg REST (Lakekeeper)       http://localhost:19181/ui
+#     warehouse       el almacén de datos clásico (Postgres)                localhost:19432
+#     pgweb           visor web del almacén                                 http://localhost:19081
+#     loader          Python + DuckDB + pyiceberg: ejecuta los scripts de loader/ con ./run.sh
+#   perfil airflow (opcional): todo lo anterior y
+#     airflow         el orquestador: fuente → bronze → silver → gold       http://localhost:19080
+#                     (imagen propia: airflow/Dockerfile; se construye la primera vez)
+#
+# Uso: ./run.sh up demo  ·  ./run.sh down (conserva los datos)  ·  ./run.sh down -v (los borra)
+# Puertos 19xxx: poco comunes, para no chocar con S6 y S7 (15432, 15433, 18080, 18081, 18082).
+# Todas las imágenes son multiarquitectura (amd64 y arm64: también Mac con chip Apple).
+# ============================================================
+
+name: practica-s8                          # prefijo de contenedores y volúmenes: practica-s8-storage-1, …
+
+# Un «ancla» de YAML (&s3-env): un bloque que se escribe una vez y se reutiliza con *s3-env.
+x-s3: &s3-env
+  S3_ENDPOINT: http://storage:9000         # dentro de la red de Compose, el nombre del servicio es el host
+  S3_ACCESS_KEY: admin_s8                  # credenciales del almacenamiento: solo para la práctica
+  S3_SECRET_KEY: secreto_s8
+  CATALOG_URL: http://catalog:8181/catalog # la API Iceberg REST del catálogo de tablas
+  WAREHOUSE_URL: postgresql://almacen:almacen@warehouse:5432/almacen   # el almacén Postgres
+
+services:                                  # cada servicio es un contenedor
+
+  storage:                                 # el «S3» de la práctica: buckets, carpetas y archivos
+    image: rustfs/rustfs:1.0.7             # RustFS (Apache-2.0), compatible con S3; MinIO community se archivó en 2026
+    profiles: [demo, airflow]              # se levanta con cualquiera de los dos perfiles
+    environment:                           # variables que la imagen lee al arrancar
+      RUSTFS_ACCESS_KEY: admin_s8          # usuario de la consola y de la API S3
+      RUSTFS_SECRET_KEY: secreto_s8        # contraseña (en producción va en un secreto, no aquí)
+      RUSTFS_CONSOLE_ENABLE: "true"        # la consola web para navegar buckets y carpetas
+    ports:                                 # puerto de su computadora : puerto dentro del contenedor
+      - "19000:9000"                       # API S3 (la que usan DuckDB y pyiceberg)
+      - "19001:9001"                       # consola web
+    volumes:                               # volumen con nombre : ruta dentro del contenedor
+      - storage_data:/data                 # los objetos sobreviven a «down»; «down -v» los borra
+    healthcheck:                           # cómo sabe Docker que el servicio ya responde
+      test: ["CMD-SHELL", "curl -sf http://localhost:9000/health"]
+      interval: 3s                         # probar cada 3 segundos…
+      retries: 30                          # …hasta 30 veces antes de declararlo enfermo (unhealthy)
+
+  catalog_db:                              # donde el catálogo de tablas guarda sus punteros (no los datos)
+    image: postgres:17-alpine
+    profiles: [demo, airflow]
+    environment:                           # Postgres crea usuario, contraseña y base la primera vez
+      POSTGRES_USER: catalogo
+      POSTGRES_PASSWORD: catalogo
+      POSTGRES_DB: catalogo
+    volumes:
+      - catalog_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "catalogo"]   # pg_isready: ¿acepta conexiones?
+      interval: 3s
+      retries: 20
+
+  catalog_migrate:                         # crea las tablas internas del catálogo una vez y termina
+    image: quay.io/lakekeeper/catalog:v0.15.1
+    profiles: [demo, airflow]
+    command: ["migrate"]                   # el mismo programa, en modo «preparar la base»
+    environment: &lakekeeper-env           # otra ancla: el servicio catalog usa las mismas variables
+      LAKEKEEPER__PG_ENCRYPTION_KEY: solo-para-la-practica-s8     # cifra las credenciales S3 que guarda
+      LAKEKEEPER__PG_DATABASE_URL_READ: postgresql://catalogo:catalogo@catalog_db:5432/catalogo
+      LAKEKEEPER__PG_DATABASE_URL_WRITE: postgresql://catalogo:catalogo@catalog_db:5432/catalogo
+      RUST_LOG: warn                       # solo avisos y errores en el log
+      LAKEKEEPER__TASK_POLL_INTERVAL: 1s   # revisar cada segundo si hay tareas (borrar archivos de una tabla)
+    depends_on:                            # arrancar solo cuando su base acepte conexiones
+      catalog_db: { condition: service_healthy }
+
+  catalog:                                 # Lakekeeper: catálogo de tablas Iceberg REST, con interfaz en /ui
+    image: quay.io/lakekeeper/catalog:v0.15.1
+    profiles: [demo, airflow]
+    command: ["serve"]                     # modo servidor: API REST e interfaz web
+    environment: *lakekeeper-env
+    ports:
+      - "19181:8181"
+    healthcheck:
+      test: ["CMD", "/home/nonroot/lakekeeper", "healthcheck"]
+      interval: 3s
+      retries: 30
+    depends_on:                            # esperar a que migrate termine BIEN (código 0)
+      catalog_migrate: { condition: service_completed_successfully }
+
+  warehouse:                               # el almacén clásico: esquemas y tablas, sin archivos a la vista
+    image: postgres:17-alpine              # la misma imagen que catalog_db: no se descarga dos veces
+    profiles: [demo, airflow]
+    environment:
+      POSTGRES_USER: almacen
+      POSTGRES_PASSWORD: almacen
+      POSTGRES_DB: almacen
+    ports:
+      - "19432:5432"                       # 19432 para no chocar con otro Postgres en 5432
+    volumes:
+      - warehouse_data:/var/lib/postgresql/data
+      - ./warehouse/init:/docker-entrypoint-initdb.d:ro   # crea staging y marts UNA vez, al nacer (:ro = solo lectura)
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "almacen"]
+      interval: 3s
+      retries: 20
+
+  pgweb:                                   # visor web del almacén: tablas, filas y consultas
+    image: sosedoff/pgweb:0.16.2
+    profiles: [demo, airflow]
+    environment:
+      PGWEB_DATABASE_URL: postgres://almacen:almacen@warehouse:5432/almacen?sslmode=disable
+    ports:
+      - "19081:8081"
+    depends_on:
+      warehouse: { condition: service_healthy }
+
+  loader:                                  # la caja de herramientas: crea la fuente, ingiere y construye
+    build: ./loader                        # se construye una vez desde loader/Dockerfile
+    image: practica-s8-loader:1            # nombre de la imagen construida
+    profiles: [demo, airflow]
+    environment: *s3-env                   # direcciones y credenciales (el ancla de arriba)
+    volumes:
+      - ./loader:/app                      # los scripts: un cambio en su carpeta se usa sin reconstruir
+    command: ["sleep", "infinity"]         # queda en espera; ./run.sh le pide cada tarea con «exec»
+    depends_on:
+      storage: { condition: service_healthy }
+      catalog: { condition: service_healthy }
+      warehouse: { condition: service_healthy }
+
+  airflow:                                 # el orquestador de la sesión 6
+    build: ./airflow                       # apache/airflow:3.4.0 + DuckDB y pyiceberg (airflow/Dockerfile), una vez
+    image: practica-s8-airflow:1           # nombre de la imagen construida
+    profiles: [airflow]                    # solo con ./run.sh up airflow
+    command: standalone                    # interfaz, programador y base interna en un solo contenedor
+    environment:
+      <<: *s3-env                          # las mismas direcciones que el loader
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"                    # sin los DAG de ejemplo
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"      # los DAG nuevos aparecen activos
+      AIRFLOW__DAG_PROCESSOR__REFRESH_INTERVAL: "10"           # buscar archivos nuevos en dags/ cada 10 s
+      AIRFLOW__DAG_PROCESSOR__MIN_FILE_PROCESS_INTERVAL: "5"   # releer un archivo cambiado cada 5 s
+    ports:
+      - "19080:8080"
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags     # los DAG: un cambio aquí se ve en Airflow sin reiniciar
+      - ./airflow/tools:/opt/airflow/tools   # utilidades para seguir una ejecución desde la terminal
+      - ./loader:/opt/airflow/loader         # los mismos scripts del loader: las tareas los ejecutan
+    depends_on:
+      storage: { condition: service_healthy }
+      catalog: { condition: service_healthy }
+
+volumes:                                   # volúmenes con nombre: Docker los guarda aparte de los contenedores.
+  storage_data:                            # «down» los conserva; «down -v» los borra.
+  catalog_data:
+  warehouse_data:

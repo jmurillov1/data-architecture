@@ -1,0 +1,45 @@
+        List of schemas
+    Name    |       Owner       
+------------+-------------------
+ public     | pg_database_owner
+ via_cdc    | postgres
+ via_cursor | postgres
+(3 rows)
+
+  ruta  | facturas 
+--------+----------
+ cursor |      100
+ cdc    |      100
+(2 rows)
+
+  ruta  | clientes 
+--------+----------
+ cursor |       20
+ cdc    |       20
+(2 rows)
+
+                              Table "via_cdc.facturas"
+         Column         |           Type           | Collation | Nullable | Default 
+------------------------+--------------------------+-----------+----------+---------
+ _airbyte_raw_id        | character varying        |           | not null | 
+ _airbyte_extracted_at  | timestamp with time zone |           | not null | 
+ _airbyte_meta          | jsonb                    |           | not null | 
+ _airbyte_generation_id | bigint                   |           | not null | 
+ id                     | bigint                   |           |          | 
+ total                  | numeric                  |           |          | 
+ estado                 | character varying        |           |          | 
+ numero                 | character varying        |           |          | 
+ cliente_id             | bigint                   |           |          | 
+ created_at             | timestamp with time zone |           |          | 
+ updated_at             | timestamp with time zone |           |          | 
+ _ab_cdc_lsn            | numeric                  |           |          | 
+ _ab_cdc_deleted_at     | character varying        |           |          | 
+ _ab_cdc_updated_at     | character varying        |           |          | 
+Indexes:
+    "idx_extracted_at_facturas" btree (_airbyte_extracted_at)
+
+  slot_name   | active | confirmed_flush_lsn 
+--------------+--------+---------------------
+ airbyte_slot | f      | 0/19AE668
+(1 row)
+

@@ -1,0 +1,7 @@
+S8 | 30 carpetas escritas en curated/delivery/events/event_date=…/
+S8 | «¿Cuántos eventos y cuánto dinero el 30 de noviembre?»
+S8 |   forma de leer                     MB leídos  archivos   respuesta
+S8 |   a) archivo único, select *           308,60         1   199 824 eventos · $3 996 412,94
+S8 |   b) archivo único, 2 columnas          53,77         1   199 824 eventos · $3 996 412,94
+S8 |   c) partición del 30, 2 columnas        1,65         1   199 824 eventos · $3 996 412,94
+S8 | La carpeta del 30 con todas sus columnas pesa 10,2 MB; las otras 29 carpetas no se abren.

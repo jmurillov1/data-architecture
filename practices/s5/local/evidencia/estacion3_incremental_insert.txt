@@ -1,0 +1,21 @@
+$ ./correr.sh s5_watermark {"modo":"insert"} x2
+· tarea leer_marca
+  S5 | inc.facturas_sin_clave: marca actual 1900-01-01 00:00:00-05
+· tarea cargar_y_mover_marca
+  S5 | inc.facturas_sin_clave: leyó 412 filas (últimas: 410, 411, 412); nueva marca 2026-11-23 21:00:00-05:00
+DagRun s5_watermark: success (2.813532 s)
+· tarea leer_marca
+  S5 | inc.facturas_sin_clave: marca actual 2026-11-23 21:00:00-05:00
+· tarea cargar_y_mover_marca
+  S5 | inc.facturas_sin_clave: leyó 1 fila (últimas: 412); nueva marca 2026-11-23 21:00:00-05:00
+DagRun s5_watermark: success (2.721516 s)
+ filas | distintas 
+-------+-----------
+   413 |       412
+(1 row)
+
+ id_factura | veces 
+------------+-------
+        412 |     2
+(1 row)
+

@@ -1,0 +1,16 @@
+S8 | gold.dim_fecha                  638 filas → s3://lakehouse/gold/dim_fecha/
+S8 | gold.dim_cliente                 31 filas → s3://lakehouse/gold/dim_cliente/
+S8 | gold.dim_producto                 6 filas → s3://lakehouse/gold/dim_producto/
+S8 | gold.dim_sucursal                 6 filas → s3://lakehouse/gold/dim_sucursal/
+S8 | gold.fct_ventas               4 708 filas → s3://lakehouse/gold/fct_ventas/
+S8 | gold.agg_ventas_region           14 filas → s3://lakehouse/gold/agg_ventas_region/
+S8 | gold.agg_ventas_producto         42 filas → s3://lakehouse/gold/agg_ventas_producto/
+S8 | [PASA ] grano (factura_id, linea) único: 0 claves repetidas
+S8 | [PASA ] ninguna línea perdida: 4 708 en silver = 4 708 en fct_ventas
+S8 | [PASA ] el total cuadra con silver: $68 241,85 = $68 241,85
+S8 | [PASA ] una versión vigente por sucursal: máximo 1
+S8 | [PASA ] grano (anio, trimestre, producto) único: 0 claves repetidas
+S8 | [PASA ] el mart por producto cuadra con fct_ventas: $68 241,85 = $68 241,85
+S8 | Pregunta de control · ventas 2025: $38 683,75 en 1 071 facturas
+S8 |   agg_ventas_region 2025         Sierra $24 988,20 · Costa $13 695,55
+S8 |   agg_ventas_region jul–sep 2026 Sierra $4 252,70 · Costa $5 684,60

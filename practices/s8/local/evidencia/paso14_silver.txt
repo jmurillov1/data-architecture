@@ -1,0 +1,36 @@
+S8 | silver.stg_facturas           1 878 filas → s3://lakehouse/silver/stg_facturas/
+S8 | silver.stg_factura_lineas     4 708 filas → s3://lakehouse/silver/stg_factura_lineas/
+S8 | silver.stg_clientes              30 filas → s3://lakehouse/silver/stg_clientes/
+S8 | silver.stg_productos              6 filas → s3://lakehouse/silver/stg_productos/
+S8 | silver.stg_cambios_region         1 filas → s3://lakehouse/silver/stg_cambios_region/
+S8 | silver.stg_sucursales             5 filas → s3://lakehouse/silver/stg_sucursales/
+S8 |   silver.stg_sucursales: segunda carga («3 jul») → la sucursal 3 pasa a Costa: 2 snapshots
+S8 | silver.int_ventas_por_linea   4 708 filas → s3://lakehouse/silver/int_ventas_por_linea/
+S8 | [PASA ] factura_id único en silver: 1 878 filas = 1 878 factura_id · total $68 241,85
+S8 | [PASA ] las líneas suman lo mismo que las facturas: $68 241,85 = $68 241,85
+Tabla silver.stg_sucursales · el catálogo de tablas apunta a:
+  s3://lakehouse/silver/stg_sucursales/metadata/00002-01a25e44-5f5c-71ff-bae3-1d6225bdfb4e.gz.metadata.json
+
+s3://lakehouse/silver/stg_sucursales/data/   (3 archivos)
+    0163d2ef-7b9f-4229-a5ad-ec43189f771a-deletes.parquet                     ≈   1 KB
+    01a25e44-5ed9-7946-83fe-1d91b8b60991.parquet                             ≈   1 KB
+    01a25e44-5f2a-7df3-a174-3146874f4816.parquet                             ≈   1 KB
+
+s3://lakehouse/silver/stg_sucursales/metadata/   (8 archivos)
+    00000-01a25e44-5ebe-73e6-a68f-3be04b5ace34.gz.metadata.json              ≈   1 KB
+    00001-01a25e44-5efa-762b-92f0-3379cec9d66a.gz.metadata.json              ≈   1 KB
+    00002-01a25e44-5f5c-71ff-bae3-1d6225bdfb4e.gz.metadata.json              ≈   1 KB   ← actual
+    4c5d5c56-552c-4b33-b049-b00621435b9e-m0.avro                             ≈   3 KB
+    ab17e3ca-b178-4b18-a05f-2ed6c799edc0-m0.avro                             ≈   3 KB
+    bd2c8589-98bc-4c6f-9aac-240362b28620-m0.avro                             ≈   3 KB
+    snap-259294544513090717-d14b1760-d67f-483a-a2ba-cb2d434c0dbe.avro        ≈   2 KB
+    snap-475690529527843944-eac47126-cbed-45bf-a39a-0a0d22fe1afc.avro        ≈   2 KB
+
+Resumen del metadata.json actual:
+  format-version      2
+  location            s3://lakehouse/silver/stg_sucursales
+  columnas            sucursal_id (int), sucursal (string), region (string)
+  current-snapshot-id 259294544513090717
+  snapshots:
+    475690529527843944  2026-12-10 04:44:28 UTC  append    filas agregadas     5 · archivos de datos 1 · de borrado 0
+    259294544513090717  2026-12-10 04:44:28 UTC  overwrite filas agregadas     1 · archivos de datos 2 · de borrado 1

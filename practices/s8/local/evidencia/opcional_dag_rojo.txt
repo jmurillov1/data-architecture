@@ -1,0 +1,45 @@
+   Véalo en Airflow: http://localhost:19080/dags/lakehouse_medallion/runs/manual__20261210172612
+S8 | INGESTA: 16 archivos copiados de s3://fuente/ a s3://lake/landing/ (309 MB)
+S8 |   landing/apps/2026-11-29/         app.json
+S8 |   landing/apps/2026-11-30/         app.json
+S8 |   landing/delivery/2026-12-01/     eventos.parquet
+S8 |   landing/seguros/2026-11-30/      siniestro_2026-0001.pdf, siniestro_2026-0002.pdf, siniestro_2026-0003.pdf, siniestro_2026-0004.pdf, siniestro_2026-0005.pdf
+S8 |   landing/ventas/2026-06-30/       sucursales.parquet
+S8 |   landing/ventas/2026-07-03/       cambio_region.parquet, sucursales.parquet
+S8 |   landing/ventas/2026-09-30/       clientes.parquet, factura_lineas.parquet, facturas_lote_principal.parquet, productos.parquet
+S8 |   landing/ventas/2026-10-01/       facturas_lote_30sep.parquet
+S8 | bronze.facturas               1 882 filas → s3://lakehouse/bronze/facturas/
+S8 | bronze.factura_lineas         4 708 filas → s3://lakehouse/bronze/factura_lineas/
+S8 | bronze.sucursales                10 filas → s3://lakehouse/bronze/sucursales/
+S8 | bronze.clientes                  30 filas → s3://lakehouse/bronze/clientes/
+S8 | bronze.productos                  6 filas → s3://lakehouse/bronze/productos/
+S8 | bronze.cambio_region              1 filas → s3://lakehouse/bronze/cambio_region/
+S8 | [PASA ] filas en bronze = filas en la landing: 1 882 = 1 882
+S8 | [FALLA] factura_id único en bronze: 1 882 filas, 1 878 factura_id distintos, 4 duplicadas · total $68 382,20
+S8 | (Que «factura_id único» falle aquí es correcto: bronce guarda lo que llegó; plata lo corrige.)
+S8 | build_silver recibió por XCom: bronze.facturas tenía 1882 filas
+S8 | silver.stg_facturas           1 878 filas → s3://lakehouse/silver/stg_facturas/
+S8 | silver.stg_factura_lineas     4 708 filas → s3://lakehouse/silver/stg_factura_lineas/
+S8 | silver.stg_clientes              30 filas → s3://lakehouse/silver/stg_clientes/
+S8 | silver.stg_productos              6 filas → s3://lakehouse/silver/stg_productos/
+S8 | silver.stg_cambios_region         1 filas → s3://lakehouse/silver/stg_cambios_region/
+S8 | silver.stg_sucursales             5 filas → s3://lakehouse/silver/stg_sucursales/
+S8 |   silver.stg_sucursales: segunda carga («3 jul») → la sucursal 3 pasa a Costa: 2 snapshots
+S8 | silver.int_ventas_por_linea   4 708 filas → s3://lakehouse/silver/int_ventas_por_linea/
+S8 | [PASA ] factura_id único en silver: 1 878 filas = 1 878 factura_id · total $68 241,85
+S8 | [PASA ] las líneas suman lo mismo que las facturas: $68 241,85 = $68 241,85
+S8 | gold.dim_fecha                  638 filas → s3://lakehouse/gold/dim_fecha/
+S8 | ✗ la tarea 'build_gold' falló → RuntimeError: S8 | ✗ 1 control(es) de gold en [FALLA]: se detiene la carga.
+S8 | gold.dim_cliente                 31 filas → s3://lakehouse/gold/dim_cliente/
+S8 | gold.dim_producto                 6 filas → s3://lakehouse/gold/dim_producto/
+S8 | gold.dim_sucursal                 6 filas → s3://lakehouse/gold/dim_sucursal/
+S8 | gold.fct_ventas               4 708 filas → s3://lakehouse/gold/fct_ventas/
+S8 | gold.agg_ventas_region           14 filas → s3://lakehouse/gold/agg_ventas_region/
+S8 | gold.agg_ventas_producto         42 filas → s3://lakehouse/gold/agg_ventas_producto/
+S8 | [PASA ] grano (factura_id, linea) único: 0 claves repetidas
+S8 | [PASA ] ninguna línea perdida: 4 708 en silver = 4 708 en fct_ventas
+S8 | [FALLA] el total cuadra con silver: $68 241,85 = $68 241,85
+S8 | [PASA ] una versión vigente por sucursal: máximo 1
+S8 | [PASA ] grano (anio, trimestre, producto) único: 0 claves repetidas
+S8 | [PASA ] el mart por producto cuadra con fct_ventas: $68 241,85 = $68 241,85
+S8 | Estado de la ejecución en Airflow: failed (rojo)

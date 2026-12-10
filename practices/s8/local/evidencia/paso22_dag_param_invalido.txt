@@ -1,0 +1,1 @@
+S8 | ✗ Airflow rechazó los params {"pause_seconds": 90}: Invalid input for param pause_seconds: 90 is greater than the maximum of 30

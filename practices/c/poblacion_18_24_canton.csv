@@ -1,0 +1,12 @@
+INEC. Estimaciones y proyecciones de población, Revisión 2024
+Población de 18 a 24 años por provincia y cantón al 30 de junio de 2026 (extracto)
+;;
+codigo;provincia_canton;jovenes_18_24
+01;AZUAY;95578
+0101;Cuenca;71864
+0103;Gualaceo;5055
+03;CAÑAR;26455
+0301;Azogues;8727
+0303;Cañar;5464
+;TOTAL;91110
+Extracto de cuatro cantones preparado a partir de la hoja 3.1 del archivo Tabulados_Estimacion_Proyeccion_v2.xlsx del INEC (suma de las edades 18 a 24, columna Total 2026). Los valores se encuentran al 30 de junio de cada año.

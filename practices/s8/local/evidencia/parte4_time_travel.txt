@@ -1,0 +1,13 @@
+Snapshots de silver.stg_sucursales (iceberg_snapshots):
+  versión 1 · snapshot 4450996033771161694 · carga 30 jun
+  versión 2 · snapshot 9105046269539140662 · carga 3 jul
+
+Time travel: ¿qué decía la TABLA sobre la sucursal 3 en cada versión?
+  ... at (version => 4450996033771161694)   «carga 30 jun»: Sierra
+  ... at (version => 9105046269539140662)   «carga 3 jul»: Costa
+  sin AT (versión actual): Costa
+
+SCD 2: ¿qué era VERDAD en el negocio? gold.dim_sucursal, una fila por versión del negocio:
+  sucursal_sk 3 · Santo Domingo · Sierra · vigente del 2020-01-01 al 2026-06-30
+  sucursal_sk 6 · Santo Domingo · Costa  · vigente del 2026-07-01 al 9999-12-31
+  las ventas de junio de 2026 de Santo Domingo van con: Sierra ($129,35)

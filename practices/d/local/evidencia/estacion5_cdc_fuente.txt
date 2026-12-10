@@ -1,0 +1,21 @@
+ALTER ROLE
+ALTER TABLE
+ALTER TABLE
+CREATE PUBLICATION
+--- verificación
+  slot_name   |  plugin  | active | confirmed_flush_lsn 
+--------------+----------+--------+---------------------
+ airbyte_slot | pgoutput | f      | 0/1960FF0
+(1 row)
+
+       pubname       | schemaname | tablename |                         attnames                          | rowfilter 
+---------------------+------------+-----------+-----------------------------------------------------------+-----------
+ airbyte_publication | public     | clientes  | {id,cedula,nombre,ciudad,email,created_at,updated_at}     | 
+ airbyte_publication | public     | facturas  | {id,cliente_id,numero,estado,total,created_at,updated_at} | 
+(2 rows)
+
+ rolname | rolreplication 
+---------+----------------
+ airbyte | t
+(1 row)
+

@@ -1,0 +1,21 @@
+--- Cambio A
+UPDATE 1
+INSERT 0 1
+--- Cambio B (antes)
+ id | total  |          updated_at           
+----+--------+-------------------------------
+ 12 | 485.03 | 2026-11-27 15:05:24.761148-05
+(1 row)
+
+BEGIN
+SET
+UPDATE 1
+COMMIT
+--- Cambio B (despues)
+ id | total |          updated_at           
+----+-------+-------------------------------
+ 12 | 67.30 | 2026-11-27 15:05:24.761148-05
+(1 row)
+
+--- Cambio C
+DELETE 1

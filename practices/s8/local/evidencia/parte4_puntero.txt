@@ -1,0 +1,8 @@
+Se borró la entrada «bronze.facturas» del catálogo de tablas. Apuntaba a: s3://lakehouse/bronze/facturas/metadata/00001-01a26211-6d1d-7686-a7c2-928394665e55.gz.metadata.json
+¿Sigue la tabla en el catálogo? False
+¿Siguen los archivos en s3://lakehouse/bronze/facturas/? Sí: 5 archivos
+select count(*) from lh.bronze.facturas → ERROR: Catalog Error: Table with name facturas does not exist!
+Leyendo los Parquet de la carpeta a mano: 1 882 filas, pero sin nombre, sin snapshots y sin saber qué archivos valen: la tabla volvió a ser una carpeta.
+Para devolverla al catálogo: ./run.sh register bronze.facturas
+Se registró bronze.facturas → s3://lakehouse/bronze/facturas/metadata/00001-01a26211-6d1d-7686-a7c2-928394665e55.gz.metadata.json
+select count(*) from lh.bronze.facturas: 1 882 filas. Volvió a ser una tabla.

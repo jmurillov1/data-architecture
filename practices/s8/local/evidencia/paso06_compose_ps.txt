@@ -1,0 +1,54 @@
+ Network practica-s8_default Creating 
+ Volume practica-s8_catalog_data Creating 
+ Volume practica-s8_storage_data Creating 
+ Volume practica-s8_warehouse_data Creating 
+ Volume practica-s8_catalog_data Created 
+ Volume practica-s8_storage_data Created 
+ Volume practica-s8_warehouse_data Created 
+ Network practica-s8_default Created 
+ Container practica-s8-storage-1 Creating 
+ Container practica-s8-catalog_db-1 Creating 
+ Container practica-s8-warehouse-1 Creating 
+ Container practica-s8-warehouse-1 Created 
+ Container practica-s8-pgweb-1 Creating 
+ Container practica-s8-storage-1 Created 
+ Container practica-s8-catalog_db-1 Created 
+ Container practica-s8-catalog_migrate-1 Creating 
+ Container practica-s8-catalog_migrate-1 Created 
+ Container practica-s8-catalog-1 Creating 
+ Container practica-s8-pgweb-1 Created 
+ Container practica-s8-catalog-1 Created 
+ Container practica-s8-loader-1 Creating 
+ Container practica-s8-loader-1 Created 
+ Container practica-s8-catalog_db-1 Starting 
+ Container practica-s8-storage-1 Starting 
+ Container practica-s8-warehouse-1 Starting 
+ Container practica-s8-catalog_db-1 Started 
+ Container practica-s8-catalog_db-1 Waiting 
+ Container practica-s8-storage-1 Started 
+ Container practica-s8-storage-1 Waiting 
+ Container practica-s8-warehouse-1 Started 
+ Container practica-s8-warehouse-1 Waiting 
+ Container practica-s8-storage-1 Healthy 
+ Container practica-s8-warehouse-1 Healthy 
+ Container practica-s8-pgweb-1 Starting 
+ Container practica-s8-pgweb-1 Started 
+ Container practica-s8-catalog_db-1 Healthy 
+ Container practica-s8-catalog_migrate-1 Starting 
+ Container practica-s8-catalog_migrate-1 Started 
+ Container practica-s8-catalog_migrate-1 Waiting 
+ Container practica-s8-catalog_migrate-1 Exited 
+ Container practica-s8-catalog-1 Starting 
+ Container practica-s8-catalog-1 Started 
+ Container practica-s8-catalog-1 Waiting 
+ Container practica-s8-catalog-1 Healthy 
+ Container practica-s8-loader-1 Starting 
+ Container practica-s8-loader-1 Started 
+S8 | perfil «demo» encendido. Direcciones: ./run.sh links · contraseñas: ./run.sh credentials
+catalog	running
+catalog_db	running
+catalog_migrate	exited
+loader	running
+pgweb	running
+storage	running
+warehouse	running

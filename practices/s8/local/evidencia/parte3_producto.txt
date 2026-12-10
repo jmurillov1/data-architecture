@@ -1,0 +1,16 @@
+== 2025, ordenado por ventas
+       producto  unidades   ventas
+Detergente 2 kg    1273.0 10120.35
+     Arroz 5 kg    1453.0  9880.40
+     Café 250 g    1290.0  6772.50
+        Atún x3    1277.0  6257.30
+     Aceite 1 L    1212.0  4181.40
+      Leche 1 L    1338.0  1471.80
+== 2025, ordenado por unidades
+       producto  unidades   ventas
+     Arroz 5 kg    1453.0  9880.40
+      Leche 1 L    1338.0  1471.80
+     Café 250 g    1290.0  6772.50
+        Atún x3    1277.0  6257.30
+Detergente 2 kg    1273.0 10120.35
+     Aceite 1 L    1212.0  4181.40

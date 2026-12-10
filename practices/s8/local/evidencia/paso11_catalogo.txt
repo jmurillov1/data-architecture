@@ -1,0 +1,3 @@
+S8 | bucket s3://lakehouse/ listo
+S8 | catálogo de tablas inicializado
+S8 | warehouse «lakehouse» creado → s3://lakehouse/

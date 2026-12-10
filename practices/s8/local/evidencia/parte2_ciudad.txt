@@ -1,0 +1,15 @@
+S8 | 5 carpetas escritas en curated/delivery/events_by_city/city=…/
+S8 | «¿Cuántos eventos y cuánto dinero en Cuenca durante noviembre?»
+S8 |   forma de leer                       MB leídos  archivos   respuesta
+S8 |   a) archivo único, 2 columnas            12,18         1   1 200 446 eventos · $24 005 305,55
+S8 |   b) partición por día, 30 carpetas       12,39        30   1 200 446 eventos · $24 005 305,55
+S8 |   c) partición city=Cuenca                 1,99         1   1 200 446 eventos · $24 005 305,55
+S8 | La respuesta es la misma en las tres formas.
+--- segunda ejecución ---
+S8 | 5 carpetas escritas en curated/delivery/events_by_city/city=…/
+S8 | «¿Cuántos eventos y cuánto dinero en Cuenca durante noviembre?»
+S8 |   forma de leer                       MB leídos  archivos   respuesta
+S8 |   a) archivo único, 2 columnas            12,18         1   1 200 446 eventos · $24 005 305,55
+S8 |   b) partición por día, 30 carpetas       12,39        30   1 200 446 eventos · $24 005 305,55
+S8 |   c) partición city=Cuenca                 1,99         1   1 200 446 eventos · $24 005 305,55
+S8 | La respuesta es la misma en las tres formas.

@@ -1,0 +1,12 @@
+--- retraso del slot (antes)
+  slot_name   | active | retraso 
+--------------+--------+---------
+ airbyte_slot | f      | 149 kB
+(1 row)
+
+--- retraso del slot (despues de unos UPDATE sin sincronizar)
+  slot_name   | active | retraso 
+--------------+--------+---------
+ airbyte_slot | f      | 238 kB
+(1 row)
+

@@ -1,0 +1,670 @@
+1796804373127  APPLY Stage: BUILD — (workloadId=5148a147-7b0b-4b09-a27c-22a4c5be5ab6_3_0_sync)
+1796804373129  APPLY Stage: CLAIM — (workloadId=5148a147-7b0b-4b09-a27c-22a4c5be5ab6_3_0_sync)
+1796804373145  Claimed: true for workload 5148a147-7b0b-4b09-a27c-22a4c5be5ab6_3_0_sync via API in dataplane AUTOa042eb70-e90b-4ccb-9fc9-5431bfa2c8a1 (cc2fc67c-efb2-473c-9656-dcf593ad3efe)
+1796804373146  APPLY Stage: LOAD_SHED — (workloadId=5148a147-7b0b-4b09-a27c-22a4c5be5ab6_3_0_sync)
+1796804373146  APPLY Stage: CHECK_STATUS — (workloadId=5148a147-7b0b-4b09-a27c-22a4c5be5ab6_3_0_sync)
+1796804373149  No pod found running for workload 5148a147-7b0b-4b09-a27c-22a4c5be5ab6_3_0_sync
+1796804373149  APPLY Stage: MUTEX — (workloadId=5148a147-7b0b-4b09-a27c-22a4c5be5ab6_3_0_sync)
+1796804373150  Mutex key: 5148a147-7b0b-4b09-a27c-22a4c5be5ab6 specified for workload: 5148a147-7b0b-4b09-a27c-22a4c5be5ab6_3_0_sync. Attempting to delete existing pods...
+1796804373151  Mutex key: 5148a147-7b0b-4b09-a27c-22a4c5be5ab6 specified for workload: 5148a147-7b0b-4b09-a27c-22a4c5be5ab6_3_0_sync found no existing pods. Continuing...
+1796804373151  APPLY Stage: ARCHITECTURE — (workloadId=5148a147-7b0b-4b09-a27c-22a4c5be5ab6_3_0_sync)
+1796804373151  Building STDIO environment: destination IPC options missing
+1796804373152  APPLY Stage: DISPATCH — (workloadId=5148a147-7b0b-4b09-a27c-22a4c5be5ab6_3_0_sync)
+1796804373152  [initContainer] image: airbyte/workload-init-container:2.6.0 resources: ResourceRequirements(claims=[], limits={memory=4Gi, cpu=3}, requests={memory=2Gi, cpu=2}, additionalProperties={})
+1796804373153  Launching replication pod: replication-job-3-attempt-0 (selectors = {}) with containers:
+1796804373153  [source] image: airbyte/source-postgres:3.8.14 resources: ResourceRequirements(claims=[], limits={memory=4Gi, cpu=3}, requests={memory=1Gi, cpu=1}, additionalProperties={})
+1796804373153  [destination] image: airbyte/destination-postgres:3.0.27 resources: ResourceRequirements(claims=[], limits={memory=4Gi, cpu=3}, requests={memory=1Gi, cpu=1}, additionalProperties={})
+1796804373153  [orchestrator] image: airbyte/container-orchestrator:2.6.0 resources: ResourceRequirements(claims=[], limits={memory=4Gi, cpu=3}, requests={memory=2Gi, cpu=2}, additionalProperties={})
+1796804378575  Attempting to update workload: 5148a147-7b0b-4b09-a27c-22a4c5be5ab6_3_0_sync to LAUNCHED.
+1796804378582  Pipeline completed for workload: 5148a147-7b0b-4b09-a27c-22a4c5be5ab6_3_0_sync.
+1796804379950  Running replication worker...
+1796804379974  Starting replication worker. job id: 3 attempt: 0
+1796804379976  
+----- START REPLICATION -----
+
+
+1796804379980  Running destination...
+1796804379981  Writing messages to protocol version 0.2.0
+1796804379981  Reading messages from protocol version 0.2.0
+1796804379982  Reading messages from protocol version 0.2.0
+1796804379985  SourceReader started.
+1796804379985  MessageProcessor started.
+1796804379986  DestinationWriter started.
+1796804379986  DestinationReader started.
+1796804379986  Starting workload heartbeat (interval=10s; timeout=600s)
+1796804379987  Transitioning workload to running state
+1796804379987  Malformed non-Airbyte record (connectionId = 5148a147-7b0b-4b09-a27c-22a4c5be5ab6): 2026-12-09T08:19:39.856854104Z main WARN for URI classpath:AirbyteLogMessageTemplate.json found 2 resources, using the first one: jar:file:/airbyte/lib/bulk-cdk-core-base-1.0.8.jar!/AirbyteLogMessageTemplate.json
+1796804380003  Workload successfully transitioned to running state
+1796804380116  INFO main i.m.c.e.DefaultEnvironment(<init>):170 Established active environments: [k8s, cloud, cli, destination, connector]
+1796804380116  INFO main i.m.c.e.DefaultEnvironment(<init>):170 Established active environments: [k8s, cloud, cli, source, connector]
+1796804380680  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):156 SSL mode: disable
+1796804380682  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):178 maxDBConnections: null. socket paths: 0
+1796804380684  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):188 Effective concurrency: 1
+1796804380722  WARN main c.k.j.j.JsonSchemaGenerator$MyJsonFormatVisitorWrapper(expectAnyFormat):725 Not able to generate jsonSchema-info for type: [simple type, class com.fasterxml.jackson.databind.JsonNode] - probably using custom serializer which does not override acceptJsonFormatVisitor
+1796804380759  INFO main i.a.c.l.c.NamespaceMappingBeanFactory(dataChannelMedium):26 Using data channel medium STDIO
+1796804380760  INFO main i.a.c.l.c.NamespaceMappingBeanFactory(namespaceMapper):38 Going to use the given source value: SOURCE for namespace
+1796804380894  WARN main c.k.j.j.JsonSchemaGenerator$MyJsonFormatVisitorWrapper(expectAnyFormat):725 Not able to generate jsonSchema-info for type: [simple type, class com.fasterxml.jackson.databind.JsonNode] - probably using custom serializer which does not override acceptJsonFormatVisitor
+1796804380919  INFO main i.a.c.l.c.DestinationCatalog(<init>):54 Destination catalog initialized: [DestinationStream(unmappedNamespace=via_cursor, unmappedName=clientes, generationId=0, minimumGenerationId=0, syncId=3, namespaceMapper=io.airbyte.cdk.load.command.NamespaceMapper@3cd72a40, tableSchema=StreamTableSchema(tableNames=TableNames(rawTableName=null, tempTableName=TableName(namespace=via_cursor, name=via_cursorclientes0b59e2ca1b4eb4519138d3cba081830b), finalTableName=TableName(namespace=via_cursor, name=clientes)), columnSchema=ColumnSchema(inputSchema={id=FieldType(type=IntegerType, nullable=true), email=FieldType(type=StringType, nullable=true), cedula=FieldType(type=StringType, nullable=true), ciudad=FieldType(type=StringType, nullable=true), nombre=FieldType(type=StringType, nullable=true), created_at=FieldType(type=TimestampTypeWithTimezone, nullable=true), updated_at=FieldType(type=TimestampTypeWithTimezone, nullable=true)}, inputToFinalColumnNames={id=id, email=email, cedula=cedula, ciudad=ciudad, nombre=nombre, created_at=created_at, updated_at=updated_at}, finalSchema={id=ColumnType(type=bigint, nullable=true), email=ColumnType(type=varchar, nullable=true), cedula=ColumnType(type=varchar, nullable=true), ciudad=ColumnType(type=varchar, nullable=true), nombre=ColumnType(type=varchar, nullable=true), created_at=ColumnType(type=timestamp with time zone, nullable=true), updated_at=ColumnType(type=timestamp with time zone, nullable=true)}), importType=Dedupe(primaryKey=[[id]], cursor=[updated_at]))), DestinationStream(unmappedNamespace=via_cursor, unmappedName=facturas, generationId=0, minimumGenerationId=0, syncId=3, namespaceMapper=io.airbyte.cdk.load.command.NamespaceMapper@3cd72a40, tableSchema=StreamTableSchema(tableNames=TableNames(rawTableName=null, tempTableName=TableName(namespace=via_cursor, name=via_cursorfacturasd4f7b823879c5a05d8701247c5bf21d7), finalTableName=TableName(namespace=via_cursor, name=facturas)), columnSchema=ColumnSchema(inputSchema={id=FieldType(type=IntegerType, nullable=true), total=FieldType(type=NumberType, nullable=true), estado=FieldType(type=StringType, nullable=true), numero=FieldType(type=StringType, nullable=true), cliente_id=FieldType(type=IntegerType, nullable=true), created_at=FieldType(type=TimestampTypeWithTimezone, nullable=true), updated_at=FieldType(type=TimestampTypeWithTimezone, nullable=true)}, inputToFinalColumnNames={id=id, total=total, estado=estado, numero=numero, cliente_id=cliente_id, created_at=created_at, updated_at=updated_at}, finalSchema={id=ColumnType(type=bigint, nullable=true), total=ColumnType(type=decimal, nullable=true), estado=ColumnType(type=varchar, nullable=true), numero=ColumnType(type=varchar, nullable=true), cliente_id=ColumnType(type=bigint, nullable=true), created_at=ColumnType(type=timestamp with time zone, nullable=true), updated_at=ColumnType(type=timestamp with time zone, nullable=true)}), importType=Dedupe(primaryKey=[[id]], cursor=[updated_at])))]
+1796804380929  INFO main c.z.h.HikariDataSource(<init>):79 HikariPool-1 - Starting...
+1796804380941  INFO main c.z.h.HikariDataSource(<init>):81 HikariPool-1 - Start completed.
+1796804380971  INFO main i.a.c.AirbyteConnectorRunnable(run):35 Executing class io.airbyte.cdk.load.write.WriteOperation operation.
+1796804380972  INFO main i.a.c.l.w.WriteOperation(execute):21 Running destination write...
+1796804380977  INFO main i.a.c.l.d.DestinationLifecycle$initializeDestination$1(invokeSuspend):51 Initializing the destination
+1796804380979  INFO main i.a.i.d.p.c.PostgresAirbyteClient(execute):516 CREATE SCHEMA IF NOT EXISTS "via_cursor";
+1796804380982  WARN main c.k.j.j.JsonSchemaGenerator$MyJsonFormatVisitorWrapper(expectAnyFormat):725 Not able to generate jsonSchema-info for type: [simple type, class com.fasterxml.jackson.databind.JsonNode] - probably using custom serializer which does not override acceptJsonFormatVisitor
+1796804380997  WARN main c.k.j.j.JsonSchemaGenerator$MyJsonFormatVisitorWrapper(expectAnyFormat):725 Not able to generate jsonSchema-info for type: [simple type, class com.fasterxml.jackson.databind.JsonNode] - probably using custom serializer which does not override acceptJsonFormatVisitor
+1796804380998  WARN main c.k.j.j.JsonSchemaGenerator$MyJsonFormatVisitorWrapper(expectAnyFormat):725 Not able to generate jsonSchema-info for type: [simple type, class com.fasterxml.jackson.databind.JsonNode] - probably using custom serializer which does not override acceptJsonFormatVisitor
+1796804381050  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):156 SSL mode: disable
+1796804381051  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):178 maxDBConnections: null. socket paths: 0
+1796804381052  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):188 Effective concurrency: 1
+1796804381063  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):156 SSL mode: disable
+1796804381064  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):178 maxDBConnections: null. socket paths: 0
+1796804381064  INFO main i.a.i.s.p.c.PostgresSourceConfigurationFactory(makeWithoutExceptionHandling):188 Effective concurrency: 1
+1796804381066  INFO main i.a.c.AirbyteConnectorRunnable(run):35 Executing class io.airbyte.cdk.read.ReadOperation operation.
+1796804381082  INFO main i.a.i.d.p.c.PostgresAirbyteClient(execute):516 CREATE SCHEMA IF NOT EXISTS "via_cursor";
+1796804381086  INFO main i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT EXISTS(
+    SELECT 1 FROM information_schema.tables
+    WHERE table_schema = 'via_cursor'
+    AND table_name = 'clientes'
+)
+1796804381090  INFO main i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804381090  INFO main i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT NOT EXISTS(SELECT 1 FROM "via_cursor"."clientes" LIMIT 1) AS "is_empty";
+1796804381092  INFO main i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT EXISTS(
+    SELECT 1 FROM information_schema.tables
+    WHERE table_schema = 'via_cursor'
+    AND table_name = 'via_cursorclientes0b59e2ca1b4eb4519138d3cba081830b'
+)
+1796804381093  INFO main i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT EXISTS(
+    SELECT 1 FROM information_schema.tables
+    WHERE table_schema = 'via_cursor'
+    AND table_name = 'facturas'
+)
+1796804381094  INFO main i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT NOT EXISTS(SELECT 1 FROM "via_cursor"."facturas" LIMIT 1) AS "is_empty";
+1796804381095  INFO main i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT EXISTS(
+    SELECT 1 FROM information_schema.tables
+    WHERE table_schema = 'via_cursor'
+    AND table_name = 'via_cursorfacturasd4f7b823879c5a05d8701247c5bf21d7'
+)
+1796804381097  INFO main i.a.c.l.d.DestinationLifecycle$initializeDestination$1(invokeSuspend):53 Destination initialized
+1796804381100  INFO DefaultDispatcher-worker-1 i.a.c.l.d.DestinationLifecycle$initializeIndividualStreams$1$result$1$1(invokeSuspend):64 Starting stream loader for stream via_cursor:clientes
+1796804381100  INFO DefaultDispatcher-worker-2 i.a.c.l.d.DestinationLifecycle$initializeIndividualStreams$1$result$1$1(invokeSuspend):64 Starting stream loader for stream via_cursor:facturas
+1796804381104  INFO DefaultDispatcher-worker-1 i.a.c.l.t.d.DirectLoadTableDedupStreamLoader(start):100 DedupStreamLoader starting for stream: Descriptor(namespace=via_cursor, name=clientes) (generationId=0, minimumGenerationId=0)
+1796804381105  INFO DefaultDispatcher-worker-2 i.a.c.l.t.d.DirectLoadTableDedupStreamLoader(start):100 DedupStreamLoader starting for stream: Descriptor(namespace=via_cursor, name=facturas) (generationId=0, minimumGenerationId=0)
+1796804381107  INFO DefaultDispatcher-worker-1 i.a.c.l.t.d.DirectLoadTableDedupStreamLoader(start):108 Creating new temp table: via_cursor.via_cursorclientes0b59e2ca1b4eb4519138d3cba081830b for stream: Descriptor(namespace=via_cursor, name=clientes)
+1796804381107  INFO DefaultDispatcher-worker-2 i.a.c.l.t.d.DirectLoadTableDedupStreamLoader(start):108 Creating new temp table: via_cursor.via_cursorfacturasd4f7b823879c5a05d8701247c5bf21d7 for stream: Descriptor(namespace=via_cursor, name=facturas)
+1796804381109  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(execute):516             BEGIN TRANSACTION;
+            DROP TABLE IF EXISTS "via_cursor"."via_cursorfacturasd4f7b823879c5a05d8701247c5bf21d7";
+            CREATE TABLE IF NOT EXISTS "via_cursor"."via_cursorfacturasd4f7b823879c5a05d8701247c5bf21d7" (
+                "_airbyte_raw_id" varchar NOT NULL,
+"_airbyte_extracted_at" timestamp with time zone NOT NULL,
+"_airbyte_meta" jsonb NOT NULL,
+"_airbyte_generation_id" bigint NOT NULL,
+"id" bigint,
+"total" decimal,
+"estado" varchar,
+"numero" varchar,
+"cliente_id" bigint,
+"created_at" timestamp with time zone,
+"updated_at" timestamp with time zone
+            );
+            COMMIT;
+1796804381110  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(execute):516             BEGIN TRANSACTION;
+            DROP TABLE IF EXISTS "via_cursor"."via_cursorclientes0b59e2ca1b4eb4519138d3cba081830b";
+            CREATE TABLE IF NOT EXISTS "via_cursor"."via_cursorclientes0b59e2ca1b4eb4519138d3cba081830b" (
+                "_airbyte_raw_id" varchar NOT NULL,
+"_airbyte_extracted_at" timestamp with time zone NOT NULL,
+"_airbyte_meta" jsonb NOT NULL,
+"_airbyte_generation_id" bigint NOT NULL,
+"id" bigint,
+"email" varchar,
+"cedula" varchar,
+"ciudad" varchar,
+"nombre" varchar,
+"created_at" timestamp with time zone,
+"updated_at" timestamp with time zone
+            );
+            COMMIT;
+1796804381120  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(execute):516 CREATE INDEX IF NOT EXISTS "idx_pk_via_cursorfacturasd4f7b823879c5a05d8701247c5bf21d7" ON "via_cursor"."via_cursorfacturasd4f7b823879c5a05d8701247c5bf21d7" ("id");
+CREATE INDEX IF NOT EXISTS "idx_cursor_via_cursorfacturasd4f7b823879c5a05d8701247c5bf21d7" ON "via_cursor"."via_cursorfacturasd4f7b823879c5a05d8701247c5bf21d7" ("updated_at");
+CREATE INDEX IF NOT EXISTS "idx_extracted_at_via_cursorfacturasd4f7b823879c5a05d8701247c5bf21d7" ON "via_cursor"."via_cursorfacturasd4f7b823879c5a05d8701247c5bf21d7" ("_airbyte_extracted_at");
+1796804381131  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(execute):516 CREATE INDEX IF NOT EXISTS "idx_pk_via_cursorclientes0b59e2ca1b4eb4519138d3cba081830b" ON "via_cursor"."via_cursorclientes0b59e2ca1b4eb4519138d3cba081830b" ("id");
+CREATE INDEX IF NOT EXISTS "idx_cursor_via_cursorclientes0b59e2ca1b4eb4519138d3cba081830b" ON "via_cursor"."via_cursorclientes0b59e2ca1b4eb4519138d3cba081830b" ("updated_at");
+CREATE INDEX IF NOT EXISTS "idx_extracted_at_via_cursorclientes0b59e2ca1b4eb4519138d3cba081830b" ON "via_cursor"."via_cursorclientes0b59e2ca1b4eb4519138d3cba081830b" ("_airbyte_extracted_at");
+1796804381150  INFO DefaultDispatcher-worker-2 i.a.c.l.d.DestinationLifecycle$initializeIndividualStreams$1$result$1$1(invokeSuspend):69 Stream loader for stream via_cursor:facturas started
+1796804381153  INFO DefaultDispatcher-worker-1 i.a.c.l.d.DestinationLifecycle$initializeIndividualStreams$1$result$1$1(invokeSuspend):69 Stream loader for stream via_cursor:clientes started
+1796804381154  INFO main i.a.c.l.d.p.PipelineRunner(run):40 Destination Pipeline Starting...
+1796804381154  INFO main i.a.c.l.d.p.PipelineRunner(run):42 Starting state reconciler...
+1796804381156  INFO main i.a.c.l.d.p.PipelineRunner(run):45 Starting 1 pipelines...
+1796804381204  INFO main i.a.c.d.JdbcMetadataQuerier(memoizedTableNames_delegate$lambda$0):114 Querying table names for catalog discovery.
+1796804381221  INFO main i.a.c.d.JdbcMetadataQuerier(memoizedTableNames_delegate$lambda$0):160 Discovered 8 table(s) in namespaces [public].
+1796804381222  INFO main i.a.c.d.JdbcMetadataQuerier(memoizedColumnMetadata_delegate$lambda$0):176 Querying column names for catalog discovery.
+1796804381229  INFO main i.a.c.d.JdbcMetadataQuerier(memoizedColumnMetadata_delegate$lambda$0):225 Discovered 14 column(s) and pseudo-column(s).
+1796804381234  INFO main i.a.c.d.JdbcMetadataQuerier(queryColumnMetadata):347 Querying SELECT "id", "cedula", "nombre", "ciudad", "email", "created_at", "updated_at" FROM "public"."clientes" LIMIT 0 for catalog discovery.
+1796804381241  INFO main i.a.c.d.JdbcMetadataQuerier(queryColumnMetadata):347 Querying SELECT "id", "cliente_id", "numero", "estado", "total", "created_at", "updated_at" FROM "public"."facturas" LIMIT 0 for catalog discovery.
+1796804381244  INFO main i.a.c.d.JdbcMetadataQuerier(close):436 Closing JDBC connection.
+1796804381268  INFO DefaultDispatcher-worker-1#read i.a.c.r.RootReader(read):92 Read configured with data channel medium: STDIO. data channel format: JSONL
+1796804381268  INFO DefaultDispatcher-worker-1#read i.a.c.r.RootReader(read):179 Reading feeds of type class io.airbyte.cdk.read.Global.
+1796804381272  INFO DefaultDispatcher-worker-1#read i.a.c.r.RootReader(read):222 Reading feeds of type class io.airbyte.cdk.read.Stream.
+1796804381279  INFO DefaultDispatcher-worker-1#read i.a.c.r.ReadOperation$execute$1$1$1(invokeSuspend):83 coroutine state:
+read
+ ├─public.clientes
+ └─public.facturas
+
+1796804381285  INFO DefaultDispatcher-worker-2#public.facturas-round-1-partition-creator-factory-acquire-resources-io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory@115ee786 i.a.c.r.FeedReader(acquirePartitionsCreatorFactoryResources):146 acquired resources to make partitions creator factory 'CdcPartitionsCreatorFactory' for 'public.facturas' in round 1
+1796804381285  INFO DefaultDispatcher-worker-4#public.clientes-round-1-partition-creator-factory-acquire-resources-io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory@115ee786 i.a.c.r.FeedReader(acquirePartitionsCreatorFactoryResources):146 acquired resources to make partitions creator factory 'CdcPartitionsCreatorFactory' for 'public.clientes' in round 1
+1796804381285  INFO DefaultDispatcher-worker-1#public.clientes i.a.c.r.FeedReader(createPartitions):116 Attempting bootstrap using class io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory.
+1796804381285  INFO DefaultDispatcher-worker-2#public.facturas i.a.c.r.FeedReader(createPartitions):116 Attempting bootstrap using class io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory.
+1796804381286  INFO DefaultDispatcher-worker-2#public.facturas-round-1-make-partitions-creator i.a.c.r.FeedReader(makePartitionsCreatorWithResources):180 releasing resources acquired to make partitions creator factory for 'public.facturas'
+1796804381286  INFO DefaultDispatcher-worker-1#public.clientes-round-1-make-partitions-creator i.a.c.r.FeedReader(makePartitionsCreatorWithResources):180 releasing resources acquired to make partitions creator factory for 'public.clientes'
+1796804381287  INFO DefaultDispatcher-worker-2#public.facturas-round-1-partition-creator-factory-acquire-resources-io.airbyte.integrations.source.postgres.PostgresSourceConcurrentJdbcPartitionsCreatorFactory@50d2757b i.a.c.r.FeedReader(acquirePartitionsCreatorFactoryResources):146 acquired resources to make partitions creator factory 'PostgresSourceConcurrentJdbcPartitionsCreatorFactory' for 'public.facturas' in round 1
+1796804381288  INFO DefaultDispatcher-worker-2#public.facturas i.a.c.r.FeedReader(createPartitions):116 Attempting bootstrap using class io.airbyte.integrations.source.postgres.PostgresSourceConcurrentJdbcPartitionsCreatorFactory.
+1796804381290  INFO DefaultDispatcher-worker-2#public.facturas-round-1-make-partitions-creator i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804381312  INFO DefaultDispatcher-worker-2#public.facturas-round-1-make-partitions-creator i.a.i.s.p.PostgresSourceJdbcPartitionFactory$Companion(getStreamFilenode):358 Querying filenode for stream public.facturas
+1796804381313  INFO DefaultDispatcher-worker-2#public.facturas-round-1-make-partitions-creator i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804381335  INFO DefaultDispatcher-worker-2#public.facturas-round-1-make-partitions-creator i.a.i.s.p.PostgresSourceJdbcPartitionFactory$Companion(getStreamFilenode):373 Filenode for stream public.facturas: 16397
+1796804381363  INFO DefaultDispatcher-worker-2#public.facturas-round-1-make-partitions-creator i.a.c.r.FeedReader(makePartitionsCreatorWithResources):180 releasing resources acquired to make partitions creator factory for 'public.facturas'
+1796804381367  INFO DefaultDispatcher-worker-1#public.facturas-round-1-acquire-resources i.a.c.r.FeedReader(acquirePartitionsCreatorResources):167 acquired resources to create partitions for 'public.facturas' in round 1
+1796804381382  INFO DefaultDispatcher-worker-1#read i.a.c.r.ReadOperation$execute$1$1$1(invokeSuspend):83 coroutine state:
+read
+ ├─public.clientes
+ │  └─public.clientes-round-1-partition-creator-factory-acquire-resources-io.airbyte.integrations.source.postgres.PostgresSourceConcurrentJdbcPartitionsCreatorFactory@50d2757b
+ └─public.facturas
+
+1796804381437  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):196 creating partitions for 'public.facturas' in round 1
+1796804381437  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.c.r.JdbcPartitionsCreator(ensureCursorUpperBound):77 Querying maximum cursor column value.
+1796804381439  Stream status TRACE received of status: STARTED for stream public:facturas
+1796804381439  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.c.r.JdbcSelectQuerier$Result(<init>):79 Querying SELECT MAX("updated_at") FROM "public"."facturas"
+1796804381440  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804381440  Sending update for public:facturas - null -> RUNNING
+1796804381442  Stream Status Update Received: public:facturas - RUNNING
+1796804381442  Creating status: public:facturas - RUNNING
+1796804381454  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.c.r.JdbcSelectQuerier$Result(hasNext):120 Received results from server.
+1796804381458  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.c.r.JdbcSelectQuerier$Result(close):187 Closing SELECT MAX("updated_at") FROM "public"."facturas"
+1796804381462  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.c.r.JdbcPartitionsCreator(ensureCursorUpperBound):98 Maximum cursor column value in 'public.facturas' is '"2026-12-09T08:19:28.252340Z"'.
+1796804381465  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.c.r.JdbcSelectQuerier$Result(<init>):79 Querying SELECT "id", "total", "estado", "numero", "cliente_id", "created_at", "updated_at" FROM "public"."facturas" LIMIT ?
+1796804381466  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804381477  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.c.r.JdbcSelectQuerier$Result(initQueryExecution):103 Setting parameter #1 to Binding(value=1024, type=LongFieldType).
+1796804381479  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.c.r.JdbcSelectQuerier$Result(hasNext):120 Received results from server.
+1796804381482  INFO DefaultDispatcher-worker-3#read i.a.c.r.ReadOperation$execute$1$1$1(invokeSuspend):83 coroutine state:
+read
+ ├─public.clientes
+ │  └─public.clientes-round-1-partition-creator-factory-acquire-resources-io.airbyte.integrations.source.postgres.PostgresSourceConcurrentJdbcPartitionsCreatorFactory@50d2757b
+ └─public.facturas
+    └─public.facturas-round-1-create-partitions
+
+1796804381499  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.c.r.JdbcSelectQuerier$Result(close):187 Closing SELECT "id", "total", "estado", "numero", "cliente_id", "created_at", "updated_at" FROM "public"."facturas" LIMIT ?
+1796804381501  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.i.s.p.PostgresSourceJdbcConcurrentPartitionsCreator(collectSample):84 Sampled 100 rows in LARGE stream 'public.facturas'.
+1796804381502  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.c.r.DefaultJdbcFetchSizeEstimator(apply):22 Maximum row size in LARGE table is 228 bytes.
+1796804381504  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.c.r.DefaultJdbcFetchSizeEstimator(apply):30 Targeting a maximum of 966367641 bytes for each of up to 1 queries.
+1796804381504  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804381518  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.i.s.p.PostgresSourceJdbcConcurrentPartitionsCreator(run):123 Table memory size estimated at 0 MiB.
+1796804381518  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.i.s.p.PostgresSourceJdbcConcurrentPartitionsCreator(run):132 Target partition size is 3000 MiB.
+1796804381520  WARN DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.i.s.p.PostgresSourceJdbcConcurrentPartitionsCreator(run):156 No split boundaries found, using single partition
+1796804381522  INFO DefaultDispatcher-worker-4#public.facturas-round-1-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):200 releasing resources acquired to create partitions for 'public.facturas' in round 1
+1796804381528  INFO DefaultDispatcher-worker-4#public.facturas-round-1-partition-1-acquire-resources i.a.c.r.FeedReader(acquirePartitionReaderResources):268 acquired resources to read partition 1 for 'public.facturas' in round 1
+1796804381529  INFO DefaultDispatcher-worker-4#public.facturas-round-1-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):278 reading partition 1 for 'public.facturas' in round 1
+1796804381530  INFO DefaultDispatcher-worker-4#public.facturas-round-1-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):287 Running partition reader with 5m timeout
+1796804381533  INFO DefaultDispatcher-worker-4#public.facturas-round-1-partition-1-read i.a.c.r.JdbcSelectQuerier$Result(<init>):79 Querying SELECT "id", "total", "estado", "numero", "cliente_id", "created_at", "updated_at" FROM "public"."facturas" WHERE ("updated_at" >= ?) AND ("updated_at" <= ?)
+1796804381534  INFO DefaultDispatcher-worker-4#public.facturas-round-1-partition-1-read i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804381546  INFO DefaultDispatcher-worker-4#public.facturas-round-1-partition-1-read i.a.c.r.JdbcSelectQuerier$Result(initQueryExecution):98 Setting Statement fetchSize to 4238454.
+1796804381546  INFO DefaultDispatcher-worker-4#public.facturas-round-1-partition-1-read i.a.c.r.JdbcSelectQuerier$Result(initQueryExecution):103 Setting parameter #1 to Binding(value="2026-12-05T04:05:24.761148Z", type=io.airbyte.integrations.source.postgres.operations.types.PostgresTimestampTzFieldType@61808ecd).
+1796804381547  INFO DefaultDispatcher-worker-4#public.facturas-round-1-partition-1-read i.a.c.r.JdbcSelectQuerier$Result(initQueryExecution):103 Setting parameter #2 to Binding(value="2026-12-09T08:19:28.252340Z", type=io.airbyte.integrations.source.postgres.operations.types.PostgresTimestampTzFieldType@61808ecd).
+1796804381549  INFO DefaultDispatcher-worker-4#public.facturas-round-1-partition-1-read i.a.c.r.JdbcSelectQuerier$Result(initQueryExecution):109 Setting ResultSet fetchSize to 4238454.
+1796804381549  INFO DefaultDispatcher-worker-4#public.facturas-round-1-partition-1-read i.a.c.r.JdbcSelectQuerier$Result(hasNext):120 Received results from server.
+1796804381564  INFO DefaultDispatcher-worker-4#public.facturas-round-1-partition-1-read i.a.c.r.JdbcSelectQuerier$Result(close):187 Closing SELECT "id", "total", "estado", "numero", "cliente_id", "created_at", "updated_at" FROM "public"."facturas" WHERE ("updated_at" >= ?) AND ("updated_at" <= ?)
+1796804381565  INFO DefaultDispatcher-worker-4#public.facturas-round-1-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):292 completed reading partition 1 for 'public.facturas' in round 1
+1796804381566  INFO DefaultDispatcher-worker-4#public.facturas-round-1-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):304 releasing resources acquired to read partition 1 for 'public.facturas' in round 1
+1796804381572  INFO DefaultDispatcher-worker-4#public.facturas-round-1-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):314 read 2 record(s) from partition 1 for 'public.facturas' in round 1
+1796804381572  INFO DefaultDispatcher-worker-4#public.facturas i.a.c.r.FeedReader(awaitAllPartitionReaders):372 processing result (success = true) from reading partition 1 / 1 for 'public.facturas'
+1796804381572  INFO DefaultDispatcher-worker-4#public.facturas i.a.c.r.FeedReader(awaitAllPartitionReaders):393 updated state of 'public.facturas', moved it 2 record(s) forward
+1796804381573  INFO DefaultDispatcher-worker-4#public.facturas i.a.c.r.FeedReader(maybeCheckpoint):446 checkpoint of 1 state message(s)
+1796804381574  INFO DefaultDispatcher-worker-4#public.facturas-round-2-partition-creator-factory-acquire-resources-io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory@115ee786 i.a.c.r.FeedReader(acquirePartitionsCreatorFactoryResources):146 acquired resources to make partitions creator factory 'CdcPartitionsCreatorFactory' for 'public.facturas' in round 2
+1796804381574  INFO DefaultDispatcher-worker-4#public.facturas i.a.c.r.FeedReader(createPartitions):116 Attempting bootstrap using class io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory.
+1796804381574  INFO DefaultDispatcher-worker-4#public.facturas-round-2-make-partitions-creator i.a.c.r.FeedReader(makePartitionsCreatorWithResources):180 releasing resources acquired to make partitions creator factory for 'public.facturas'
+1796804381574  INFO DefaultDispatcher-worker-3#public.facturas-round-2-partition-creator-factory-acquire-resources-io.airbyte.integrations.source.postgres.PostgresSourceConcurrentJdbcPartitionsCreatorFactory@50d2757b i.a.c.r.FeedReader(acquirePartitionsCreatorFactoryResources):146 acquired resources to make partitions creator factory 'PostgresSourceConcurrentJdbcPartitionsCreatorFactory' for 'public.facturas' in round 2
+1796804381575  INFO DefaultDispatcher-worker-4#public.facturas i.a.c.r.FeedReader(createPartitions):116 Attempting bootstrap using class io.airbyte.integrations.source.postgres.PostgresSourceConcurrentJdbcPartitionsCreatorFactory.
+1796804381575  INFO DefaultDispatcher-worker-4#public.facturas-round-2-make-partitions-creator i.a.i.s.p.PostgresSourceJdbcPartitionFactory$Companion(getStreamFilenode):358 Querying filenode for stream public.facturas
+1796804381575  INFO DefaultDispatcher-worker-4#public.facturas-round-2-make-partitions-creator i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804381583  INFO DefaultDispatcher-worker-5#read i.a.c.r.ReadOperation$execute$1$1$1(invokeSuspend):83 coroutine state:
+read
+ ├─public.clientes
+ │  └─public.clientes-round-1-partition-creator-factory-acquire-resources-io.airbyte.integrations.source.postgres.PostgresSourceConcurrentJdbcPartitionsCreatorFactory@50d2757b
+ └─public.facturas
+    └─public.facturas-round-2-make-partitions-creator
+
+1796804381587  INFO DefaultDispatcher-worker-4#public.facturas-round-2-make-partitions-creator i.a.i.s.p.PostgresSourceJdbcPartitionFactory$Companion(getStreamFilenode):373 Filenode for stream public.facturas: 16397
+1796804381589  INFO DefaultDispatcher-worker-4#public.facturas-round-2-make-partitions-creator i.a.c.r.FeedReader(makePartitionsCreatorWithResources):180 releasing resources acquired to make partitions creator factory for 'public.facturas'
+1796804381590  INFO DefaultDispatcher-worker-5#public.facturas-round-2-acquire-resources i.a.c.r.FeedReader(acquirePartitionsCreatorResources):167 acquired resources to create partitions for 'public.facturas' in round 2
+1796804381590  INFO DefaultDispatcher-worker-1#public.facturas-round-2-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):196 creating partitions for 'public.facturas' in round 2
+1796804381590  INFO DefaultDispatcher-worker-1#public.facturas-round-2-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):200 releasing resources acquired to create partitions for 'public.facturas' in round 2
+1796804381591  INFO DefaultDispatcher-worker-3#public.facturas i.a.c.r.FeedReader(read):73 no more partitions to read for 'public.facturas' in round 2
+1796804381592  Stream completed: public.facturas
+1796804381593  Current stream completion status: {io.airbyte.protocol.models.v0.StreamDescriptor@6d91bce1[name=clientes,namespace=public,additionalProperties={}]=false, io.airbyte.protocol.models.v0.StreamDescriptor@240d1527[name=facturas,namespace=public,additionalProperties={}]=false}
+1796804381593  Stream status TRACE received of status: COMPLETE for stream public:facturas
+1796804381594  INFO DefaultDispatcher-worker-3#public.clientes-round-1-partition-creator-factory-acquire-resources-io.airbyte.integrations.source.postgres.PostgresSourceConcurrentJdbcPartitionsCreatorFactory@50d2757b i.a.c.r.FeedReader(acquirePartitionsCreatorFactoryResources):146 acquired resources to make partitions creator factory 'PostgresSourceConcurrentJdbcPartitionsCreatorFactory' for 'public.clientes' in round 1
+1796804381594  INFO DefaultDispatcher-worker-3#public.clientes i.a.c.r.FeedReader(createPartitions):116 Attempting bootstrap using class io.airbyte.integrations.source.postgres.PostgresSourceConcurrentJdbcPartitionsCreatorFactory.
+1796804381594  INFO DefaultDispatcher-worker-3#public.clientes-round-1-make-partitions-creator i.a.i.s.p.PostgresSourceJdbcPartitionFactory$Companion(getStreamFilenode):358 Querying filenode for stream public.clientes
+1796804381594  INFO DefaultDispatcher-worker-3#public.clientes-round-1-make-partitions-creator i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804381607  INFO DefaultDispatcher-worker-3#public.clientes-round-1-make-partitions-creator i.a.i.s.p.PostgresSourceJdbcPartitionFactory$Companion(getStreamFilenode):373 Filenode for stream public.clientes: 16386
+1796804381607  INFO DefaultDispatcher-worker-3#public.clientes-round-1-make-partitions-creator i.a.c.r.FeedReader(makePartitionsCreatorWithResources):180 releasing resources acquired to make partitions creator factory for 'public.clientes'
+1796804381608  INFO DefaultDispatcher-worker-5#public.clientes-round-1-acquire-resources i.a.c.r.FeedReader(acquirePartitionsCreatorResources):167 acquired resources to create partitions for 'public.clientes' in round 1
+1796804381608  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):196 creating partitions for 'public.clientes' in round 1
+1796804381608  Stream status TRACE received of status: STARTED for stream public:clientes
+1796804381608  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.c.r.JdbcPartitionsCreator(ensureCursorUpperBound):77 Querying maximum cursor column value.
+1796804381608  Sending update for public:clientes - null -> RUNNING
+1796804381608  Stream Status Update Received: public:clientes - RUNNING
+1796804381609  Creating status: public:clientes - RUNNING
+1796804381609  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.c.r.JdbcSelectQuerier$Result(<init>):79 Querying SELECT MAX("updated_at") FROM "public"."clientes"
+1796804381609  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804381621  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.c.r.JdbcSelectQuerier$Result(hasNext):120 Received results from server.
+1796804381622  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.c.r.JdbcSelectQuerier$Result(close):187 Closing SELECT MAX("updated_at") FROM "public"."clientes"
+1796804381622  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.c.r.JdbcPartitionsCreator(ensureCursorUpperBound):98 Maximum cursor column value in 'public.clientes' is '"2026-12-09T08:19:28.248495Z"'.
+1796804381622  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.c.r.JdbcSelectQuerier$Result(<init>):79 Querying SELECT "id", "email", "cedula", "ciudad", "nombre", "created_at", "updated_at" FROM "public"."clientes" LIMIT ?
+1796804381623  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804381634  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.c.r.JdbcSelectQuerier$Result(initQueryExecution):103 Setting parameter #1 to Binding(value=1024, type=LongFieldType).
+1796804381636  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.c.r.JdbcSelectQuerier$Result(hasNext):120 Received results from server.
+1796804381640  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.c.r.JdbcSelectQuerier$Result(close):187 Closing SELECT "id", "email", "cedula", "ciudad", "nombre", "created_at", "updated_at" FROM "public"."clientes" LIMIT ?
+1796804381641  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.i.s.p.PostgresSourceJdbcConcurrentPartitionsCreator(collectSample):84 Sampled 20 rows in LARGE stream 'public.clientes'.
+1796804381641  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.c.r.DefaultJdbcFetchSizeEstimator(apply):22 Maximum row size in LARGE table is 251 bytes.
+1796804381642  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.c.r.DefaultJdbcFetchSizeEstimator(apply):30 Targeting a maximum of 966367641 bytes for each of up to 1 queries.
+1796804381642  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804381654  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.i.s.p.PostgresSourceJdbcConcurrentPartitionsCreator(run):123 Table memory size estimated at 0 MiB.
+1796804381655  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.i.s.p.PostgresSourceJdbcConcurrentPartitionsCreator(run):132 Target partition size is 3000 MiB.
+1796804381656  WARN DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.i.s.p.PostgresSourceJdbcConcurrentPartitionsCreator(run):156 No split boundaries found, using single partition
+1796804381656  INFO DefaultDispatcher-worker-5#public.clientes-round-1-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):200 releasing resources acquired to create partitions for 'public.clientes' in round 1
+1796804381656  INFO DefaultDispatcher-worker-3#public.clientes-round-1-partition-1-acquire-resources i.a.c.r.FeedReader(acquirePartitionReaderResources):268 acquired resources to read partition 1 for 'public.clientes' in round 1
+1796804381656  INFO DefaultDispatcher-worker-3#public.clientes-round-1-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):278 reading partition 1 for 'public.clientes' in round 1
+1796804381656  INFO DefaultDispatcher-worker-3#public.clientes-round-1-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):287 Running partition reader with 5m timeout
+1796804381656  INFO DefaultDispatcher-worker-3#public.clientes-round-1-partition-1-read i.a.c.r.JdbcSelectQuerier$Result(<init>):79 Querying SELECT "id", "email", "cedula", "ciudad", "nombre", "created_at", "updated_at" FROM "public"."clientes" WHERE ("updated_at" >= ?) AND ("updated_at" <= ?)
+1796804381657  INFO DefaultDispatcher-worker-3#public.clientes-round-1-partition-1-read i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804381667  INFO DefaultDispatcher-worker-3#public.clientes-round-1-partition-1-read i.a.c.r.JdbcSelectQuerier$Result(initQueryExecution):98 Setting Statement fetchSize to 3850070.
+1796804381667  INFO DefaultDispatcher-worker-3#public.clientes-round-1-partition-1-read i.a.c.r.JdbcSelectQuerier$Result(initQueryExecution):103 Setting parameter #1 to Binding(value="2026-11-29T08:05:24.757354Z", type=io.airbyte.integrations.source.postgres.operations.types.PostgresTimestampTzFieldType@61808ecd).
+1796804381668  INFO DefaultDispatcher-worker-3#public.clientes-round-1-partition-1-read i.a.c.r.JdbcSelectQuerier$Result(initQueryExecution):103 Setting parameter #2 to Binding(value="2026-12-09T08:19:28.248495Z", type=io.airbyte.integrations.source.postgres.operations.types.PostgresTimestampTzFieldType@61808ecd).
+1796804381669  INFO DefaultDispatcher-worker-3#public.clientes-round-1-partition-1-read i.a.c.r.JdbcSelectQuerier$Result(initQueryExecution):109 Setting ResultSet fetchSize to 3850070.
+1796804381669  INFO DefaultDispatcher-worker-3#public.clientes-round-1-partition-1-read i.a.c.r.JdbcSelectQuerier$Result(hasNext):120 Received results from server.
+1796804381669  INFO DefaultDispatcher-worker-3#public.clientes-round-1-partition-1-read i.a.c.r.JdbcSelectQuerier$Result(close):187 Closing SELECT "id", "email", "cedula", "ciudad", "nombre", "created_at", "updated_at" FROM "public"."clientes" WHERE ("updated_at" >= ?) AND ("updated_at" <= ?)
+1796804381669  INFO DefaultDispatcher-worker-3#public.clientes-round-1-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):292 completed reading partition 1 for 'public.clientes' in round 1
+1796804381670  INFO DefaultDispatcher-worker-3#public.clientes-round-1-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):304 releasing resources acquired to read partition 1 for 'public.clientes' in round 1
+1796804381670  INFO DefaultDispatcher-worker-3#public.clientes-round-1-partition-1-read i.a.c.r.FeedReader(readPartitionWithResources):314 read 2 record(s) from partition 1 for 'public.clientes' in round 1
+1796804381671  INFO DefaultDispatcher-worker-3#public.clientes i.a.c.r.FeedReader(awaitAllPartitionReaders):372 processing result (success = true) from reading partition 1 / 1 for 'public.clientes'
+1796804381671  INFO DefaultDispatcher-worker-3#public.clientes i.a.c.r.FeedReader(awaitAllPartitionReaders):393 updated state of 'public.clientes', moved it 2 record(s) forward
+1796804381671  INFO DefaultDispatcher-worker-3#public.clientes i.a.c.r.FeedReader(maybeCheckpoint):446 checkpoint of 1 state message(s)
+1796804381671  INFO DefaultDispatcher-worker-3#public.clientes-round-2-partition-creator-factory-acquire-resources-io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory@115ee786 i.a.c.r.FeedReader(acquirePartitionsCreatorFactoryResources):146 acquired resources to make partitions creator factory 'CdcPartitionsCreatorFactory' for 'public.clientes' in round 2
+1796804381672  INFO DefaultDispatcher-worker-3#public.clientes i.a.c.r.FeedReader(createPartitions):116 Attempting bootstrap using class io.airbyte.cdk.read.cdc.CdcPartitionsCreatorFactory.
+1796804381672  INFO DefaultDispatcher-worker-3#public.clientes-round-2-make-partitions-creator i.a.c.r.FeedReader(makePartitionsCreatorWithResources):180 releasing resources acquired to make partitions creator factory for 'public.clientes'
+1796804381672  INFO DefaultDispatcher-worker-3#public.clientes-round-2-partition-creator-factory-acquire-resources-io.airbyte.integrations.source.postgres.PostgresSourceConcurrentJdbcPartitionsCreatorFactory@50d2757b i.a.c.r.FeedReader(acquirePartitionsCreatorFactoryResources):146 acquired resources to make partitions creator factory 'PostgresSourceConcurrentJdbcPartitionsCreatorFactory' for 'public.clientes' in round 2
+1796804381672  INFO DefaultDispatcher-worker-3#public.clientes i.a.c.r.FeedReader(createPartitions):116 Attempting bootstrap using class io.airbyte.integrations.source.postgres.PostgresSourceConcurrentJdbcPartitionsCreatorFactory.
+1796804381673  INFO DefaultDispatcher-worker-3#public.clientes-round-2-make-partitions-creator i.a.i.s.p.PostgresSourceJdbcPartitionFactory$Companion(getStreamFilenode):358 Querying filenode for stream public.clientes
+1796804381673  INFO DefaultDispatcher-worker-3#public.clientes-round-2-make-partitions-creator i.a.c.j.JdbcConnectionFactory(get):44 Creating new connection for 'jdbc:postgresql://172.28.0.1:5433/comercial_andina'.
+1796804381684  INFO DefaultDispatcher-worker-3#public.clientes-round-2-make-partitions-creator i.a.i.s.p.PostgresSourceJdbcPartitionFactory$Companion(getStreamFilenode):373 Filenode for stream public.clientes: 16386
+1796804381684  INFO DefaultDispatcher-worker-4#read i.a.c.r.ReadOperation$execute$1$1$1(invokeSuspend):83 coroutine state:
+read
+ └─public.clientes
+    └─public.clientes-round-2-make-partitions-creator
+
+1796804381684  INFO DefaultDispatcher-worker-3#public.clientes-round-2-make-partitions-creator i.a.c.r.FeedReader(makePartitionsCreatorWithResources):180 releasing resources acquired to make partitions creator factory for 'public.clientes'
+1796804381684  INFO DefaultDispatcher-worker-4#public.clientes-round-2-acquire-resources i.a.c.r.FeedReader(acquirePartitionsCreatorResources):167 acquired resources to create partitions for 'public.clientes' in round 2
+1796804381684  INFO DefaultDispatcher-worker-4#public.clientes-round-2-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):196 creating partitions for 'public.clientes' in round 2
+1796804381685  INFO DefaultDispatcher-worker-4#public.clientes-round-2-create-partitions i.a.c.r.FeedReader(createPartitionsWithResources):200 releasing resources acquired to create partitions for 'public.clientes' in round 2
+1796804381685  INFO DefaultDispatcher-worker-4#public.clientes i.a.c.r.FeedReader(read):73 no more partitions to read for 'public.clientes' in round 2
+1796804381685  Stream completed: public.clientes
+1796804381685  Current stream completion status: {io.airbyte.protocol.models.v0.StreamDescriptor@6d91bce1[name=clientes,namespace=public,additionalProperties={}]=false, io.airbyte.protocol.models.v0.StreamDescriptor@240d1527[name=facturas,namespace=public,additionalProperties={}]=true}
+1796804381685  INFO main i.a.c.AirbyteConnectorRunnable(run):47 Flushing output consumer prior to shutdown.
+1796804381685  Stream status TRACE received of status: COMPLETE for stream public:clientes
+1796804381686  INFO main i.a.c.AirbyteConnectorRunnable(run):49 Completed integration: airbyte/source-postgres.
+1796804391723  Total records read: (720 bytes)
+1796804391724  Schema validation was performed to a max of 10 records with errors per stream.
+1796804391725  SourceReader finished.
+1796804391725  Source queue closed — stopping message processor...
+1796804391725  MessageProcessor finished.
+1796804391739  DestinationWriter finished.
+1796804391797  INFO pool-2-thread-1 i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_schema = 'via_cursor'
+AND table_name = 'via_cursorfacturasd4f7b823879c5a05d8701247c5bf21d7'
+ORDER BY ordinal_position;
+1796804391819  INFO pool-2-thread-1 i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_schema = 'via_cursor'
+AND table_name = 'via_cursorclientes0b59e2ca1b4eb4519138d3cba081830b'
+ORDER BY ordinal_position;
+1796804391824  INFO DefaultDispatcher-worker-1 i.a.c.l.d.i.JsonDestinationMessageInputFlow$collect$4(invokeSuspend):47 Input stream reader closed.
+1796804391824  INFO pool-2-thread-1 i.a.c.l.d.i.JsonDestinationMessageInputFlow(collect):51 Finished reading input.
+1796804391825  INFO pool-2-thread-1 i.a.c.l.d.i.DataFlowPipelineInputFlow(collect):58 Finished routing input.
+1796804391828  INFO DefaultDispatcher-worker-1 i.a.c.l.d.p.PipelineCompletionHandler$apply$2(invokeSuspend):33 Flushing 2 final aggregates...
+1796804391828  INFO DefaultDispatcher-worker-2 i.a.i.d.p.w.l.PostgresInsertBuffer(flush):58 Beginning insert into via_cursor.via_cursorfacturasd4f7b823879c5a05d8701247c5bf21d7
+1796804391829  INFO DefaultDispatcher-worker-3 i.a.i.d.p.w.l.PostgresInsertBuffer(flush):58 Beginning insert into via_cursor.via_cursorclientes0b59e2ca1b4eb4519138d3cba081830b
+1796804391834  INFO DefaultDispatcher-worker-2 i.a.i.d.p.w.l.PostgresInsertBuffer(flush):61 Finished insert of 2 row(s) into via_cursor.via_cursorfacturasd4f7b823879c5a05d8701247c5bf21d7
+1796804391834  INFO DefaultDispatcher-worker-3 i.a.i.d.p.w.l.PostgresInsertBuffer(flush):61 Finished insert of 2 row(s) into via_cursor.via_cursorclientes0b59e2ca1b4eb4519138d3cba081830b
+1796804391834  INFO DefaultDispatcher-worker-2 i.a.c.l.d.p.PipelineCompletionHandler$apply$2(invokeSuspend):48 Final aggregates flushed.
+1796804391835  INFO main i.a.c.l.d.p.PipelineRunner(run):47 Individual pipelines complete...
+1796804391835  INFO main i.a.c.l.d.p.PipelineRunner(run):51 Disabling state reconciler...
+1796804391836  INFO main i.a.c.l.d.p.PipelineRunner(run):64 Flushing final states...
+1796804391900  Destination complete for public:facturas
+1796804391901  Sending update for public:facturas - RUNNING -> COMPLETE
+1796804391901  Stream Status Update Received: public:facturas - COMPLETE
+1796804391901  Updating status: public:facturas - COMPLETE
+1796804391917  Destination complete for public:clientes
+1796804391917  Sending update for public:clientes - RUNNING -> COMPLETE
+1796804391917  Stream Status Update Received: public:clientes - COMPLETE
+1796804391917  Updating status: public:clientes - COMPLETE
+1796804391927  INFO main i.a.c.l.d.p.PipelineRunner(run):75 Destination Pipeline Completed — Successfully
+1796804391927  INFO DefaultDispatcher-worker-2 i.a.c.l.d.DestinationLifecycle$finalizeIndividualStreams$2$1$1(invokeSuspend):93 Finalizing stream via_cursor:clientes
+1796804391927  INFO DefaultDispatcher-worker-1 i.a.c.l.d.DestinationLifecycle$finalizeIndividualStreams$2$1$1(invokeSuspend):93 Finalizing stream via_cursor:facturas
+1796804391927  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_schema = 'via_cursor'
+AND table_name = 'clientes'
+ORDER BY ordinal_position;
+1796804391927  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_schema = 'via_cursor'
+AND table_name = 'facturas'
+ORDER BY ordinal_position;
+1796804391928  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(ensureSchemaMatches-Uhgc1Ac):245 Summary of the table alterations:
+1796804391928  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(ensureSchemaMatches-Uhgc1Ac):246 Added columns: {}
+1796804391928  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(ensureSchemaMatches-Uhgc1Ac):247 Modified columns: {}
+1796804391928  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT a.attname AS column_name
+FROM pg_index i
+JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey)
+JOIN pg_class c ON c.oid = i.indexrelid
+JOIN pg_namespace n ON n.oid = c.relnamespace
+WHERE c.relname = 'idx_pk_facturas'
+AND n.nspname = 'via_cursor'
+ORDER BY array_position(i.indkey, a.attnum);
+1796804391928  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(ensureSchemaMatches-Uhgc1Ac):245 Summary of the table alterations:
+1796804391928  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(ensureSchemaMatches-Uhgc1Ac):246 Added columns: {}
+1796804391928  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(ensureSchemaMatches-Uhgc1Ac):247 Modified columns: {}
+1796804391928  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT a.attname AS column_name
+FROM pg_index i
+JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey)
+JOIN pg_class c ON c.oid = i.indexrelid
+JOIN pg_namespace n ON n.oid = c.relnamespace
+WHERE c.relname = 'idx_pk_clientes'
+AND n.nspname = 'via_cursor'
+ORDER BY array_position(i.indkey, a.attnum);
+1796804391929  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(shouldRecreatePrimaryKeyIndex):360 Primary keys unchanged, no need to (re)create index
+1796804391929  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT a.attname AS column_name
+FROM pg_index i
+JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey)
+JOIN pg_class c ON c.oid = i.indexrelid
+JOIN pg_namespace n ON n.oid = c.relnamespace
+WHERE c.relname = 'idx_cursor_facturas'
+AND n.nspname = 'via_cursor'
+ORDER BY array_position(i.indkey, a.attnum);
+1796804391929  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(shouldRecreatePrimaryKeyIndex):360 Primary keys unchanged, no need to (re)create index
+1796804391929  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(shouldRecreateCursorIndex):401 Cursor unchanged, no need to (re)create index
+1796804391929  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(executeQuery):552 SELECT a.attname AS column_name
+FROM pg_index i
+JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey)
+JOIN pg_class c ON c.oid = i.indexrelid
+JOIN pg_namespace n ON n.oid = c.relnamespace
+WHERE c.relname = 'idx_cursor_clientes'
+AND n.nspname = 'via_cursor'
+ORDER BY array_position(i.indkey, a.attnum);
+1796804391930  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(execute):516 BEGIN TRANSACTION;
+
+COMMIT;
+1796804391930  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(shouldRecreateCursorIndex):401 Cursor unchanged, no need to (re)create index
+1796804391930  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(execute):516 BEGIN TRANSACTION;
+
+COMMIT;
+1796804391930  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(execute):516             WITH deduped_source AS (
+              
+            SELECT "_airbyte_raw_id", "_airbyte_extracted_at", "_airbyte_meta", "_airbyte_generation_id", "id", "email", "cedula", "ciudad", "nombre", "created_at", "updated_at"
+            FROM (
+              SELECT *,
+                ROW_NUMBER() OVER (
+                  PARTITION BY "id"
+                  ORDER BY
+                    "updated_at" DESC NULLS LAST, "_airbyte_extracted_at" DESC
+                ) AS _airbyte_row_number
+              FROM "via_cursor"."via_cursorclientes0b59e2ca1b4eb4519138d3cba081830b"
+            ) AS deduplicated
+            WHERE _airbyte_row_number = 1
+        
+            ),
+
+            
+
+            updates AS (
+              
+             UPDATE "via_cursor"."clientes"
+             SET
+                "_airbyte_raw_id" = deduped_source."_airbyte_raw_id",
+"_airbyte_extracted_at" = deduped_source."_airbyte_extracted_at",
+"_airbyte_meta" = deduped_source."_airbyte_meta",
+"_airbyte_generation_id" = deduped_source."_airbyte_generation_id",
+"id" = deduped_source."id",
+"email" = deduped_source."email",
+"cedula" = deduped_source."cedula",
+"ciudad" = deduped_source."ciudad",
+"nombre" = deduped_source."nombre",
+"created_at" = deduped_source."created_at",
+"updated_at" = deduped_source."updated_at"
+             FROM deduped_source
+                WHERE "via_cursor"."clientes"."id" = deduped_source."id"
+                    
+                    AND (
+                  "via_cursor"."clientes"."updated_at" < deduped_source."updated_at"
+                  OR ("via_cursor"."clientes"."updated_at" = deduped_source."updated_at" AND "via_cursor"."clientes"."_airbyte_extracted_at" < deduped_source."_airbyte_extracted_at")
+                  OR ("via_cursor"."clientes"."updated_at" IS NULL AND deduped_source."updated_at" IS NOT NULL)
+                  OR ("via_cursor"."clientes"."updated_at" IS NULL AND deduped_source."updated_at" IS NULL AND "via_cursor"."clientes"."_airbyte_extracted_at" < deduped_source."_airbyte_extracted_at")
+                )
+        
+            )
+
+            
+            INSERT INTO "via_cursor"."clientes" (
+              "_airbyte_raw_id",
+  "_airbyte_extracted_at",
+  "_airbyte_meta",
+  "_airbyte_generation_id",
+  "id",
+  "email",
+  "cedula",
+  "ciudad",
+  "nombre",
+  "created_at",
+  "updated_at"
+            )
+            SELECT
+              "_airbyte_raw_id",
+  "_airbyte_extracted_at",
+  "_airbyte_meta",
+  "_airbyte_generation_id",
+  "id",
+  "email",
+  "cedula",
+  "ciudad",
+  "nombre",
+  "created_at",
+  "updated_at"
+            FROM deduped_source
+            WHERE
+              NOT EXISTS (
+                SELECT 1
+                FROM "via_cursor"."clientes"
+                WHERE "via_cursor"."clientes"."id" = deduped_source."id"
+              )
+              
+        
+1796804391931  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(execute):516             WITH deduped_source AS (
+              
+            SELECT "_airbyte_raw_id", "_airbyte_extracted_at", "_airbyte_meta", "_airbyte_generation_id", "id", "total", "estado", "numero", "cliente_id", "created_at", "updated_at"
+            FROM (
+              SELECT *,
+                ROW_NUMBER() OVER (
+                  PARTITION BY "id"
+                  ORDER BY
+                    "updated_at" DESC NULLS LAST, "_airbyte_extracted_at" DESC
+                ) AS _airbyte_row_number
+              FROM "via_cursor"."via_cursorfacturasd4f7b823879c5a05d8701247c5bf21d7"
+            ) AS deduplicated
+            WHERE _airbyte_row_number = 1
+        
+            ),
+
+            
+
+            updates AS (
+              
+             UPDATE "via_cursor"."facturas"
+             SET
+                "_airbyte_raw_id" = deduped_source."_airbyte_raw_id",
+"_airbyte_extracted_at" = deduped_source."_airbyte_extracted_at",
+"_airbyte_meta" = deduped_source."_airbyte_meta",
+"_airbyte_generation_id" = deduped_source."_airbyte_generation_id",
+"id" = deduped_source."id",
+"total" = deduped_source."total",
+"estado" = deduped_source."estado",
+"numero" = deduped_source."numero",
+"cliente_id" = deduped_source."cliente_id",
+"created_at" = deduped_source."created_at",
+"updated_at" = deduped_source."updated_at"
+             FROM deduped_source
+                WHERE "via_cursor"."facturas"."id" = deduped_source."id"
+                    
+                    AND (
+                  "via_cursor"."facturas"."updated_at" < deduped_source."updated_at"
+                  OR ("via_cursor"."facturas"."updated_at" = deduped_source."updated_at" AND "via_cursor"."facturas"."_airbyte_extracted_at" < deduped_source."_airbyte_extracted_at")
+                  OR ("via_cursor"."facturas"."updated_at" IS NULL AND deduped_source."updated_at" IS NOT NULL)
+                  OR ("via_cursor"."facturas"."updated_at" IS NULL AND deduped_source."updated_at" IS NULL AND "via_cursor"."facturas"."_airbyte_extracted_at" < deduped_source."_airbyte_extracted_at")
+                )
+        
+            )
+
+            
+            INSERT INTO "via_cursor"."facturas" (
+              "_airbyte_raw_id",
+  "_airbyte_extracted_at",
+  "_airbyte_meta",
+  "_airbyte_generation_id",
+  "id",
+  "total",
+  "estado",
+  "numero",
+  "cliente_id",
+  "created_at",
+  "updated_at"
+            )
+            SELECT
+              "_airbyte_raw_id",
+  "_airbyte_extracted_at",
+  "_airbyte_meta",
+  "_airbyte_generation_id",
+  "id",
+  "total",
+  "estado",
+  "numero",
+  "cliente_id",
+  "created_at",
+  "updated_at"
+            FROM deduped_source
+            WHERE
+              NOT EXISTS (
+                SELECT 1
+                FROM "via_cursor"."facturas"
+                WHERE "via_cursor"."facturas"."id" = deduped_source."id"
+              )
+              
+        
+1796804391931  INFO DefaultDispatcher-worker-2 i.a.i.d.p.c.PostgresAirbyteClient(execute):516 DROP TABLE IF EXISTS "via_cursor"."via_cursorclientes0b59e2ca1b4eb4519138d3cba081830b";
+1796804391931  INFO DefaultDispatcher-worker-1 i.a.i.d.p.c.PostgresAirbyteClient(execute):516 DROP TABLE IF EXISTS "via_cursor"."via_cursorfacturasd4f7b823879c5a05d8701247c5bf21d7";
+1796804391931  INFO DefaultDispatcher-worker-2 i.a.c.l.d.DestinationLifecycle$finalizeIndividualStreams$2$1$1(invokeSuspend):97 Finalized stream via_cursor:clientes
+1796804391931  INFO DefaultDispatcher-worker-1 i.a.c.l.d.DestinationLifecycle$finalizeIndividualStreams$2$1$1(invokeSuspend):97 Finalized stream via_cursor:facturas
+1796804391932  INFO main i.a.c.l.d.DestinationLifecycle$teardownDestination$1(invokeSuspend):108 Tearing down the destination
+1796804391932  INFO main i.a.c.l.d.DestinationLifecycle$teardownDestination$1(invokeSuspend):110 Destination torn down
+1796804391932  INFO main i.a.c.l.w.WriteOperation(execute):23 Destination write complete.
+1796804391932  INFO main i.a.c.AirbyteConnectorRunnable(run):47 Flushing output consumer prior to shutdown.
+1796804391932  INFO main i.a.c.AirbyteConnectorRunnable(run):49 Completed integration: airbyte/destination-postgres.
+1796804404539  DestinationReader finished.
+1796804404542  Closing StateCheckSumCountEventHandler
+1796804404542  No checksum errors were reported in the entire sync.
+1796804404608  Sync summary: {
+  "status" : "completed",
+  "recordsSynced" : 4,
+  "bytesSynced" : 720,
+  "startTime" : 1796804379818,
+  "endTime" : 1796804404604,
+  "totalStats" : {
+    "additionalStats" : { },
+    "bytesCommitted" : 720,
+    "bytesEmitted" : 720,
+    "destinationStateMessagesEmitted" : 2,
+    "destinationWriteEndTime" : 1796804404538,
+    "destinationWriteStartTime" : 1796804379979,
+    "meanSecondsBeforeSourceStateMessageEmitted" : 0,
+    "maxSecondsBeforeSourceStateMessageEmitted" : 1,
+    "maxSecondsBetweenStateMessageEmittedandCommitted" : 10,
+    "meanSecondsBetweenStateMessageEmittedandCommitted" : 10,
+    "recordsEmitted" : 4,
+    "recordsCommitted" : 4,
+    "recordsFilteredOut" : 0,
+    "bytesFilteredOut" : 0,
+    "replicationEndTime" : 1796804404541,
+    "replicationStartTime" : 1796804379818,
+    "sourceReadEndTime" : 1796804391724,
+    "sourceReadStartTime" : 1796804379979,
+    "sourceStateMessagesEmitted" : 2
+  },
+  "streamStats" : [ {
+    "streamName" : "facturas",
+    "streamNamespace" : "public",
+    "stats" : {
+      "additionalStats" : {
+        "truncatedValueCount" : 0.0,
+        "nulledValueCount" : 0.0,
+        "sourceFieldsPopulated" : 14
+      },
+      "bytesCommitted" : 347,
+      "bytesEmitted" : 347,
+      "estimatedBytes" : 0,
+      "estimatedRecords" : 0,
+      "recordsEmitted" : 2,
+      "recordsCommitted" : 2,
+      "recordsFilteredOut" : 0,
+      "bytesFilteredOut" : 0
+    }
+  }, {
+    "streamName" : "clientes",
+    "streamNamespace" : "public",
+    "stats" : {
+      "additionalStats" : {
+        "truncatedValueCount" : 0.0,
+        "nulledValueCount" : 0.0,
+        "sourceFieldsPopulated" : 14
+      },
+      "bytesCommitted" : 373,
+      "bytesEmitted" : 373,
+      "estimatedBytes" : 0,
+      "estimatedRecords" : 0,
+      "recordsEmitted" : 2,
+      "recordsCommitted" : 2,
+      "recordsFilteredOut" : 0,
+      "bytesFilteredOut" : 0
+    }
+  } ],
+  "performanceMetrics" : { },
+  "streamCount" : 2
+}
+1796804404609  Failures: [ ]
+1796804404609  
+----- END REPLICATION -----
+
+
+1796804404610  Closing io.micronaut.context.propagation.instrument.execution.ContextPropagatingExecutorService@50fd739d
+1796804404610  Closing io.micronaut.context.propagation.instrument.execution.ContextPropagatingExecutorService@5e1d1524
+1796804404610  Closing io.airbyte.container.orchestrator.worker.io.LocalContainerAirbyteDestination@d0a2c82
+1796804404615  Closing io.airbyte.container.orchestrator.worker.io.LocalContainerAirbyteSource@68479e8b
+1796804404629  Closing io.airbyte.container.orchestrator.worker.RecordSchemaValidator@1b317e7d
+1796804404630  Closing io.airbyte.container.orchestrator.persistence.SyncPersistenceImpl@1bb4c431
+1796804404713  Returning output...
+1796804404942  
+----- START POST REPLICATION OPERATIONS -----
+
+
+1796804404944  No post-replication operation(s) to perform.
+1796804404944  
+----- END POST REPLICATION OPERATIONS -----
+

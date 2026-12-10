@@ -1,0 +1,42 @@
+· tarea recalcular_dias
+  S5 | tablero.ventas_dia: leyó 1 día (del 2026-11-23 al 2026-11-23, ventana 0)
+DagRun s5_ventana: success (2.672714 s)
+· tarea recalcular_dias
+  S5 | tablero.ventas_dia: leyó 1 día (del 2026-11-24 al 2026-11-24, ventana 0)
+DagRun s5_ventana: success (2.611637 s)
+· tarea recalcular_dias
+  S5 | tablero.ventas_dia: leyó 0 días (del 2026-11-25 al 2026-11-25, ventana 0)
+DagRun s5_ventana: success (2.700118 s)
+   fecha    | facturas | total 
+------------+----------+-------
+ 2026-11-23 |        1 |  1.99
+ 2026-11-24 |        1 |  5.94
+(2 rows)
+
+
+$ sql/e7_jueves.sql
+INSERT 0 1
+ id_factura |   fecha    | total |          fecha_modif          
+------------+------------+-------+-------------------------------
+        414 | 2026-11-23 |  9.90 | 2026-12-09 03:43:59.263291-05
+(1 row)
+
+
+--- ventana 0
+· tarea recalcular_dias
+  S5 | tablero.ventas_dia: leyó 0 días (del 2026-11-26 al 2026-11-26, ventana 0)
+DagRun s5_ventana: success (2.718207 s)
+   fecha    | facturas | total 
+------------+----------+-------
+ 2026-11-23 |        1 |  1.99
+(1 row)
+
+--- ventana 3
+· tarea recalcular_dias
+  S5 | tablero.ventas_dia: leyó 2 días (del 2026-11-23 al 2026-11-26, ventana 3)
+DagRun s5_ventana: success (2.756111 s)
+   fecha    | facturas | total 
+------------+----------+-------
+ 2026-11-23 |        2 | 11.89
+(1 row)
+

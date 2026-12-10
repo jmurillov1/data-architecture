@@ -1,0 +1,81 @@
+# Práctica S5 · pista B: Postgres (tienda y almacén) + Airflow 3.4.0 standalone
+name: practica-s5
+
+services:
+  # ---------- BASE DE LA TIENDA (OLTP) ----------
+  pg_tienda:
+    image: postgres:16
+    container_name: pg_tienda
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: tienda
+      TZ: America/Guayaquil
+    ports:
+      - "5433:5432"
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - max_replication_slots=4
+      - -c
+      - max_wal_senders=4
+      - -c
+      - timezone=America/Guayaquil
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d:ro
+      - pg_tienda_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tienda"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # ---------- ALMACÉN ANALÍTICO (OLAP) ----------
+  pg_almacen:
+    image: postgres:16
+    container_name: pg_almacen
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: almacen
+      TZ: America/Guayaquil
+    ports:
+      - "5434:5432"
+    command: ["postgres", "-c", "timezone=America/Guayaquil"]
+    volumes:
+      - ./init_almacen:/docker-entrypoint-initdb.d:ro
+      - pg_almacen_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d almacen"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # ---------- ORQUESTADOR ----------
+  airflow:
+    image: apache/airflow:3.4.0
+    container_name: airflow
+    command: standalone
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: America/Guayaquil
+      AIRFLOW__DAG_PROCESSOR__REFRESH_INTERVAL: "30"
+      AIRFLOW_CONN_TIENDA: postgresql://cargador:cargador@pg_tienda:5432/tienda
+      AIRFLOW_CONN_ALMACEN: postgresql://postgres:postgres@pg_almacen:5432/almacen
+      TZ: America/Guayaquil
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags:ro
+      - ./scripts:/opt/airflow/scripts:ro
+    depends_on:
+      pg_tienda:
+        condition: service_healthy
+      pg_almacen:
+        condition: service_healthy
+
+volumes:
+  pg_tienda_data:
+  pg_almacen_data:
