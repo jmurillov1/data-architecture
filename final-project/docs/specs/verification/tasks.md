@@ -1,10 +1,10 @@
 # Tasks · `verification`
 
-- [ ] **V-1 · Preguntas Q1 a Q5**
+- [x] **V-1 · Preguntas Q1 a Q5**
   - Listo cuando: cada una devuelve las filas esperadas y tiene una línea que la interpreta
   - Verificar: `uv run python -m checks.run --questions`
   - Archivos: `checks/questions.sql`, `checks/run.py`
-- [ ] **V-2 · Informe de controles**
+- [x] **V-2 · Informe de controles**
   - Listo cuando: imprime id, esperado, obtenido y estado, y sale con error si algo falla
   - Verificar: un control en verde y otro forzado en rojo
   - Archivos: `checks/run.py`

@@ -1,11 +1,12 @@
 """Ejecuta los controles e informa id, esperado, obtenido y estado. Sale con 1 si alguno falla.
 
-Uso, desde final-project/:  uv run python -m checks.run --layer bronze [--lake lake]
+Uso, desde final-project/:  uv run python -m checks.run [--layer bronze|silver|gold] [--questions] [--lake lake]
 """
 import argparse
 import importlib
 import re
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import duckdb
@@ -88,12 +89,37 @@ def run_layer(layer: str, lake: Path) -> bool:
     return bool(results) and all(results)
 
 
+def run_questions(lake: Path) -> bool:
+    """Imprime la respuesta de cada pregunta y comprueba que traiga las filas esperadas."""
+    con = duckdb.connect()
+    con.execute('INSTALL delta; LOAD delta')
+    gold_file = str(lake / 'gold.duckdb').replace("'", "''")  # ATTACH no admite parámetros
+    con.execute(f"ATTACH '{gold_file}' AS gold_file (READ_ONLY)")
+    delta_table(con, 'silver', lake / 'silver/collection')
+    results = []
+    for question_id, title, expected, query in BLOCK.findall((ROOT / 'checks/questions.sql').read_text('utf-8')):
+        answer = con.execute(query)
+        header = [column[0] for column in answer.description]
+        rows = [[f'{v:,}' if isinstance(v, (int, float, Decimal)) else str(v) for v in row] for row in answer.fetchall()]
+        widths = [max(len(value) for value in column) for column in zip(header, *rows)]
+        print(f'\n{question_id} · {title}')
+        for row in [header, *rows]:
+            print('  ' + '  '.join(value.ljust(width) for value, width in zip(row, widths)))
+        results.append(report(question_id, 'filas devueltas', expected, str(len(rows)), str(len(rows)) == expected))
+    print(f'\n{sum(results)} de {len(results)} preguntas respondidas')
+    return bool(results) and all(results)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument('--layer', choices=sorted(PREPARE), default='bronze')
+    parser.add_argument('--layer', choices=list(PREPARE), help='sin indicarlo, todas las capas')
+    parser.add_argument('--questions', action='store_true')
     parser.add_argument('--lake', type=Path, default=ROOT / 'lake')
     args = parser.parse_args()
-    sys.exit(0 if run_layer(args.layer, args.lake) else 1)
+    if args.questions:
+        sys.exit(0 if run_questions(args.lake) else 1)
+    passed = [run_layer(layer, args.lake) for layer in ([args.layer] if args.layer else PREPARE)]
+    sys.exit(0 if all(passed) else 1)
 
 
 if __name__ == '__main__':

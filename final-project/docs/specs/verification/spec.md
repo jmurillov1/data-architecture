@@ -8,7 +8,9 @@ Demostrar que las cifras son correctas y responder las preguntas. Cubre la pieza
 
 El usuario es un analista de planificación de un gobierno provincial (supuesto).
 
-## 2. Preguntas de negocio (`checks/questions.sql`, sobre oro)
+## 2. Preguntas de negocio (`checks/questions.sql`)
+
+Q1 a Q4 leen oro. Q5 lee plata, porque oro no guarda el nombre de cantón que reportó el SRI.
 
 | Id | Pregunta | Respuesta esperada | Regla de cálculo |
 |---|---|---|---|
@@ -62,7 +64,7 @@ uv run python -m checks.gx_suite --bad-batch    # debe fallar
 
 ## 9. Éxito
 
-- [ ] Q1 a Q5 respondidas con las filas esperadas.
+- [x] Q1 a Q5 respondidas con las filas esperadas.
 - [ ] La suite pasa con los datos reales y falla con el lote roto por las cuatro razones.
 - [ ] El recuadro cita un error registrado cuando ocurrió.
 
