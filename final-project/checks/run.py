@@ -26,7 +26,28 @@ def prepare_bronze(con: duckdb.DuckDBPyConnection, lake: Path) -> None:
         con.execute('CREATE TABLE rejected (_month INTEGER)')
 
 
-PREPARE = {'bronze': prepare_bronze}
+def delta_table(con: duckdb.DuckDBPyConnection, name: str, path: Path) -> None:
+    con.execute(f'CREATE TABLE {name} AS SELECT * FROM delta_scan(?)', [str(path)])
+
+
+def prepare_silver(con: duckdb.DuckDBPyConnection, lake: Path) -> None:
+    con.execute('INSTALL delta; LOAD delta')
+    con.execute('CREATE TABLE bronze_sri AS SELECT _month FROM delta_scan(?)', [str(lake / 'bronze/sri_collection')])
+    delta_table(con, 'silver', lake / 'silver/collection')
+
+
+def prepare_gold(con: duckdb.DuckDBPyConnection, lake: Path) -> None:
+    con.execute('INSTALL delta; LOAD delta')
+    delta_table(con, 'silver', lake / 'silver/collection')
+    for name in ('fct_tax_collection', 'dim_canton', 'dim_tax', 'dim_taxpayer', 'dim_month'):
+        delta_table(con, name, lake / 'gold' / name)
+    gold_file = str(lake / 'gold.duckdb').replace("'", "''")  # ATTACH no admite parámetros
+    con.execute(f"ATTACH '{gold_file}' AS gold_file (READ_ONLY)")
+    con.execute('CREATE TABLE source_population AS SELECT * FROM read_csv(?, header=true, all_varchar=true)',
+                [str(ROOT / 'data/backup/inec_population.csv.gz')])
+
+
+PREPARE = {'bronze': prepare_bronze, 'silver': prepare_silver, 'gold': prepare_gold}
 
 
 def report(check_id: str, title: str, expected, obtained, passed: bool) -> bool:

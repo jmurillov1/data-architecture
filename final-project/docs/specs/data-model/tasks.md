@@ -1,6 +1,6 @@
 # Tasks · `data-model`
 
-- [ ] **D-1 · Controles M1 a M9** (pide commit)
+- [x] **D-1 · Controles M1 a M9** (pide commit)
   - Listo cuando: fallan porque no hay plata ni oro
   - Verificar: `uv run python -m checks.run --layer silver` sale con error
   - Archivos: `checks/silver.sql`, `checks/gold.sql`
