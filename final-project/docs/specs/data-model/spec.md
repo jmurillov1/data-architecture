@@ -35,7 +35,7 @@ Convertir bronce en una estrella que responda las cinco preguntas con cifras que
 |---|---|---|
 | `fct_tax_collection` (partición `month`) | las de las dimensiones | `amount` |
 | `dim_canton` | `canton_sk` (cantón + año de proyección) | `canton_code`, `canton_name`, `province_code`, `province_name`, `population`, `projection_year`, `valid_from`, `valid_to`, `is_current` |
-| `dim_tax` | `tax_sk` (grupo, subgrupo, impuesto) | `tax_group`, `tax_subgroup`, `tax_name` |
+| `dim_tax` | `tax_sk` (nombre del impuesto) | `tax_group`, `tax_subgroup`, `tax_name` |
 | `dim_taxpayer` | `taxpayer_sk` (tipo, gran contribuyente, sección) | `taxpayer_type`, `large_taxpayer`, `activity_code` |
 | `dim_month` | `month_sk` | `year`, `month`, `month_name`, `quarter` |
 
@@ -95,9 +95,9 @@ uv run python -m pipeline.time_travel            # la demostración
 
 ## 8. Éxito
 
-- [ ] M1 a M9 en verde y vistos en rojo.
-- [ ] Las dos versiones de marzo muestran cifras distintas.
-- [ ] Una segunda ejecución completa no cambia conteos ni sumas.
+- [x] M1 a M9 en verde y vistos en rojo (`checks.red_cases_model`).
+- [x] Las dos versiones de marzo muestran cifras distintas.
+- [x] Una segunda ejecución completa no escribe nada.
 
 ## Fuera de alcance
 
@@ -106,4 +106,5 @@ Parroquias, jerarquía de actividades CIIU y años distintos de 2025.
 ## Abierto
 
 - Verificado el 2026-12-14: el INEC y el DPA tienen los mismos 221 códigos de cantón.
-- El soporte de `DECIMAL` y la lectura de versiones en `deltalake` 1.7.0 se prueban antes de usarlos.
+- Verificado el 2026-12-14: `deltalake` 1.7.0 guarda `DECIMAL(18,4)` y DuckDB lee versiones anteriores.
+- Límite: las dos versiones de población salen de la misma revisión del INEC y la dimensión se reconstruye entera; no detecta cambios entre revisiones.

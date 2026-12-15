@@ -19,3 +19,9 @@ Se anota cuando ocurre (skill `log-assistant-error`).
 - Por qué era falso: la expresión que separa los bloques dejaba que el título ocupara varias líneas, y el control I1 quedaba dentro del título de I2. Corrían cuatro y ninguno avisaba de que faltaba uno.
 - Cómo se detectó: la salida mostraba «0 de 4 controles» y el SQL de I1 impreso como texto.
 - Cómo se corrigió: el título no admite saltos de línea; se comprobó que se leen los bloques I1 e I2 y que ambos pueden salir en verde y en rojo.
+
+## 2026-12-14 · Clave de la dimensión de impuesto contradictoria
+- Qué afirmó o generó: la spec definía la clave de `dim_tax` como (grupo, subgrupo, impuesto) y a la vez el grupo como atributo tipo 1.
+- Por qué era falso: un atributo que forma parte de la clave no puede sobrescribirse; una reclasificación habría creado otra fila.
+- Cómo se detectó: al escribir la dimensión. Se comprobó que hay 143 nombres de impuesto y 143 combinaciones con grupo y subgrupo.
+- Cómo se corrigió: la clave es el nombre del impuesto; grupo y subgrupo son atributos tipo 1.

@@ -4,19 +4,19 @@
   - Listo cuando: fallan porque no hay plata ni oro
   - Verificar: `uv run python -m checks.run --layer silver` sale con error
   - Archivos: `checks/silver.sql`, `checks/gold.sql`
-- [ ] **D-2 · Plata y conciliación**
+- [x] **D-2 · Plata y conciliación**
   - Listo cuando: cada fila tiene `canton_code` y el monto es decimal
   - Verificar: M1 y M5 en verde; M5 en rojo al quitar el alias de Quito
   - Archivos: `pipeline/silver.py`, `seeds/canton_aliases.csv`
-- [ ] **D-3 · Dimensiones**
+- [x] **D-3 · Dimensiones**
   - Listo cuando: existen las cuatro, con población 2025 y 2026
   - Verificar: M3 y M9 en verde
   - Archivos: `pipeline/gold.py`
-- [ ] **D-4 · Hechos y `gold.duckdb`**
+- [x] **D-4 · Hechos y `gold.duckdb`**
   - Listo cuando: la estrella está en Delta y exportada
   - Verificar: M2, M4, M6 y M7 en verde
   - Archivos: `pipeline/gold.py`, `run.py`
-- [ ] **D-5 · Versión anterior**
+- [x] **D-5 · Versión anterior**
   - Listo cuando: se ven las dos versiones de marzo y se recargó el original
   - Verificar: M8 en verde
   - Archivos: `pipeline/time_travel.py`, `data/simulated/`
