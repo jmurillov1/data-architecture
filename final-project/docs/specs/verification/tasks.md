@@ -12,7 +12,7 @@
   - Listo cuando: pasa con los datos reales y falla con el lote roto por cuatro razones
   - Verificar: `uv run python -m checks.gx_suite --bad-batch`
   - Archivos: `checks/gx_suite.py`, `checks/fixtures/bad_batch.csv`, `pyproject.toml`
-- [ ] **V-4 · Recuadro del asistente**
+- [x] **V-4 · Recuadro del asistente**
   - Listo cuando: cita un error registrado cuando ocurrió, con causa y corrección
   - Verificar: coincide con `docs/notes/assistant-errors.md`
   - Archivos: `delivery/report.md`

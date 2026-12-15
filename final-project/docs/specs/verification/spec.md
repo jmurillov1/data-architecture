@@ -66,7 +66,7 @@ uv run python -m checks.gx_suite --bad-batch    # debe fallar
 
 - [x] Q1 a Q5 respondidas con las filas esperadas.
 - [ ] La suite pasa con los datos reales y falla con el lote roto por las cuatro razones.
-- [ ] El recuadro cita un error registrado cuando ocurrió.
+- [x] El recuadro cita un error registrado cuando ocurrió.
 
 ## Fuera de alcance
 

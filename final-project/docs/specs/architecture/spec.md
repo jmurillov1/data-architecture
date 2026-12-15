@@ -54,7 +54,7 @@ Antes de escribirlo se confirma la estructura de la metodología con el material
 
 ## 7. Éxito
 
-- [x] El ADR cabe en una página y tiene los ocho campos con datos de este caso.
+- [ ] El ADR cabe en una página y tiene los ocho campos con datos de este caso. (Borrador escrito; falta la validación.)
 - [x] Los dos diagramas renderizan y coinciden con el código.
 - [x] Cada supuesto tiene su consecuencia.
 - [ ] HEFESTO muestra los cuatro pasos.

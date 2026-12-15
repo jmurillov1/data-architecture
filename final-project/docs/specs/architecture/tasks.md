@@ -1,6 +1,6 @@
 # Tasks · `architecture`
 
-- [x] **A-1 · ADR y supuestos**
+- [ ] **A-1 · ADR y supuestos**
   - Listo cuando: cabe en una página, tiene los ocho campos con cifras del caso y cada supuesto dice qué rompe
   - Verificar: rúbrica de almacenamiento y de supuestos en la skill `review-delivery`
   - Archivos: `docs/adr/0001-lakehouse-delta.md`

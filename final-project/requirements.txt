@@ -1,0 +1,9 @@
+# Versiones que usa el notebook (las mismas de uv.lock). Python 3.12.
+arro3-core==0.9.1
+deltalake==1.7.0
+deprecated==3.0.1
+duckdb==2.0.1
+et-xmlfile==2.0.0
+openpyxl==3.1.5
+pyyaml==6.0.5
+wrapt==2.5.2
