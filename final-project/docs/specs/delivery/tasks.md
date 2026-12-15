@@ -1,6 +1,6 @@
 # Tasks · `delivery`
 
-- [ ] **E-1 · Notebook**
+- [x] **E-1 · Notebook**
   - Listo cuando: corre de principio a fin sin Docker
   - Verificar: D1 con `nbconvert --execute` en un clon limpio
   - Archivos: `final_project.ipynb`, `requirements.txt`
