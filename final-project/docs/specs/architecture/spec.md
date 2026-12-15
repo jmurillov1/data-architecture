@@ -28,7 +28,8 @@ Flowchart de Mermaid con los niveles de C4:
 - `context.mmd`: el analista, el sistema y las fuentes (SRI, INEC).
 - `containers.mmd`: fuentes → bronce → plata → oro → consultas, con `gold.duckdb`, controles, Postgres, Airflow y MCP.
 
-Lo opcional se marca con línea punteada. Cada caja existe en el código y cada flecha dice qué dato pasa. Se renderizan a PNG para el PDF.
+Las líneas punteadas son los controles. Postgres, Airflow y MCP se añaden al diagrama cuando existan.
+Cada caja existe en el código. Las imágenes se generan con `npx -y @mermaid-js/mermaid-cli@11.12.0 -i containers.mmd -o containers.png -s 3 -b white`.
 
 ## 4. Supuestos
 
@@ -53,9 +54,9 @@ Antes de escribirlo se confirma la estructura de la metodología con el material
 
 ## 7. Éxito
 
-- [ ] El ADR cabe en una página y tiene los ocho campos con datos de este caso.
-- [ ] Los dos diagramas renderizan y coinciden con el código.
-- [ ] Cada supuesto tiene su consecuencia.
+- [x] El ADR cabe en una página y tiene los ocho campos con datos de este caso.
+- [x] Los dos diagramas renderizan y coinciden con el código.
+- [x] Cada supuesto tiene su consecuencia.
 - [ ] HEFESTO muestra los cuatro pasos.
 
 ## Fuera de alcance
