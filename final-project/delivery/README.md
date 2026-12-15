@@ -1,0 +1,16 @@
+# Informe
+
+`./build.sh` genera `murillo_jordan_proyecto_final.docx` y `preview.pdf` (solo para contar páginas). El PDF de entrega se exporta desde Word.
+
+## Capturas
+
+Guardar en `screenshots/` con estos nombres y volver a ejecutar `./build.sh`. Los comandos se ejecutan desde `final-project/`; para `load.png`, borrar antes la carpeta `lake/`.
+
+| Archivo | Qué capturar |
+|---|---|
+| `load.png` | el final de `uv run python -m pipeline.run` ejecutado dos veces seguidas |
+| `checks.png` | `uv run python -m checks.run` |
+| `red.png` | `uv run python -m checks.red_cases_model` |
+| `time_travel.png` | `uv run python -m pipeline.time_travel` |
+
+Las mismas salidas aparecen en el notebook, así que también se pueden capturar desde Colab.

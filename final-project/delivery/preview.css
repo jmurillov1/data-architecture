@@ -1,0 +1,10 @@
+body { font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 1.35; max-width: none; margin: 0; padding: 0; }
+header { display: none; }
+h1 { font-size: 24px; } h2 { font-size: 17px; margin-top: 0; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0; }
+td, th { border: 1px solid #bbb; padding: 3px 6px; vertical-align: top; }
+img { display: block; margin: 6px auto; }
+figure { margin: 0; }
+blockquote { border: 2px dashed #b00; margin: 6px 0; padding: 4px 10px; color: #b00; }
+.box { border: 2px solid #333; padding: 2px 12px; }
+.cover { text-align: center; margin: 40px 0 10px; }

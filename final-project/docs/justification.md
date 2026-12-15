@@ -1,6 +1,6 @@
 # Sustento del proyecto
 
-Fecha: 2026-12-14. Estado: specs, planes y tareas aprobados. Construidos bronce, plata, oro, las preguntas, el ADR y los diagramas; faltan el recuadro del asistente, los demás opcionales y la entrega.
+Fecha: 2026-12-14. Estado: specs, planes y tareas aprobados. Construidos bronce, plata, oro, las preguntas, el ADR y los diagramas; con el notebook y el borrador del informe; faltan las capturas, la validación, la revisión de seguridad y los demás opcionales.
 
 ## Qué se logra
 
