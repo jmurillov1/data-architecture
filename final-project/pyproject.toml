@@ -1,0 +1,14 @@
+[project]
+name = "proyecto-final"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "duckdb==2.0.1",
+    "deltalake==1.7.0",
+    "pandas==3.1.2",
+    "openpyxl==3.1.5",
+    "pyyaml",
+]
+
+[dependency-groups]
+dev = ["ipykernel==7.4.0", "nbconvert==7.18.0"]

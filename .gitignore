@@ -27,3 +27,16 @@ SALIDAS_estudiantes.md
 practica_D_sesion4.ipynb
 practica_sesion5_pistaA.ipynb
 practica_s6_pistaA_colab.ipynb
+
+# Proyecto final: el enunciado no se publica; las skills propias sí
+final-project/Proyecto final*.pdf
+!final-project/.claude/
+final-project/.claude/*
+!final-project/.claude/skills/
+# Skills del curso (material del docente): no se publican
+final-project/.claude/skills/agregar-una-tabla/
+final-project/.claude/skills/diagnosticar-una-corrida/
+final-project/.claude/skills/escribir-un-contrato/
+final-project/.claude/skills/modelar-en-gold/
+final-project/.claude/skills/revisar-un-cambio/
+final-project/.claude/skills/tests-dbt/

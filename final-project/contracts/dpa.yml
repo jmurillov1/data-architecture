@@ -1,0 +1,8 @@
+# Clasificador Geográfico Estadístico del INEC, hoja CANTONES. Carga completa.
+source: dpa
+format: {sheet: CANTONES}
+columns:
+  - {name: DPA_PROVIN, type: text, required: true, pattern: "[0-9]{2}"}
+  - {name: DPA_DESPRO, type: text, required: true}
+  - {name: DPA_CANTON, type: text, required: true, pattern: "[0-9]{4}", unique: true}
+  - {name: DPA_DESCAN, type: text, required: true}

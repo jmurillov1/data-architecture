@@ -1,0 +1,22 @@
+# Tasks · `ingestion`
+
+- [x] **I-1 · Respaldo de las fuentes**
+  - Listo cuando: están los tres archivos y su README con institución, licencia, URL, fecha y SHA-256
+  - Verificar: el hash de cada archivo coincide con el README
+  - Archivos: `data/backup/`, `.gitignore`
+- [x] **I-2 · Fichas de fuente**
+  - Listo cuando: cada campo tiene marca y evidencia, y hay al menos un supuesto que una foto no verifica
+  - Verificar: skill `source-assessment`
+  - Archivos: `docs/source-sheets/sri.md`, `dpa.md`, `population.md`
+- [x] **I-3 · Contratos y controles I1 a I5** (pide commit)
+  - Listo cuando: los controles existen y fallan porque no hay bronce
+  - Verificar: `uv run python -m checks.run --layer bronze` sale con error
+  - Archivos: `contracts/*.yml`, `checks/bronze.sql`, `checks/run.py`, `checks/fixtures/`
+- [ ] **I-4 · Lectura desde archivo y validación del contrato**
+  - Listo cuando: `read_month` devuelve texto y separa las filas que incumplen
+  - Verificar: los dos lotes rotos se rechazan por su motivo
+  - Archivos: `pipeline/config.py`, `sources.py`, `contracts.py`
+- [ ] **I-5 · Bronce y repetición sin cambios**
+  - Listo cuando: carga los 12 meses y las tablas de referencia; la segunda ejecución no crea versiones
+  - Verificar: I1 a I5 en verde; un mes en menos de 2 minutos
+  - Archivos: `pipeline/bronze.py`, `run.py`

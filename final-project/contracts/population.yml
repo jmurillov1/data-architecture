@@ -1,0 +1,15 @@
+# Proyecciones de población del INEC, extracto de la hoja 3.1. Carga completa.
+# Las filas sin canton_code (total nacional y pie de hoja) se guardan en bronce y no se validan.
+source: population
+format: {delimiter: ",", encoding: utf-8}
+skip_validation_when_empty: canton_code
+columns:
+  - {name: province_code, type: text, required: true, pattern: "[0-9]{2}"}
+  - {name: province_name, type: text, required: true}
+  - {name: canton_code, type: text, required: true, pattern: "[0-9]{4}"}
+  - {name: canton_name, type: text, required: true}
+  - {name: age, type: text, required: true}
+  - {name: total_2025, type: integer, required: true, min: 0}
+  - {name: total_2026, type: integer, required: true, min: 0}
+# El extracto trae además total_2010 a total_2035; solo se validan los años que se usan.
+allow_extra_columns: true
