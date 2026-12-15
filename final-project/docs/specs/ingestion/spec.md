@@ -99,9 +99,9 @@ I6 solo corre cuando hay Postgres.
 
 ## 10. Éxito
 
-- [ ] I1 a I5 en verde y vistos en rojo.
-- [ ] Un mes carga en menos de 2 minutos.
-- [ ] Las tres fichas tienen marca y evidencia en cada campo.
+- [x] I1 a I5 en verde y vistos en rojo (`checks.red_cases`).
+- [x] Un mes carga en menos de 2 minutos (cerca de 1 s).
+- [x] Las tres fichas tienen marca y evidencia en cada campo.
 
 ## Fuera de alcance
 
@@ -109,5 +109,5 @@ Descarga automática programada de las fuentes y años distintos de 2025.
 
 ## Abierto
 
-- URL oficial del CSV del SRI y del clasificador DPA: por verificar antes de escribir `data/backup/README.md`.
-- La sintaxis de `predicate` en `write_deltalake` (deltalake 1.7.0) se prueba antes de usarla.
+- Verificado el 2026-12-14: URL oficiales en `data/backup/README.md`.
+- Verificado el 2026-12-14: `predicate` reemplaza solo el mes. Una fila sin un `MES` admitido detiene la carga, porque no se puede asignar a ningún mes; un mes con todas sus filas inválidas, también.

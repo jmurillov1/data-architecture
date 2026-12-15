@@ -1,6 +1,6 @@
 # Sustento del proyecto
 
-Fecha: 2026-12-14. Estado: specs, planes y tareas aprobados. **El pipeline todavía no está construido.**
+Fecha: 2026-12-14. Estado: specs, planes y tareas aprobados. Construido hasta bronce; faltan plata, oro y lo posterior.
 
 ## Qué se logra
 

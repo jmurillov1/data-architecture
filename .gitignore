@@ -40,3 +40,6 @@ final-project/.claude/skills/escribir-un-contrato/
 final-project/.claude/skills/modelar-en-gold/
 final-project/.claude/skills/revisar-un-cambio/
 final-project/.claude/skills/tests-dbt/
+
+# Proyecto final: el lago se genera al ejecutar
+final-project/lake/
