@@ -15,6 +15,8 @@ Jordan Murillo · diciembre de 2026
 
 **Elección:** lakehouse (Delta), no warehouse.
 
+**Entorno:** computadora propia, con Python y DuckDB (sin Docker ni nube).
+
 Repositorio: <https://github.com/jmurillov1/data-architecture/tree/main/final-project>
 
 Notebook: <https://colab.research.google.com/github/jmurillov1/data-architecture/blob/main/final-project/final_project.ipynb>
@@ -35,7 +37,7 @@ El resultado debe responder cinco preguntas:
 4. En Azuay y Cañar, ¿cuánto recaudan las sociedades frente a las personas naturales?
 5. ¿Cuánto dinero no se puede ubicar en un cantón, y por qué?
 
-**Requisito no funcional.** Cada mes debe estar en la capa oro a más tardar el día 20 del mes siguiente, a las 08:00, y cargar un mes (51 000 a 64 000 filas) debe tardar menos de 2 minutos. La carga completa desde cero tardó 9,9 s en el equipo de desarrollo, dentro de ese límite. El plazo del día 20 depende de cuándo publique el SRI y no se ha podido comprobar.
+**Requisito no funcional.** Cada mes debe estar en la capa oro a más tardar el día 20 del mes siguiente, a las 08:00, y cargar un mes (51 000 a 64 000 filas) debe tardar menos de 2 minutos. La carga completa desde cero tardó 9,9 s en mi computadora, dentro de ese límite. El plazo del día 20 depende de cuándo publique el SRI y no se ha podido comprobar.
 
 {{pagebreak}}
 

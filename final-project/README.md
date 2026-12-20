@@ -6,6 +6,8 @@ Lakehouse Delta (bronce, plata y oro) que concilia la recaudación del SRI con l
 
 ## Ejecutar
 
+El proyecto se construyó y se ejecutó en computadora propia, una de las dos opciones que admite el enunciado. El enlace de Colab es una alternativa para ejecutarlo sin instalar nada.
+
 Python 3.12 y [uv](https://docs.astral.sh/uv/). No necesita Docker.
 
 ```bash
