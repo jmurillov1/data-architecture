@@ -15,9 +15,9 @@ Jordan Murillo · diciembre de 2026
 
 **Elección:** lakehouse (Delta), no warehouse.
 
-Repositorio: <https://github.com/jmurillov1/data-architecture/tree/proyecto-final/final-project>
+Repositorio: <https://github.com/jmurillov1/data-architecture/tree/main/final-project>
 
-Notebook: <https://colab.research.google.com/github/jmurillov1/data-architecture/blob/proyecto-final/final-project/final_project.ipynb>
+Notebook: <https://colab.research.google.com/github/jmurillov1/data-architecture/blob/main/final-project/final_project.ipynb>
 
 :::
 
