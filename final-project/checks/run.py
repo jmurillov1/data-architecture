@@ -1,6 +1,6 @@
 """Ejecuta los controles e informa id, esperado, obtenido y estado. Sale con 1 si alguno falla.
 
-Uso, desde final-project/:  uv run python -m checks.run [--layer bronze|silver|gold] [--questions] [--lake lake]
+Uso, desde final-project/:  uv run python -m checks.run [--layer bronze|silver|gold|ai] [--questions] [--lake lake]
 """
 import argparse
 import importlib
@@ -48,7 +48,13 @@ def prepare_gold(con: duckdb.DuckDBPyConnection, lake: Path) -> None:
                 [str(ROOT / 'data/backup/inec_population.csv.gz')])
 
 
-PREPARE = {'bronze': prepare_bronze, 'silver': prepare_silver, 'gold': prepare_gold}
+def prepare_ai(con: duckdb.DuckDBPyConnection, lake: Path) -> None:
+    con.execute('INSTALL delta; LOAD delta')
+    for name in ('ai_fragments', 'fct_tax_collection', 'dim_canton', 'dim_tax'):
+        delta_table(con, name, lake / 'gold' / name)
+
+
+PREPARE = {'bronze': prepare_bronze, 'silver': prepare_silver, 'gold': prepare_gold, 'ai': prepare_ai}
 
 
 def report(check_id: str, title: str, expected, obtained, passed: bool) -> bool:
