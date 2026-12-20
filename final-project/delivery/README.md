@@ -15,3 +15,5 @@ Guardar en `screenshots/` con estos nombres y volver a ejecutar `./build.sh`. Lo
 | `time_travel.png` | `uv run python -m pipeline.time_travel` |
 
 Las mismas salidas aparecen en el notebook, así que también se pueden capturar desde Colab.
+
+Las imágenes actuales se generaron el 2026-12-20 a partir de las salidas reales del notebook ejecutado en un clon limpio; las líneas recortadas quedan indicadas u omitidas (valores esperado/obtenido y avisos de cada caso provocado).

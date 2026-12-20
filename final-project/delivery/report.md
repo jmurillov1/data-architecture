@@ -37,7 +37,11 @@ Un analista de planificación de un gobierno provincial necesita comparar la rec
 
 ![](../docs/diagrams/context.png){width=16cm}
 
+*Contexto: quién usa el resultado y de qué fuentes llegan los datos.*
+
 ![](../docs/diagrams/containers.png){width=10cm}
+
+*Contenedores: el flujo de cada fuente por bronce, plata y oro hasta el consumo.*
 
 {{pagebreak}}
 
@@ -119,7 +123,7 @@ Marcas: **[C]** verificado con consulta, **[S]** supuesto. Ningún campo se veri
 
 {{pagebreak}}
 
-## 5. Decisión de almacenamiento (ADR, borrador)
+## 5. Decisión de almacenamiento (ADR)
 
 **Contexto.** 696 289 filas del SRI (100 MB), una entrega por mes, dos fuentes del INEC y un consumidor principal. El SRI publica un archivo por año que puede volver a publicar.
 

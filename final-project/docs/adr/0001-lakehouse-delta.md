@@ -1,6 +1,6 @@
 # ADR 0001 · Lakehouse con Delta para la recaudación por cantón
 
-Estado: **borrador**, pendiente de tu validación · 2026-12-14
+Estado: **aprobado** el 2026-12-20 · redactado el 2026-12-14
 
 **Contexto.** 696 289 filas del SRI (100 MB en CSV), una entrega por mes, dos fuentes del INEC y un consumidor principal: un analista de planificación provincial. El SRI publica un archivo por año que puede volver a publicar.
 
