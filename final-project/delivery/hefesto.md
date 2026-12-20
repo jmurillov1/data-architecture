@@ -1,6 +1,6 @@
 ## Anexo · Metodología HEFESTO
 
-Los cuatro pasos sobre el caso. Se documentaron después de construir el lakehouse: ordenan las decisiones tomadas, no son anteriores al código.
+Los cuatro pasos sobre el caso. Se documentaron después de construir el lakehouse, así que describen decisiones ya tomadas.
 
 ### Paso 1 · Análisis de requerimientos
 

@@ -15,7 +15,8 @@ missing = []
 def capture(match: re.Match) -> str:
     name, caption = match.group(1), match.group(2)
     if Path(f'screenshots/{name}.png').exists():
-        return f'![](screenshots/{name}.png){{width=15cm}}\n\n*{caption}*'
+        width = 13 if name in ('checks', 'red') else 15  # las de verificación, más angostas para no partir la página
+        return f'![](screenshots/{name}.png){{width={width}cm}}\n\n*{caption}*'
     missing.append(name)
     return f'> **CAPTURA PENDIENTE** (`screenshots/{name}.png`)\n\n*{caption}*'
 

@@ -21,7 +21,11 @@ Notebook: <https://colab.research.google.com/github/jmurillov1/data-architecture
 
 ## 1. Caso y preguntas
 
-Un analista de planificación de un gobierno provincial necesita comparar la recaudación de impuestos de 2025 entre cantones, ajustada por población, y confiar en que las cifras son correctas. Fuentes: la recaudación que publica el SRI, el clasificador geográfico (DPA) del INEC y sus proyecciones de población. El SRI trae el cantón **solo por nombre**, así que hay que conciliarlo.
+Un analista de planificación de un gobierno provincial (usuario supuesto) necesita comparar la recaudación de impuestos de 2025 entre cantones, ajustada por población, y saber que las cifras son correctas. Hoy tendría un archivo del SRI de 696 289 filas, con nombres de cantón que no siempre coinciden con la codificación oficial y sin población para comparar.
+
+Por eso se usan tres fuentes: la recaudación que publica el SRI, el clasificador geográfico (DPA) del INEC, que da el código oficial de cada cantón, y las proyecciones de población del INEC, que permiten calcular el valor por habitante. El SRI trae el cantón solo por nombre, así que hay que conciliarlo con el DPA antes de unir la población.
+
+El resultado debe responder cinco preguntas:
 
 1. ¿Cuáles son los 10 cantones con mayor recaudación per cápita?
 2. ¿Qué parte de la recaudación de cada provincia aportan los grandes contribuyentes?
@@ -29,7 +33,7 @@ Un analista de planificación de un gobierno provincial necesita comparar la rec
 4. En Azuay y Cañar, ¿cuánto recaudan las sociedades frente a las personas naturales?
 5. ¿Cuánto dinero no se puede ubicar en un cantón, y por qué?
 
-**Requisito no funcional.** El mes M está en oro el día 20 del mes M+1 a las 08:00, y cargar un mes (51 000 a 64 000 filas) tarda menos de 2 minutos. La carga completa desde cero tardó 9,9 s en el equipo de desarrollo.
+**Requisito no funcional.** El mes M debe estar en oro el día 20 del mes M+1 a las 08:00, y cargar un mes (51 000 a 64 000 filas) debe tardar menos de 2 minutos. La carga completa desde cero tardó 9,9 s en el equipo de desarrollo, dentro de ese límite. El plazo del día 20 depende de cuándo publique el SRI y no se ha podido comprobar.
 
 {{pagebreak}}
 
@@ -42,6 +46,8 @@ Un analista de planificación de un gobierno provincial necesita comparar la rec
 ![](../docs/diagrams/containers.png){width=10cm}
 
 *Contenedores: el flujo de cada fuente por bronce, plata y oro hasta el consumo.*
+
+El pipeline lee una copia de las fuentes guardada en el repositorio, para que cualquiera pueda repetir los resultados. Bronce valida cada archivo contra su contrato, plata asigna el código de cantón y oro arma la estrella. Las preguntas 1 a 4 se consultan sobre oro y la 5 sobre plata, que conserva el nombre de cantón que reportó el SRI.
 
 {{pagebreak}}
 
@@ -85,7 +91,7 @@ Marcas: **[C]** verificado con consulta, **[S]** supuesto. Ningún campo se veri
 
 **Calidad observada.**
 
-Sin nulos. `BOLÍVAR` y `OLMEDO` existen en dos provincias (D2): el nombre solo no identifica un cantón.
+Sin nulos. `BOLÍVAR` y `OLMEDO` existen en dos provincias: el nombre solo no identifica un cantón.
 
 | Supuesto | Qué se rompe si es falso |
 |:---|:---|
@@ -95,7 +101,7 @@ Sin nulos. `BOLÍVAR` y `OLMEDO` existen en dos provincias (D2): el nombre solo 
 
 {{pagebreak}}
 
-## 4. Ficha de fuente · Proyecciones de población del INEC (Rev. 2024)
+## 4 (continuación). Ficha de fuente · Proyecciones de población del INEC (Rev. 2024)
 
 Marcas: **[C]** verificado con consulta, **[S]** supuesto. Ningún campo se verificó con el responsable.
 
@@ -111,9 +117,9 @@ Marcas: **[C]** verificado con consulta, **[S]** supuesto. Ningún campo se veri
 
 **Calidad observada.**
 
-- La fila `Total` es igual a la suma de las edades en los 221 cantones (P4). Sumar ambas duplica la población.
-- Los códigos coinciden con los del DPA 2022 (P5).
-- Las filas sin código de cantón se descartan: un total nacional y pie de hoja (P2).
+- La fila `Total` es igual a la suma de las edades en los 221 cantones. Sumar ambas duplica la población.
+- Los códigos coinciden con los del DPA 2022.
+- Las filas sin código de cantón se descartan: un total nacional y pie de hoja.
 
 | Supuesto | Qué se rompe si es falso |
 |:---|:---|
@@ -125,7 +131,7 @@ Marcas: **[C]** verificado con consulta, **[S]** supuesto. Ningún campo se veri
 
 ## 5. Decisión de almacenamiento (ADR)
 
-**Contexto.** 696 289 filas del SRI (100 MB), una entrega por mes, dos fuentes del INEC y un consumidor principal. El SRI publica un archivo por año que puede volver a publicar.
+**Contexto.** 696 289 filas del SRI (100 MB), una entrega por mes, dos fuentes del INEC y un consumidor principal. El SRI publica un archivo por año que puede volver a publicar. Con este volumen, tanto un warehouse como un lakehouse bastan en rendimiento, así que la elección depende de si hace falta conservar versiones.
 
 **Decisión.** Lakehouse en Delta: bronce, plata y oro, con una copia de oro en `gold.duckdb` para consultar.
 
@@ -145,7 +151,7 @@ Marcas: **[C]** verificado con consulta, **[S]** supuesto. Ningún campo se veri
 
 ## 6. Ingesta y modelo
 
-**Modo de carga.** El SRI es incremental por mes: cada carga reemplaza la partición completa. DPA y población son carga completa. Cada fila se valida contra un contrato (`contracts/*.yml`): columnas de más detienen el mes; una fila inválida va a rechazadas con su motivo. Cada capa guarda una huella de sus entradas y, si no cambió, no escribe.
+**Modo de carga.** El SRI es incremental por mes: cada carga reemplaza la partición completa, de modo que una corrección entra sin duplicar filas ni tocar los otros meses. DPA y población son carga completa, porque son pequeños y cambian poco. Cada fila se valida contra un contrato (`contracts/*.yml`): columnas de más detienen el mes; una fila inválida va a rechazadas con su motivo. Cada capa guarda una huella de sus entradas y, si no cambió, no escribe.
 
 | Capa | Regla |
 |:--|:---------|
@@ -153,7 +159,7 @@ Marcas: **[C]** verificado con consulta, **[S]** supuesto. Ningún campo se veri
 | Plata | solo lee bronce: tipos correctos y código de cantón |
 | Oro | solo lee plata y la referencia validada: estrella |
 
-**Ejecutar dos veces no cambia nada.**
+La prueba de que no se duplica es ejecutar la carga dos veces:
 
 {{capture:load|La primera ejecución escribe los meses y la segunda no escribe nada: la carga es idempotente.}}
 
@@ -161,7 +167,7 @@ Marcas: **[C]** verificado con consulta, **[S]** supuesto. Ningún campo se veri
 
 **Conciliación del cantón.** Por nombre normalizado contra el DPA, más 6 equivalencias (`seeds/canton_aliases.csv`). La provincia sale del DPA; la que reporta el SRI solo desempata `BOLÍVAR` y `OLMEDO`. Lo que no se puede ubicar queda como `Sin ubicar`.
 
-**Grano.** Una fila por mes, cantón, impuesto, tipo de contribuyente, gran contribuyente y sección CIIU, con el valor recaudado.
+**Grano.** Una fila por mes, cantón, impuesto, tipo de contribuyente, gran contribuyente y sección CIIU, con el valor recaudado. Es el detalle más fino que permiten responder las preguntas sin bajar a la provincia que reporta el SRI. La población es tipo 2 porque el per cápita de un año debe usar la población de ese año; los nombres son tipo 1 porque un cambio de escritura no altera ninguna cifra.
 
 | Tabla | Filas | Atributos | Historia (SCD) |
 |:----|:--|:------|:-----|
@@ -178,7 +184,7 @@ Marcas: **[C]** verificado con consulta, **[S]** supuesto. Ningún campo se veri
 
 ## 7. Verificación
 
-Los controles se confirmaron en git **antes** del código: bronce en `c274b1c` (código en `5cdb062`) y plata y oro en `2d5875e` (código en `7e01753`).
+Cada control compara un valor esperado con el obtenido. Se confirmaron en git antes del código que verifican, para que no se ajustaran a sus resultados: bronce en `c274b1c` (código en `5cdb062`), plata y oro en `2d5875e` (código en `7e01753`) y fragmentos en `9f24f54` (código en `bfb19f8`).
 
 | Id | Control | Esperado | Obtenido |
 |:-|:---------|:--|:--|
@@ -198,15 +204,15 @@ Los controles se confirmaron en git **antes** del código: bronce en `c274b1c` (
 
 {{capture:checks|Los 17 controles pasan sobre los datos construidos.}}
 
-{{capture:red|Al provocar el error que vigila cada control, sale en rojo: los controles pueden fallar.}}
+{{capture:red|Al provocar a propósito el error que vigilan, los controles de plata y oro salen en rojo: pueden fallar.}}
 
 | Pregunta | Respuesta |
 |:-|:-----------|
-| Per cápita | El Pangui 30 167 USD y Yantzaza 16 006; Quito 3 546. En los dos primeros la minería aporta más del 90 %: mide dónde se registra la recaudación |
-| Grandes contribuyentes | Zamora Chinchipe 94,1 %, Guayas 60,7 %, Pichincha 50,6 %, Azuay 44,0 %; 0,0 % en nueve provincias |
-| IVA y Renta | IVA entre 764,5 y 1 107,6 millones por mes; la Renta llega a 1 026,5 en abril y supera al IVA |
-| Sociedades y personas | las sociedades recaudan más en los 22 cantones; Cuenca, 828,1 frente a 72,8 millones |
-| Sin ubicar | cerca del 0,01 %, casi todo `NO TIENE` |
+| Per cápita | El Pangui 30 167 USD y Yantzaza 16 006; Quito 3 546. En los dos primeros la minería aporta más del 90 %, así que la cifra refleja dónde se registra la recaudación y no lo que paga cada habitante |
+| Grandes contribuyentes | Zamora Chinchipe 94,1 %, Guayas 60,7 %, Pichincha 50,6 %, Azuay 44,0 %; 0,0 % en nueve provincias. Zamora depende de muy pocos contribuyentes, un riesgo para planificar |
+| IVA y Renta | IVA entre 764,5 y 1 107,6 millones por mes; la Renta llega a 1 026,5 en abril y supera al IVA, probablemente por el plazo de la declaración anual (no verificado) |
+| Sociedades y personas | las sociedades recaudan más en los 22 cantones; Cuenca, 828,1 frente a 72,8 millones; en Chordeleg la diferencia es mucho menor, 682 frente a 516 mil |
+| Sin ubicar | cerca del 0,01 %, casi todo `NO TIENE`, así que la conciliación no altera las comparaciones |
 
 ::: {.box}
 
@@ -217,6 +223,8 @@ Los controles se confirmaron en git **antes** del código: bronce en `c274b1c` (
 {{pagebreak}}
 
 ## 8. Supuestos y opcionales
+
+Estos son los supuestos que no se pudieron verificar y lo que dejaría de ser cierto si fallan.
 
 | Supuesto | Qué se rompe si es falso |
 |:-----|:-----|
