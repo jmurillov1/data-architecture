@@ -33,8 +33,8 @@ flowchart TB
     bronze -- "Modelo [Python + DuckDB]: tipa y concilia" --> silver
     silver -- "Modelo: suma al grano" --> gold
     gold -- "exporta las tablas vigentes" --> file
-    file -- "Q1 a Q4" --> queries
-    silver -- "Q5: sin ubicar" --> queries
+    file -- "preguntas 1 a 4" --> queries
+    silver -- "pregunta 5: sin ubicar" --> queries
     queries -- "respuestas" --> analyst
     gold -- "plantilla, sin modelo" --> fragments
 

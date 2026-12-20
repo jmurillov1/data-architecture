@@ -58,7 +58,7 @@ PREPARE = {'bronze': prepare_bronze, 'silver': prepare_silver, 'gold': prepare_g
 
 
 def report(check_id: str, title: str, expected, obtained, passed: bool) -> bool:
-    print(f"{'OK   ' if passed else 'FALLA'} {check_id}  {title}\n      esperado: {expected}  obtenido: {obtained}")
+    print(f"{'OK   ' if passed else 'FALLA'} {title}\n      esperado: {expected}  obtenido: {obtained}")
     return passed
 
 

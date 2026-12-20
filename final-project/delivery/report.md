@@ -33,7 +33,7 @@ El resultado debe responder cinco preguntas:
 4. En Azuay y Cañar, ¿cuánto recaudan las sociedades frente a las personas naturales?
 5. ¿Cuánto dinero no se puede ubicar en un cantón, y por qué?
 
-**Requisito no funcional.** El mes M debe estar en oro el día 20 del mes M+1 a las 08:00, y cargar un mes (51 000 a 64 000 filas) debe tardar menos de 2 minutos. La carga completa desde cero tardó 9,9 s en el equipo de desarrollo, dentro de ese límite. El plazo del día 20 depende de cuándo publique el SRI y no se ha podido comprobar.
+**Requisito no funcional.** Cada mes debe estar en la capa oro a más tardar el día 20 del mes siguiente, a las 08:00, y cargar un mes (51 000 a 64 000 filas) debe tardar menos de 2 minutos. La carga completa desde cero tardó 9,9 s en el equipo de desarrollo, dentro de ese límite. El plazo del día 20 depende de cuándo publique el SRI y no se ha podido comprobar.
 
 {{pagebreak}}
 
@@ -70,7 +70,7 @@ Cada campo lleva su marca: verificado con consulta o supuesto. Ninguno está ver
 | Supuesto | Qué se rompe si es falso |
 |:---|:---|
 | El SRI corrige meses publicados | el historial de Delta pierde su motivo |
-| El mes M se publica antes del día 20 de M+1 (una sola observación) | no se cumple el requisito de frescura |
+| Cada mes se publica antes del día 20 del mes siguiente (una sola observación) | no se cumple el requisito de frescura |
 | `CANTON` es el lugar de recaudación, no el de la actividad | el per cápita premia a cantones con sedes de empresas |
 
 **Lo que una sola descarga no puede verificar.** Que el SRI corrija meses ya publicados. Para comprobarlo habría que comparar dos publicaciones del mismo año, y de él depende la elección del lakehouse.
@@ -186,23 +186,23 @@ La prueba de que no se duplica es ejecutar la carga dos veces:
 
 ## 7. Verificación
 
-Cada control compara un valor esperado con el obtenido. Se confirmaron en git antes del código que verifican, para que no se ajustaran a sus resultados: bronce en `c274b1c` (código en `5cdb062`), plata y oro en `2d5875e` (código en `7e01753`) y fragmentos en `9f24f54` (código en `bfb19f8`).
+Cada control compara un valor esperado con el obtenido. Se confirmaron en git antes del código que verifican, para que no se ajustaran a sus resultados; el orden se puede revisar en el historial del repositorio y en el notebook.
 
-| Id | Control | Esperado | Obtenido |
+| Control | Esperado | Obtenido |
 |:-|:---------|:--|:--|
-| I1 | por mes, recibidas = aceptadas + rechazadas | 0 meses distintos | 0 |
-| I2 | bronce tiene todas las filas | 696 289 | 696 289 |
-| I3-I5 | recarga sin cambios, fila mala rechazada, columna extra detiene | cumple | cumple |
-| M1 | plata = bronce, mes por mes | 0 | 0 |
-| M2 | oro = plata = fuente | 21 500 870 934,42 | 21 500 870 934,42 |
-| M3 | una versión vigente por cantón | 0 | 0 |
-| M4 | grano sin duplicados | 0 | 0 |
-| M5 | dinero sin ubicar ≤ 0,5 % | sí | sí |
-| M6 | todo hecho tiene sus dimensiones | 0 | 0 |
-| M7 | `gold.duckdb` = Delta | 0 | 0 |
-| M8 | una corrección de marzo solo cambia marzo | marzo | marzo |
-| M9 | población = suma de edades | 0 | 0 |
-| A1-A3 | fragmentos para IA: uno por cantón, cifras iguales a oro, con fuente y clasificación | 0 | 0 |
+| por mes, recibidas = aceptadas + rechazadas | 0 meses distintos | 0 |
+| bronce tiene todas las filas | 696 289 | 696 289 |
+| recarga sin cambios, fila mala rechazada, columna extra detiene | cumple | cumple |
+| plata = bronce, mes por mes | 0 | 0 |
+| oro = plata = fuente | 21 500 870 934,42 | 21 500 870 934,42 |
+| una versión vigente por cantón | 0 | 0 |
+| grano sin duplicados | 0 | 0 |
+| dinero sin ubicar ≤ 0,5 % | sí | sí |
+| todo hecho tiene sus dimensiones | 0 | 0 |
+| `gold.duckdb` = Delta | 0 | 0 |
+| una corrección de marzo solo cambia marzo | marzo | marzo |
+| población = suma de edades | 0 | 0 |
+| fragmentos para IA: uno por cantón, cifras iguales a oro, con fuente y clasificación | 0 | 0 |
 
 {{capture:checks|Los 17 controles pasan sobre los datos construidos.}}
 
@@ -222,7 +222,7 @@ Cada control compara un valor esperado con el obtenido. Se confirmaron en git an
 
 ::: {.box}
 
-**Lo que el asistente generó y era falso.** El diseño inicial cruzaba cada cantón por nombre **dentro de la misma provincia** que reporta el SRI. **Se detectó** perfilando antes de programar: quedaba sin ubicar el 47,456 % del dinero, porque la provincia no siempre corresponde al cantón y 8 nombres difieren del DPA. **Se corrigió** cruzando por nombre, tomando la provincia del DPA y añadiendo equivalencias. El control M5 lo vigila: sin el alias de `QUITO` sale en rojo.
+**Lo que el asistente generó y era falso.** El diseño inicial cruzaba cada cantón por nombre **dentro de la misma provincia** que reporta el SRI. **Se detectó** perfilando antes de programar: quedaba sin ubicar el 47,456 % del dinero, porque la provincia no siempre corresponde al cantón y 8 nombres difieren del DPA. **Se corrigió** cruzando por nombre, tomando la provincia del DPA y añadiendo equivalencias. Un control exige que lo no ubicado no pase del 0,5 %: sin el alias de `QUITO` sale en rojo.
 
 :::
 
@@ -258,7 +258,7 @@ La suite (15 expectativas, escrita después de construir plata) pasa sobre las 6
 
 `ai_fragments` tiene un texto por cantón (221) con fuente, fecha y clasificación, armado desde oro con una plantilla, sin modelo de lenguaje.
 
-{{capture:fragments|Cada fragmento es trazable a su fuente; los controles A1 a A3 comprueban que sus cifras coinciden con oro.}}
+{{capture:fragments|Cada fragmento es trazable a su fuente; tres controles comprueban que sus cifras coinciden con oro.}}
 
 **Opcional: metodología HEFESTO.** Los cuatro pasos completos están en el anexo.
 
