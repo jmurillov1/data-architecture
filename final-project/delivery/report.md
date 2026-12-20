@@ -189,7 +189,7 @@ La prueba de que no se duplica es ejecutar la carga dos veces:
 Cada control compara un valor esperado con el obtenido. Se confirmaron en git antes del código que verifican, para que no se ajustaran a sus resultados; el orden se puede revisar en el historial del repositorio y en el notebook.
 
 | Control | Esperado | Obtenido |
-|:-|:---------|:--|:--|
+|:------------|:---|:---|
 | por mes, recibidas = aceptadas + rechazadas | 0 meses distintos | 0 |
 | bronce tiene todas las filas | 696 289 | 696 289 |
 | recarga sin cambios, fila mala rechazada, columna extra detiene | cumple | cumple |
