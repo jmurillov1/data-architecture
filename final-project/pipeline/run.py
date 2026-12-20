@@ -7,7 +7,7 @@ import argparse
 import time
 from pathlib import Path
 
-from pipeline import bronze, gold, silver, sources
+from pipeline import ai_fragments, bronze, gold, silver, sources
 from pipeline.config import LAKE
 
 LAYERS = ('bronze', 'silver', 'gold')
@@ -51,6 +51,8 @@ def run_gold(months: list[int], lake: Path) -> None:
     if changed or missing:
         gold.export(lake)
     line('gold.duckdb', changed or missing, started)
+    started = time.perf_counter()
+    line('gold ai_fragments', ai_fragments.build(lake), started)
 
 
 def main() -> None:

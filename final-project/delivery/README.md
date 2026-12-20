@@ -10,6 +10,8 @@ Guardar en `screenshots/` con estos nombres y volver a ejecutar `./build.sh`. Lo
 |---|---|
 | `load.png` | el final de `uv run python -m pipeline.run` ejecutado dos veces seguidas |
 | `layers.png` | `uv run python -m pipeline.show_layers` |
+| `gx.png` | `uv run python -m checks.gx_suite --bad-batch` |
+| `fragments.png` | `uv run python -m pipeline.ai_fragments` |
 | `checks.png` | `uv run python -m checks.run` |
 | `red.png` | `uv run python -m checks.red_cases_model` |
 | `time_travel.png` | `uv run python -m pipeline.time_travel` |

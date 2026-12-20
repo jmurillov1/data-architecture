@@ -194,8 +194,9 @@ Los controles se confirmaron en git **antes** del código: bronce en `c274b1c` (
 | M7 | `gold.duckdb` = Delta | 0 | 0 |
 | M8 | una corrección de marzo solo cambia marzo | marzo | marzo |
 | M9 | población = suma de edades | 0 | 0 |
+| A1-A3 | fragmentos para IA: uno por cantón, cifras iguales a oro, con fuente y clasificación | 0 | 0 |
 
-{{capture:checks|Los 14 controles pasan sobre los datos construidos.}}
+{{capture:checks|Los 17 controles pasan sobre los datos construidos.}}
 
 {{capture:red|Al provocar el error que vigila cada control, sale en rojo: los controles pueden fallar.}}
 
@@ -232,3 +233,15 @@ Los controles se confirmaron en git **antes** del código: bronce en `c274b1c` (
 Con una corrección **simulada** (IVA de Cuenca de marzo +10 %), marzo pasó de 1 998 732 066,86 a 2 002 424 621,80. La versión anterior siguió consultable y luego se restauró el original.
 
 {{capture:time_travel|Delta permite consultar cuánto sumaba marzo antes de la corrección simulada.}}
+
+### Opcional: Great Expectations sobre plata
+
+La suite (15 expectativas, escrita después de construir plata) pasa sobre las 696 289 filas. Un lote roto a propósito falla por cuatro razones: un nulo, un monto negativo, un cantón inexistente y un duplicado.
+
+{{capture:gx|La suite detiene el lote roto: cuatro expectativas en rojo, una por cada defecto.}}
+
+### Opcional: capa oro para IA
+
+`ai_fragments` tiene un texto por cantón (221) con fuente, fecha y clasificación, armado desde oro con una plantilla, sin modelo de lenguaje.
+
+{{capture:fragments|Cada fragmento es trazable a su fuente; los controles A1 a A3 comprueban que sus cifras coinciden con oro.}}

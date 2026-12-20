@@ -25,3 +25,9 @@ Se anota cuando ocurre (skill `log-assistant-error`).
 - Por qué era falso: un atributo que forma parte de la clave no puede sobrescribirse; una reclasificación habría creado otra fila.
 - Cómo se detectó: al escribir la dimensión. Se comprobó que hay 143 nombres de impuesto y 143 combinaciones con grupo y subgrupo.
 - Cómo se corrigió: la clave es el nombre del impuesto; grupo y subgrupo son atributos tipo 1.
+
+## 2026-12-20 · Fragmentos para IA con SQL y formato erróneos
+- Qué afirmó o generó: la consulta de `pipeline/ai_fragments.py` agrupaba con `GROUP BY ALL` y pasaba los montos decimales a `format`.
+- Por qué era falso: DuckDB rechaza `GROUP BY ALL` si una columna mezcla agregados y valores sueltos, y `format` perdía el segundo decimal (`921115850.5`).
+- Cómo se detectó: la carga falló con `BinderException`; el formato, al leer el ejemplo de Cuenca. El control A2 no lo habría visto, porque compara el valor numérico.
+- Cómo se corrigió: `GROUP BY` explícito y montos convertidos a texto antes de la plantilla.

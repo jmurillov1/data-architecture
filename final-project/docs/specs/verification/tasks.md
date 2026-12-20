@@ -8,7 +8,7 @@
   - Listo cuando: imprime id, esperado, obtenido y estado, y sale con error si algo falla
   - Verificar: un control en verde y otro forzado en rojo
   - Archivos: `checks/run.py`
-- [ ] **V-3 · Great Expectations**
+- [x] **V-3 · Great Expectations**
   - Listo cuando: pasa con los datos reales y falla con el lote roto por cuatro razones
   - Verificar: `uv run python -m checks.gx_suite --bad-batch`
   - Archivos: `checks/gx_suite.py`, `checks/fixtures/bad_batch.csv`, `pyproject.toml`
