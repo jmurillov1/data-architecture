@@ -53,17 +53,17 @@ El pipeline lee una copia de las fuentes guardada en el repositorio, para que cu
 
 ## 3. Ficha de fuente · Recaudación del SRI 2025
 
-Marcas: **[C]** verificado con consulta, **[R]** verificado con el responsable, **[S]** supuesto. No hubo contacto con el SRI, así que no hay marcas [R].
+Cada campo lleva su marca: verificado con consulta o supuesto. Ninguno está verificado con el responsable, porque no hubo contacto con el SRI.
 
 | Campo | Afirmación | Marca |
 |:---|:------------|:---|
-| Tipo | CSV anual de datos abiertos (`|`, latin1, coma decimal) | [C] |
-| Ingesta | incremental por `MES`, reemplazando el mes; las entregas mensuales se simulan | [S] |
-| Volumen | 696 289 filas, 100 MB, de 51 283 a 64 223 por mes; total 21 500 870 934,42 | [C] |
-| Clave natural | año, mes, provincia, cantón, impuesto, tipo, gran contribuyente, familia: 0 duplicados | [C] en este archivo |
-| Columna de cambio | no existe | [C] |
-| Tipo de borrado | sin marca; una fila retirada solo se ve comparando publicaciones | [S] |
-| Atributos que cambian | el valor de un mes publicado puede corregirse | [S] |
+| Tipo | CSV anual de datos abiertos (`|`, latin1, coma decimal) | Verificado con consulta |
+| Ingesta | incremental por `MES`, reemplazando el mes; las entregas mensuales se simulan | Supuesto |
+| Volumen | 696 289 filas, 100 MB, de 51 283 a 64 223 por mes; total 21 500 870 934,42 | Verificado con consulta |
+| Clave natural | año, mes, provincia, cantón, impuesto, tipo, gran contribuyente, familia: 0 duplicados | Verificado con consulta en este archivo |
+| Columna de cambio | no existe | Verificado con consulta |
+| Tipo de borrado | sin marca; una fila retirada solo se ve comparando publicaciones | Supuesto |
+| Atributos que cambian | el valor de un mes publicado puede corregirse | Supuesto |
 
 **Calidad observada.** Sin nulos ni negativos. `GRAN_CONTRIBUYENTE` no es sí/no (`NO`, `S`, `G`, `Q`). 8 nombres de cantón no coinciden con el DPA, entre ellos `QUITO`: juntos son el 47,4 % del dinero. En 64 059 filas la provincia no corresponde al cantón.
 
@@ -73,21 +73,23 @@ Marcas: **[C]** verificado con consulta, **[R]** verificado con el responsable, 
 | El mes M se publica antes del día 20 de M+1 (una sola observación) | no se cumple el requisito de frescura |
 | `CANTON` es el lugar de recaudación, no el de la actividad | el per cápita premia a cantones con sedes de empresas |
 
+**Lo que una sola descarga no puede verificar.** Que el SRI corrija meses ya publicados. Para comprobarlo habría que comparar dos publicaciones del mismo año, y de él depende la elección del lakehouse.
+
 {{pagebreak}}
 
 ## 4. Ficha de fuente · Clasificador geográfico (DPA) del INEC
 
-Marcas: **[C]** verificado con consulta, **[S]** supuesto. Ningún campo se verificó con el responsable.
+Cada campo lleva su marca: verificado con consulta o supuesto. Ninguno está verificado con el responsable, porque no hubo contacto con el INEC.
 
 | Campo | Afirmación | Marca |
 |:---|:------------|:---|
-| Tipo de fuente | catálogo de referencia en hoja de cálculo, hoja `CANTONES` | [C] |
-| Patrón de ingesta | carga completa (snapshot) | [S] |
-| Volumen y crecimiento | 221 cantones en 2022; 225 en 2026 | [C] |
-| Clave natural | código de cantón de 4 dígitos | [C] |
-| Columna de cambio | no existe; cada versión es un archivo anual | [C] |
-| Tipo de borrado | ninguno entre 2022 y 2026 | [C], solo para ese periodo |
-| Atributos que cambian | se añaden códigos; ningún nombre cambió entre 2022 y 2026 | [C] |
+| Tipo de fuente | catálogo de referencia en hoja de cálculo, hoja `CANTONES` | Verificado con consulta |
+| Patrón de ingesta | carga completa (snapshot) | Supuesto |
+| Volumen y crecimiento | 221 cantones en 2022; 225 en 2026 | Verificado con consulta |
+| Clave natural | código de cantón de 4 dígitos | Verificado con consulta |
+| Columna de cambio | no existe; cada versión es un archivo anual | Verificado con consulta |
+| Tipo de borrado | ninguno entre 2022 y 2026 | Verificado con consulta, solo para ese periodo |
+| Atributos que cambian | se añaden códigos; ningún nombre cambió entre 2022 y 2026 | Verificado con consulta |
 
 **Calidad observada.**
 
@@ -103,17 +105,17 @@ Sin nulos. `BOLÍVAR` y `OLMEDO` existen en dos provincias: el nombre solo no id
 
 ## 4 (continuación). Ficha de fuente · Proyecciones de población del INEC (Rev. 2024)
 
-Marcas: **[C]** verificado con consulta, **[S]** supuesto. Ningún campo se verificó con el responsable.
+Cada campo lleva su marca: verificado con consulta o supuesto. Ninguno está verificado con el responsable, porque no hubo contacto con el INEC.
 
 | Campo | Afirmación | Marca |
 |:---|:------------|:---|
-| Tipo de fuente | tabulado en hoja de cálculo (hoja 3.1), con filas de título y totales | [C] |
-| Patrón de ingesta | carga completa (snapshot) de un extracto | [S] |
-| Volumen y crecimiento | 22 559 filas: 221 cantones por 102 filas de edad, más 17 de total y pie | [C] |
-| Clave natural | código de cantón y edad | [C] |
-| Columna de cambio | no existe; cambia la revisión completa | [S] |
-| Tipo de borrado | no aplica: cada revisión reemplaza a la anterior | [S] |
-| Atributos que cambian | la población por año (columnas 2010 a 2035); una revisión nueva puede cambiar todas | [C] (por año); [S] (entre revisiones) |
+| Tipo de fuente | tabulado en hoja de cálculo (hoja 3.1), con filas de título y totales | Verificado con consulta |
+| Patrón de ingesta | carga completa (snapshot) de un extracto | Supuesto |
+| Volumen y crecimiento | 22 559 filas: 221 cantones por 102 filas de edad, más 17 de total y pie | Verificado con consulta |
+| Clave natural | código de cantón y edad | Verificado con consulta |
+| Columna de cambio | no existe; cambia la revisión completa | Supuesto |
+| Tipo de borrado | no aplica: cada revisión reemplaza a la anterior | Supuesto |
+| Atributos que cambian | la población por año (columnas 2010 a 2035); una revisión nueva puede cambiar todas | Verificado con consulta (por año); supuesto (entre revisiones) |
 
 **Calidad observada.**
 
