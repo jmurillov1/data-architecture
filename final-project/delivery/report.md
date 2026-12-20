@@ -11,9 +11,11 @@ lang: es
 
 Jordan Murillo · diciembre de 2026
 
-Notebook: <https://colab.research.google.com/github/jmurillov1/data-architecture/blob/proyecto-final/final-project/final_project.ipynb>
+**Caso:** recaudación de impuestos 2025 por cantón, ajustada por población.
 
-*Borrador para revisión.*
+**Elección:** lakehouse (Delta), no warehouse.
+
+Notebook: <https://colab.research.google.com/github/jmurillov1/data-architecture/blob/proyecto-final/final-project/final_project.ipynb>
 
 :::
 
@@ -63,25 +65,57 @@ Marcas: **[C]** verificado con consulta, **[R]** verificado con el responsable, 
 
 {{pagebreak}}
 
-## 4. Fichas de fuente · INEC
+## 4. Ficha de fuente · Clasificador geográfico (DPA) del INEC
 
-| Campo | DPA (cantones) | Proyecciones de población, Rev. 2024 |
-|:---|:-------|:-------|
-| Tipo | catálogo en hoja de cálculo [C] | tabulado con títulos y totales [C] |
-| Ingesta | carga completa [S] | carga completa de un extracto [S] |
-| Volumen | 221 cantones en 2022, 225 en 2026 [C] | 22 559 filas [C] |
-| Clave natural | código de cantón de 4 dígitos, 0 duplicados [C] | cantón y edad, 0 duplicados [C] |
-| Columna de cambio | no existe; un archivo por año [C] | no existe; cambia la revisión [S] |
-| Tipo de borrado | ningún código desaparece entre 2022 y 2026 [C] | cada revisión reemplaza a la anterior [S] |
-| Atributos que cambian | entran códigos; ningún nombre cambió 2022-2026 [C] | población por año [C]; entre revisiones [S] |
+Marcas: **[C]** verificado con consulta, **[S]** supuesto. Ningún campo se verificó con el responsable.
 
-**Calidad observada.** `BOLÍVAR` y `OLMEDO` existen en dos provincias: el nombre solo no identifica un cantón. La fila `Total` de población es igual a la suma de las edades, así que sumar ambas duplica la cifra. DPA y población tienen los mismos 221 códigos.
+| Campo | Afirmación | Marca |
+|:---|:------------|:---|
+| Tipo de fuente | catálogo de referencia en hoja de cálculo, hoja `CANTONES` | [C] |
+| Patrón de ingesta | carga completa (snapshot) | [S] |
+| Volumen y crecimiento | 221 cantones en 2022; 225 en 2026 | [C] |
+| Clave natural | código de cantón de 4 dígitos | [C] |
+| Columna de cambio | no existe; cada versión es un archivo anual | [C] |
+| Tipo de borrado | ninguno entre 2022 y 2026 | [C], solo para ese periodo |
+| Atributos que cambian | se añaden códigos; ningún nombre cambió entre 2022 y 2026 | [C] |
+
+**Calidad observada.**
+
+Sin nulos. `BOLÍVAR` y `OLMEDO` existen en dos provincias (D2): el nombre solo no identifica un cantón.
 
 | Supuesto | Qué se rompe si es falso |
 |:---|:---|
-| El DPA 2022 sirve para la recaudación de 2025 | un cantón nuevo quedaría sin ubicar |
-| Un código no se reutiliza para otro cantón | la historia mezclaría dos cantones |
-| Las proyecciones sirven como denominador | el per cápita tendría más error, sobre todo en cantones pequeños |
+| La versión 2022 sirve para la recaudación de 2025 | un cantón nuevo quedaría en `Sin ubicar` |
+| Un código nunca se reutiliza para otro cantón | la historia mezclaría dos cantones |
+| No habrá borrados | un hecho antiguo se quedaría sin dimensión |
+
+{{pagebreak}}
+
+## 4. Ficha de fuente · Proyecciones de población del INEC (Rev. 2024)
+
+Marcas: **[C]** verificado con consulta, **[S]** supuesto. Ningún campo se verificó con el responsable.
+
+| Campo | Afirmación | Marca |
+|:---|:------------|:---|
+| Tipo de fuente | tabulado en hoja de cálculo (hoja 3.1), con filas de título y totales | [C] |
+| Patrón de ingesta | carga completa (snapshot) de un extracto | [S] |
+| Volumen y crecimiento | 22 559 filas: 221 cantones por 102 filas de edad, más 17 de total y pie | [C] |
+| Clave natural | código de cantón y edad | [C] |
+| Columna de cambio | no existe; cambia la revisión completa | [S] |
+| Tipo de borrado | no aplica: cada revisión reemplaza a la anterior | [S] |
+| Atributos que cambian | la población por año (columnas 2010 a 2035); una revisión nueva puede cambiar todas | [C] (por año); [S] (entre revisiones) |
+
+**Calidad observada.**
+
+- La fila `Total` es igual a la suma de las edades en los 221 cantones (P4). Sumar ambas duplica la población.
+- Los códigos coinciden con los del DPA 2022 (P5).
+- Las filas sin código de cantón se descartan: un total nacional y pie de hoja (P2).
+
+| Supuesto | Qué se rompe si es falso |
+|:---|:---|
+| Son proyecciones, no un conteo, y sirven como denominador | el per cápita tendría más error del que aparenta, sobre todo en cantones pequeños |
+| La Revisión 2024 sigue vigente | el per cápita usaría una cifra superada |
+| La población residente es el denominador adecuado | los cantones con muchas empresas parecen recaudar más por habitante |
 
 {{pagebreak}}
 
@@ -118,6 +152,8 @@ Marcas: **[C]** verificado con consulta, **[R]** verificado con el responsable, 
 **Ejecutar dos veces no cambia nada.**
 
 {{capture:load|La primera ejecución escribe los meses y la segunda no escribe nada: la carga es idempotente.}}
+
+{{capture:layers|Las tres capas existen como tablas Delta: bronce conserva lo recibido, plata tiene las mismas filas y oro es la estrella.}}
 
 **Conciliación del cantón.** Por nombre normalizado contra el DPA, más 6 equivalencias (`seeds/canton_aliases.csv`). La provincia sale del DPA; la que reporta el SRI solo desempata `BOLÍVAR` y `OLMEDO`. Lo que no se puede ubicar queda como `Sin ubicar`.
 

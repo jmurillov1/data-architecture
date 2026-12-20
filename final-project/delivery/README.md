@@ -9,6 +9,7 @@ Guardar en `screenshots/` con estos nombres y volver a ejecutar `./build.sh`. Lo
 | Archivo | Qué capturar |
 |---|---|
 | `load.png` | el final de `uv run python -m pipeline.run` ejecutado dos veces seguidas |
+| `layers.png` | `uv run python -m pipeline.show_layers` |
 | `checks.png` | `uv run python -m checks.run` |
 | `red.png` | `uv run python -m checks.red_cases_model` |
 | `time_travel.png` | `uv run python -m pipeline.time_travel` |
