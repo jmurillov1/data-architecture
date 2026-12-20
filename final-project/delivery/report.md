@@ -245,3 +245,9 @@ La suite (15 expectativas, escrita después de construir plata) pasa sobre las 6
 `ai_fragments` tiene un texto por cantón (221) con fuente, fecha y clasificación, armado desde oro con una plantilla, sin modelo de lenguaje.
 
 {{capture:fragments|Cada fragmento es trazable a su fuente; los controles A1 a A3 comprueban que sus cifras coinciden con oro.}}
+
+**Opcional: metodología HEFESTO.** Los cuatro pasos completos están en el anexo.
+
+{{pagebreak}}
+
+{{hefesto}}

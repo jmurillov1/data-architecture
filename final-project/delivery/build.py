@@ -20,7 +20,8 @@ def capture(match: re.Match) -> str:
     return f'> **CAPTURA PENDIENTE** (`screenshots/{name}.png`)\n\n*{caption}*'
 
 
-text = re.sub(r'\{\{capture:(\w+)\|(.*?)\}\}', capture, Path('report.md').read_text('utf-8'))
+source = Path('report.md').read_text('utf-8').replace('{{hefesto}}', Path('hefesto.md').read_text('utf-8'))
+text = re.sub(r'\{\{capture:(\w+)\|(.*?)\}\}', capture, source)
 for kind, page_break in PAGE_BREAK.items():
     Path(f'.{kind}.md').write_text(text.replace('{{pagebreak}}', page_break), 'utf-8')
 
