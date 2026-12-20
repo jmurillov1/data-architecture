@@ -13,6 +13,13 @@ PAGE_BREAK = {
 missing = []
 
 
+def shot(match: re.Match) -> str:
+    """Todas las capturas con la misma letra: el ancho en la página sale del ancho del PNG."""
+    pixels = int.from_bytes(Path(match.group(1)).read_bytes()[16:20], 'big')
+    return f'::: {{.shot}}\n![]({match.group(1)}){{width={min(pixels * 0.0121, 17):.1f}cm}}\n:::'
+
+
+
 def word_box(match: re.Match) -> str:
     """Word no toma la clase .box: el recuadro se escribe como un párrafo con borde."""
     runs = []
@@ -40,7 +47,11 @@ def capture(match: re.Match) -> str:
 source = Path('report.md').read_text('utf-8').replace('{{hefesto}}', Path('hefesto.md').read_text('utf-8'))
 text = re.sub(r'\{\{capture:(\w+)\|(.*?)\}\}', capture, source)
 for kind, page_break in PAGE_BREAK.items():
-    page = text.replace('{{pagebreak}}', page_break)
+    # {{pagebreak-pdf}} solo vale en el PDF: en Word ese salto añade una página.
+    page = text.replace('{{pagebreak-pdf}}', page_break if kind == 'html' else '')
+    page = page.replace('{{pagebreak}}', page_break)
+    if kind == 'html':  # marco para las capturas; Word no lo necesita
+        page = re.sub(r'^!\[\]\((screenshots/.*?)\)\{.*?\}$', shot, page, flags=re.M)
     if kind == 'docx':
         page = re.sub(r'^::: \{\.box\}\n(.*?)^:::$', word_box, page, flags=re.S | re.M)
     Path(f'.{kind}.md').write_text(page, 'utf-8')

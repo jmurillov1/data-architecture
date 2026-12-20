@@ -182,6 +182,8 @@ La prueba de que no se duplica es ejecutar la carga dos veces:
 
 `dim_canton` tiene 221 cantones y `Sin ubicar`, por dos versiones. Las dos salen de la misma publicación del INEC: el proceso no detecta cambios entre publicaciones.
 
+{{pagebreak-pdf}}
+
 ## 7. Verificación
 
 Cada control compara un valor esperado con el obtenido. Se confirmaron en git antes del código que verifican, para que no se ajustaran a sus resultados: bronce en `c274b1c` (código en `5cdb062`), plata y oro en `2d5875e` (código en `7e01753`) y fragmentos en `9f24f54` (código en `bfb19f8`).

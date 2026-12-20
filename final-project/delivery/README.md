@@ -1,6 +1,6 @@
 # Informe
 
-`./build.sh` genera `murillo_jordan_proyecto_final.docx` y `preview.pdf` (solo para contar páginas). El PDF de entrega se exporta desde Word.
+`./build.sh` genera el PDF de entrega, `murillo_jordan_proyecto_final.pdf`, con el diseño de `preview.css`, y una copia editable en Word (con otra maquetación: el que se entrega es el PDF).
 
 ## Capturas
 

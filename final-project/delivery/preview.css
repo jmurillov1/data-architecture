@@ -1,10 +1,31 @@
-body { font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 1.35; max-width: none; margin: 0; padding: 0; }
+/* Diseño del PDF de entrega. */
+html, body { font-family: Carlito, "Liberation Sans", Arial, Helvetica, sans-serif; }
+body { font-size: 10pt; line-height: 1.38; color: #1f2933; max-width: none; margin: 0; padding: 0; }
 header { display: none; }
-h1 { font-size: 24px; } h2 { font-size: 17px; margin-top: 0; }
-table { border-collapse: collapse; width: 100%; margin: 6px 0; }
-td, th { border: 1px solid #bbb; padding: 3px 6px; vertical-align: top; }
-img { display: block; margin: 6px auto; }
-figure { margin: 0; }
-blockquote { border: 2px dashed #b00; margin: 6px 0; padding: 4px 10px; color: #b00; }
-.box { border: 2px solid #333; padding: 2px 12px; }
-.cover { text-align: center; margin: 40px 0 10px; }
+p { margin: 0 0 7pt; }
+h2 { font-size: 15pt; color: #123a5e; border-bottom: 2pt solid #123a5e; padding-bottom: 3pt; margin: 0 0 10pt; }
+h3 { font-size: 11.5pt; color: #1f5f94; margin: 13pt 0 6pt; }
+a { color: #1f5f94; text-decoration: none; word-break: break-all; }
+code { font-family: "Liberation Mono", "DejaVu Sans Mono", monospace; font-size: 8.8pt; background: #eef2f6; padding: 0 2pt; }
+ol, ul { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin-bottom: 2pt; }
+
+.cover { background: #123a5e; color: #fff; padding: 16pt 20pt 10pt; margin: 0 0 16pt; }
+.cover h1 { font-size: 23pt; line-height: 1.2; margin: 0 0 4pt; color: #fff; }
+.cover p { margin: 0 0 4pt; }
+.cover a { color: #bfe0ff; font-size: 7.8pt; white-space: nowrap; }
+
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 11pt; font-size: 9pt; line-height: 1.28; }
+th { background: #123a5e; color: #fff; text-align: left; font-weight: bold; }
+th, td { border: 0.6pt solid #c3ced9; padding: 2.5pt 6pt; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f3f6f9; }
+tr { page-break-inside: avoid; }
+
+img { display: block; margin: 4pt auto; max-width: 100%; }
+figure { margin: 0; page-break-inside: avoid; }
+p > img + em, p.caption, p > em:only-child { display: block; text-align: center; font-size: 9pt; color: #52606d; margin: 0 0 10pt; }
+.shot { border: 0.8pt solid #c3ced9; background: #fafbfc; padding: 4pt 0; margin: 4pt 0 3pt; page-break-inside: avoid; }
+.shot img { margin: 0 auto; }
+
+blockquote { border: 2pt dashed #b00; margin: 6pt 0; padding: 4pt 10pt; color: #b00; }
+.box { border: 1pt solid #b7791f; border-left: 6pt solid #b7791f; background: #fdf6e9; padding: 9pt 12pt 3pt; margin-top: 12pt; page-break-inside: avoid; }

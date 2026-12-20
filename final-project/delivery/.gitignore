@@ -1,4 +1,4 @@
-preview.pdf
+*.pdf
 *.docx
 .*.md
 .preview.html
