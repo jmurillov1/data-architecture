@@ -84,16 +84,13 @@ Python 3.12. Versiones resueltas en PyPI el 2026-12-14, sin instalar ni probar j
 
 ## 3. Comandos
 
-Aún no existe lo que ejecutan.
-
 ```bash
 uv sync
 uv run python -m pipeline.run                # carga los 12 meses
 uv run python -m pipeline.run --month 3       # carga o recarga un mes
 uv run python -m checks.run               # controles; sale con error si alguno falla
 uv run jupyter nbconvert --to notebook --execute final_project.ipynb --output /tmp/prueba.ipynb
-docker compose -f docker/compose.yaml up -d  # opcional: Postgres y Airflow
-delivery/build.sh                             # informe .docx; el PDF se exporta a mano
+delivery/build.sh                             # informe en PDF y copia en Word
 ```
 
 ## 4. Estructura
@@ -105,9 +102,7 @@ contracts/           un YAML por fuente
 checks/              checks.sql y suite de Great Expectations
 seeds/               equivalencias de cantón
 data/backup/         copia comprimida de las fuentes, con atribución
-docker/              Postgres, Airflow y el DAG
-delivery/            fuente del PDF
-evidence/screenshots/
+delivery/            fuente del informe y sus imágenes
 final_project.ipynb
 ```
 
@@ -145,14 +140,14 @@ Además: doble carga (conteo, suma y hash iguales) y un lote roto que Great Expe
 
 ## Criterios de éxito
 
-- [ ] Bronce tiene 696 289 filas y oro suma 21 500 870 934,42.
-- [ ] Los seis controles pasan y cada uno se ha visto fallar.
-- [ ] Recargar un mes deja el mismo conteo, suma y hash.
-- [ ] Las 5 preguntas tienen respuesta con su consulta.
+- [x] Bronce tiene 696 289 filas y oro suma 21 500 870 934,42.
+- [x] Los seis controles pasan y cada uno se ha visto fallar.
+- [x] Recargar un mes deja el mismo conteo, suma y hash.
+- [x] Las 5 preguntas tienen respuesta con su consulta.
 - [ ] El notebook corre de principio a fin en Colab desde cero.
 - [ ] Las 7 piezas cumplen el nivel «completo» de la skill `review-delivery` (40/40).
 - [ ] Los 7 opcionales tienen captura con su leyenda (+23).
-- [ ] El PDF tiene 10 páginas como máximo sin anexos.
+- [x] El PDF tiene 10 páginas como máximo sin anexos.
 
 ## Fuera de alcance (V2)
 

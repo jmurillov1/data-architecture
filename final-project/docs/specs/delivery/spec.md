@@ -12,7 +12,7 @@ Clona el repo, instala las versiones de `requirements.txt`, lee `data/backup/`, 
 
 ## 3. Informe
 
-Se genera un **Word**: `delivery/report.md` → `delivery/build.sh` → `.docx` con pandoc. El estudiante ajusta la maquetación y exporta el PDF. Las capturas que falten salen marcadas como pendientes.
+`delivery/build.sh` genera el PDF desde `delivery/report.md` con pandoc y wkhtmltopdf, y una copia editable en Word. Las capturas que falten salen marcadas como pendientes.
 
 | Sección | Páginas |
 |---|---|
@@ -20,13 +20,13 @@ Se genera un **Word**: `delivery/report.md` → `delivery/build.sh` → `.docx` 
 | Caso y preguntas | ½ |
 | Diagrama | 1 |
 | Ficha del SRI | 1 |
-| Fichas de DPA y población, resumidas | 1 |
+| Fichas de DPA y población | 2 |
 | ADR | 1 |
 | Ingesta y modelo | 2 |
 | Verificación | 2 |
 | Supuestos y opcionales | 1 |
 
-El enunciado pide una página por fuente. Con tres fuentes el informe sumaría 11 y el límite es 10, así que DPA y población comparten una página. La alternativa es llevar una de esas fichas a un anexo.
+Cada fuente tiene su ficha en una página.
 
 HEFESTO y las salidas completas van en anexos, que no cuentan.
 

@@ -4,7 +4,7 @@
   - Listo cuando: corre de principio a fin sin Docker
   - Verificar: D1 con `nbconvert --execute` en un clon limpio
   - Archivos: `final_project.ipynb`, `requirements.txt`
-- [ ] **E-2 · Informe Word**
+- [x] **E-2 · Informe Word**
   - Listo cuando: tiene las ocho secciones y cada captura su línea
   - Verificar: D2 y D3
   - Archivos: `delivery/report.md`, `build.sh`

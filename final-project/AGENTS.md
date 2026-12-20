@@ -1,7 +1,7 @@
 # Proyecto final · Fundamentos de Arquitectura de Datos
 
 Lakehouse Delta (bronce, plata, oro) sobre la recaudación del SRI 2025, conciliada con el DPA y la población del INEC.
-Qué se construye: `docs/specs/` (la general es `SPEC.md`; cada módulo, en su carpeta; el mapa en capability-map.md). Orden de trabajo: `docs/plan.md`. Entrega: 17 de diciembre de 2026.
+Qué se construye: `docs/specs/` (la general es `SPEC.md`; cada módulo, en su carpeta; el mapa en capability-map.md). Orden de trabajo: `docs/plan.md`. Entrega prevista: 17 de diciembre de 2026.
 
 Las skills de `.claude/skills/` solo se cargan si Claude Code arranca en esta carpeta.
 
@@ -28,18 +28,17 @@ Se escribieron para la «plataforma lite» (dbt, `./run.sh`, ERP). Aquí vale su
 - Ningún resultado se da por bueno sin el control que habría podido fallar.
 - Lo que se afirme sobre una API (deltalake, Great Expectations, Airflow, DuckDB) se comprueba en su documentación o en el paquete instalado.
 - Cada error del asistente se anota en `docs/notes/assistant-errors.md` cuando ocurre. No se reconstruye ni se inventa al final.
-- El notebook corre de principio a fin desde cero y sin Docker. Docker y Airflow son una capa aparte que usa el mismo `pipeline/`.
+- El notebook corre de principio a fin desde cero y sin Docker. Docker y Airflow serían una capa aparte sobre el mismo `pipeline/`; no se construyeron.
 - Seguridad: ASVS 5.0.0 nivel 2 con las skills de shipsafe. SQL parametrizado, sin secretos en git, puertos en 127.0.0.1.
 - El push lo hace el usuario.
 
 ## Verificación
-
-Estos comandos valen cuando exista lo que ejecutan (ver `docs/plan.md`).
 
 ```bash
 uv sync
 uv run python -m pipeline.run            # carga; repetirla no cambia el destino
 uv run python -m checks.run           # los controles de todos los módulos
 uv run jupyter nbconvert --to notebook --execute final_project.ipynb --output /tmp/prueba.ipynb
-docker compose -f docker/compose.yaml config -q
+uv run python -m checks.gx_suite
+delivery/build.sh
 ```

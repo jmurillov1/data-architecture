@@ -1,6 +1,6 @@
 # Sustento del proyecto
 
-Fecha: 2026-12-14. Estado: specs, planes y tareas aprobados. Construidos bronce, plata, oro, las preguntas, el ADR y los diagramas; con el notebook y el borrador del informe; faltan las capturas, la validación, la revisión de seguridad y los demás opcionales.
+Fecha: 2026-12-20. Lo obligatorio está construido y el informe generado. De los opcionales están hechos el historial de Delta, Great Expectations, la capa para IA y HEFESTO. No se hicieron Airflow, Docker con Postgres ni MCP.
 
 ## Qué se logra
 
@@ -33,9 +33,9 @@ El enunciado pide diseñar y construir una arquitectura pequeña, warehouse o la
 
 La pieza 1 (caso, preguntas y requisito medible: cargar un mes en menos de 2 minutos) está en `specs/SPEC.md`.
 
-## Opcionales (+23, máximo 63)
+## Opcionales
 
-HEFESTO (3), Airflow (4), Docker y Postgres (4), MCP (3), historial de Delta (3), Great Expectations (3) y capa oro para IA (3). Cuentan solo si lo obligatorio llega a 28 puntos.
+Hechos: HEFESTO (3), historial de Delta (3), Great Expectations (3) y capa oro para IA (3). No hechos: Airflow (4), Docker y Postgres (4) y MCP (3). Cuentan solo si lo obligatorio llega a 28 puntos.
 
 ## Decisiones y su motivo
 
@@ -59,9 +59,8 @@ HEFESTO (3), Airflow (4), Docker y Postgres (4), MCP (3), historial de Delta (3)
 
 | Riesgo | Efecto |
 |---|---|
-| Que el SRI corrija meses es un supuesto | es el apoyo principal de la decisión de 8 puntos |
+| Que el SRI corrija meses es un supuesto | es el apoyo principal de la decisión de almacenamiento |
 | La corrección que muestra el historial es simulada | se rotula como tal; no prueba que el SRI corrija |
-| Una ficha por fuente daría 11 páginas | DPA y población comparten una; el docente podría objetarlo |
-| Supuestos y siete opcionales en 1 página | capturas muy pequeñas; puede requerir recortar otra sección |
-| URL del SRI y MCP con DuckDB 2.0.1 | sin comprobar |
-| Plazo: 17 de diciembre | se construye primero lo obligatorio |
+| El notebook no se ha probado en Colab | su entorno puede diferir del local |
+| Las imágenes del informe salen de las salidas del notebook, no de la pantalla | el docente podría exigir capturas de pantalla |
+| URL de descarga del SRI | sin comprobar |
