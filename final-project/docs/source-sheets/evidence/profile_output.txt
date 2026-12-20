@@ -1,0 +1,117 @@
+# SRI
+
+## S1 · columnas
+column_name | column_type
+ANIO | VARCHAR
+MES | VARCHAR
+GRUPO_IMPUESTO | VARCHAR
+SUBGRUPO_IMPUESTO | VARCHAR
+IMPUESTO | VARCHAR
+GRAN_CONTRIBUYENTE | VARCHAR
+CODIGO_OPERA_FAMILIA | VARCHAR
+TIPO_CONTRIBUYENTE | VARCHAR
+PROVINCIA | VARCHAR
+CANTON | VARCHAR
+VALOR_RECAUDADO | VARCHAR
+
+## S2 · volumen y total
+filas | total
+696289 | 21500870934.4200
+
+## S3 · filas y total por mes
+MES | filas | total
+01 Enero | 59216 | 2015739874.6200
+02 Febrero | 58093 | 1370260351.0700
+03 Marzo | 62445 | 1998732066.8600
+04 Abril | 61364 | 2233336003.6800
+05 Mayo | 59187 | 1639358780.9700
+06 Junio | 60362 | 1599216181.2800
+07 Julio | 64223 | 1729537099.5000
+08 Agosto | 56180 | 1727764275.9200
+09 Septiembre | 55988 | 1768572685.2600
+10 Octubre | 54718 | 1690742922.5300
+11 Noviembre | 51283 | 1790244693.2800
+12 Diciembre | 53230 | 1937365999.4500
+
+## S4 · nulos y negativos
+filas_con_nulos | negativas
+0 | 0
+
+## S5 · duplicados de la clave candidata
+grupos_duplicados
+0
+
+## S6 · códigos observados
+gran | tipo | secciones
+Q, S, G, NO | SOCIEDADES, PERSONAS NATURALES, NO TIENE | 26
+
+## S7 · cantones sin nombre igual en DPA 2022
+CANTON | filas | total
+QUITO | 26694 | 10129469957.7400
+ORELLANA | 5978 | 53406864.6400
+PUEBLO VIEJO | 2449 | 3962777.2400
+NO TIENE | 364 | 2117983.8300
+LIMON - INDANZA | 1960 | 1231109.9700
+ALFREDO BAQUERIZO MORENO | 1713 | 1216331.2400
+RIO VERDE | 1620 | 1022205.9500
+VERIFICAR | 3 | 1916.2200
+
+## S8 · filas cuya provincia no corresponde al cantón
+filas | total
+64059 | 11111732.1700
+
+# DPA
+
+## D1 · filas, códigos distintos y nulos
+filas | codigos | nulos
+221 | 221 | 0
+
+## D2 · nombres de cantón repetidos
+canton_name | donde
+BOLÍVAR | 0402 CARCHI, 1302 MANABÍ
+OLMEDO | 1116 LOJA, 1318 MANABÍ
+
+## D3 · comparación 2022 frente a 2026
+canton_code | en_2022 | en_2026
+0809 | None | BORBÓN
+1413 | None | SEVILLA DON BOSCO
+9006 | None | JUVAL
+9009 | None | MORONA
+
+# INEC población
+
+## P1 · filas, cantones y edades
+filas | cantones | edades
+22559 | 221 | 102
+
+## P2 · filas que no son de un cantón
+canton_code | canton_name | age | total_2025
+None | None | None | 18103660
+None | None | None | None
+None | None | None | None
+None | None | None | None
+None | None | None | None
+None | None | None | None
+None | None | None | None
+None | None | None | None
+None | None | None | None
+None | None | None | None
+None | None | None | None
+None | None | None | None
+None | None | None | None
+None | None | None | None
+None | None | None | None
+None | None | None | None
+None | None | None | None
+
+## P3 · duplicados de (cantón, edad)
+grupos_duplicados
+0
+
+## P4 · la fila Total frente a la suma de edades, 2025
+cantones | no_cuadran | mayor_diferencia
+221 | 0 | 0
+
+## P5 · códigos frente a DPA 2022
+en_dpa_no_inec | en_inec_no_dpa
+0 | 0

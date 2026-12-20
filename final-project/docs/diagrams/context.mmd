@@ -1,0 +1,19 @@
+---
+title: Nivel 1 · Contexto
+---
+flowchart LR
+    sri["<b>SRI</b><br/>[Sistema externo]<br/>Publica la recaudación por año"]
+    inec["<b>INEC</b><br/>[Sistema externo]<br/>Publica el clasificador DPA<br/>y las proyecciones de población"]
+    system["<b>Lakehouse de recaudación por cantón</b><br/>[Sistema]<br/>Concilia, controla y modela los datos"]
+    analyst(["<b>Analista de planificación</b><br/>[Persona]<br/>Gobierno provincial"])
+
+    sri -- "CSV 2025: recaudación por mes y cantón<br/>(descarga manual)" --> system
+    inec -- "Cantones y población 2025-2026<br/>(descarga manual)" --> system
+    system -- "Recaudación total y per cápita,<br/>respuestas a 5 preguntas" --> analyst
+
+    classDef person fill:#08427b,color:#fff,stroke:#052e56
+    classDef system fill:#1168bd,color:#fff,stroke:#0b4884
+    classDef external fill:#6b6b6b,color:#fff,stroke:#4a4a4a
+    class analyst person
+    class system system
+    class sri,inec external

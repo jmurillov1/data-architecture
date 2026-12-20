@@ -1,0 +1,20 @@
+# Contrato de la recaudación del SRI.
+# Columnas distintas: se detiene el mes completo. Fila que incumple: va a bronze/rejected_rows.
+source: sri
+format: {delimiter: "|", encoding: latin-1, decimal: ","}
+columns:
+  - {name: ANIO, type: integer, required: true, values: ["2025"]}
+  - name: MES
+    type: text
+    required: true
+    values: ["01 Enero", "02 Febrero", "03 Marzo", "04 Abril", "05 Mayo", "06 Junio",
+             "07 Julio", "08 Agosto", "09 Septiembre", "10 Octubre", "11 Noviembre", "12 Diciembre"]
+  - {name: GRUPO_IMPUESTO, type: text, required: true}
+  - {name: SUBGRUPO_IMPUESTO, type: text, required: true}
+  - {name: IMPUESTO, type: text, required: true}
+  - {name: GRAN_CONTRIBUYENTE, type: text, required: true, values: ["NO", "S", "G", "Q"]}
+  - {name: CODIGO_OPERA_FAMILIA, type: text, required: true}
+  - {name: TIPO_CONTRIBUYENTE, type: text, required: true, values: ["PERSONAS NATURALES", "SOCIEDADES", "NO TIENE"]}
+  - {name: PROVINCIA, type: text, required: true}
+  - {name: CANTON, type: text, required: true}
+  - {name: VALOR_RECAUDADO, type: decimal, required: true, min: 0}

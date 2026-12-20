@@ -20,3 +20,7 @@ cd practices/s8/local/practica-s8-lakehouse
 ./run.sh seed         # fuente, lago, tablas Iceberg y almacén
 ./run.sh final        # tabla de decisiones con cifras
 ```
+
+## Proyecto final
+
+Está en [`final-project/`](final-project/): lakehouse de la recaudación del SRI 2025 por cantón.

@@ -1,0 +1,16 @@
+flowchart LR
+    month["Mes"]
+    canton["Cantón"]
+    tax["Impuesto"]
+    taxpayer["Contribuyente"]
+    relation{{"Recaudación"}}
+    amount(["Valor recaudado"])
+    percapita(["Recaudación per cápita"])
+    share(["Peso de grandes contribuyentes"])
+    month --> relation
+    canton --> relation
+    tax --> relation
+    taxpayer --> relation
+    relation --> amount
+    relation --> percapita
+    relation --> share

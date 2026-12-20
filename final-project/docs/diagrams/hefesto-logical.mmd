@@ -1,0 +1,41 @@
+erDiagram
+    dim_month ||--o{ fct_tax_collection : month_sk
+    dim_canton ||--o{ fct_tax_collection : canton_sk
+    dim_tax ||--o{ fct_tax_collection : tax_sk
+    dim_taxpayer ||--o{ fct_tax_collection : taxpayer_sk
+    fct_tax_collection {
+        int month_sk FK
+        string canton_sk FK
+        string tax_sk FK
+        string taxpayer_sk FK
+        decimal amount
+    }
+    dim_month {
+        int month_sk PK
+        int year
+        int month
+        string month_name
+        int quarter
+    }
+    dim_canton {
+        string canton_sk PK
+        string canton_code
+        string canton_name
+        string province_name
+        int population "tipo 2"
+        date valid_from
+        date valid_to
+        boolean is_current
+    }
+    dim_tax {
+        string tax_sk PK
+        string tax_name
+        string tax_group
+        string tax_subgroup
+    }
+    dim_taxpayer {
+        string taxpayer_sk PK
+        string taxpayer_type
+        string large_taxpayer
+        string activity_code
+    }

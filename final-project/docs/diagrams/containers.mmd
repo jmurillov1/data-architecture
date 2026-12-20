@@ -1,0 +1,52 @@
+---
+title: Nivel 2 · Contenedores
+config:
+  flowchart:
+    rankSpacing: 28
+    nodeSpacing: 30
+    wrappingWidth: 320
+    subGraphTitleMargin:
+      top: 6
+      bottom: 28
+---
+flowchart TB
+    sri["SRI<br/>CSV anual"]
+    inec["INEC<br/>DPA y población"]
+
+    subgraph system["Lakehouse de recaudación por cantón"]
+        direction TB
+        backup["<b>Copia de las fuentes</b> [CSV y XLSX]"]
+        bronze["<b>Bronce</b> [Delta]<br/>lo recibido, en texto"]
+        silver["<b>Plata</b> [Delta]<br/>tipado y con código de cantón"]
+        gold["<b>Oro</b> [Delta]<br/>hechos + 4 dimensiones"]
+        file["<b>gold.duckdb</b> [DuckDB]<br/>copia de oro"]
+        queries["<b>Preguntas</b> [SQL]"]
+        fragments["<b>Fragmentos para IA</b> [Delta]<br/>texto por cantón con fuente"]
+        checks["<b>Controles</b> [SQL + Great Expectations]"]
+    end
+
+    analyst(["Analista de planificación"])
+
+    sri --> backup
+    inec --> backup
+    backup -- "Ingesta [Python]: valida el contrato" --> bronze
+    bronze -- "Modelo [Python + DuckDB]: tipa y concilia" --> silver
+    silver -- "Modelo: suma al grano" --> gold
+    gold -- "exporta las tablas vigentes" --> file
+    file -- "preguntas 1 a 4" --> queries
+    silver -- "pregunta 5: sin ubicar" --> queries
+    queries -- "respuestas" --> analyst
+    gold -- "plantilla, sin modelo" --> fragments
+
+    checks -.-> bronze
+    checks -. "verifican cada capa" .-> silver
+    checks -.-> gold
+    checks -.-> file
+    checks -.-> fragments
+
+    classDef container fill:#438dd5,color:#fff,stroke:#2e6295
+    classDef external fill:#6b6b6b,color:#fff,stroke:#4a4a4a
+    classDef person fill:#08427b,color:#fff,stroke:#052e56
+    class backup,bronze,silver,gold,file,queries,fragments,checks container
+    class sri,inec external
+    class analyst person
